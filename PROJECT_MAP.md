@@ -62,6 +62,10 @@
 |--------|----------------|
 | User | Utilizadores da plataforma (campo `role` diferencia admin/gestor/cliente/etc.) |
 | Session / Account / Verification | Better Auth — não alterar estrutura |
+| Group | Fase 2 (MT) — Grupo M&T, nível de consolidação acima de Company |
+| Company | Fase 2 (MT) — empresa do grupo (NUIT, regime IVA, moeda, alvará, etc.) |
+| BankAccount | Fase 2 (MT) — contas bancárias por empresa, nunca consolidadas |
+| CompanyMembership | Fase 2 (MT) — acesso utilizador↔empresa (versão mínima; âmbito/RBAC completo ainda por fazer) |
 | UserPermission | Permissões por secção e nível (VIEW/EDIT) por utilizador |
 | Client | Clientes (empresas/contactos) — ligação opcional a User para portal |
 | Tag / ClientTag / ProjectTag | Tags partilhadas entre clientes e projectos |

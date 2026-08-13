@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.5 (Phase 1 complete) |
+| Version | 0.6 (Phase 2 started — data-model foundation only) |
 | Date | 2026-08-13 |
-| Status | Draft for architecture and business sign-off — Phase 1 (repository hygiene) executed; Phase 2 remains unauthorised |
+| Status | Draft for architecture and business sign-off — Phase 1 complete; Phase 2 in progress with the user as sole session decision-maker, formal RACI (D0-10) still not named |
 | Product owner | Grupo M&T Executive Sponsor (TBD) |
 | Technical owner | Engineering Lead / Solution Architect (TBD) |
 | Authoritative functional source | `Mapa Funcional Sistema Grupo MT.pdf`, ST-MAP-2026-MT-001 v1.0 |
@@ -13,6 +13,7 @@
 
 | Version | Date | Change |
 |---|---|---|
+| 0.6 | 2026-08-13 | Phase 2 started: `Group`/`Company`/`BankAccount`/`CompanyMembership` data-model foundation (minimal scope, no RBAC/scope-guard yet), designed from a direct read of the functional-map PDF (§02/§03/§23/§24), not just this plan's summary. `session.additionalFields.activeCompanyId` added. Fixed a pre-existing duplicate-migration bug found along the way (would have broken `migrate deploy` on any fresh database). Git initialized this session; see §16. |
 | 0.5 | 2026-08-13 | Phase 1 (P1-01–P1-10) executed and validated: secret-handling/Swagger/upload hardening, dependency vulnerabilities (api 18→0, web 20→2 blocked-external), test/lint baseline repair, CI definition, production Dockerfiles + migration job, request-id observability. See §15 for full results and §"Phase 1 residual findings" for what's left. No Phase 2 (schema/multi-company) work performed; no Greenbush data touched. |
 | 0.4 | 2026-08-13 | Phase 1 authorised under §14.4 Go/No-Go. Added reversible task register; no Phase 2 work authorised. |
 | 0.3 | 2026-08-13 | Analysed `T0-01`–`T0-04` and `D0-01`–`D0-10` by phase dependency; added explicit Phase 1/Phase 2 decision gates. No Phase 1 work started. |
@@ -36,6 +37,7 @@
 13. [Phase 0 execution register](#13-phase-0-execution-register)
 14. [Phase-gate decision analysis](#14-phase-gate-decision-analysis)
 15. [Phase 1 execution log](#15-phase-1-execution-log)
+16. [Phase 2 execution log](#16-phase-2-execution-log)
 
 ## 1. Executive decision
 
@@ -510,4 +512,24 @@ None of the following block calling Phase 1 "done" as scoped (reversible, non-de
 | 6 | `.github/workflows/ci.yml` and `docker` build job are authored but inert, and — once connected — will immediately fail on findings #4/#5/#2 above. | This is intentional (a real gate, not a green placebo), but the person connecting CI to a real remote should expect red on day one and have a triage plan, not be surprised. | DevOps/CI owner. |
 | 7 | Neither Dockerfile has been validated with a live `docker build` (broken Docker engine in this session's sandbox). The Puppeteer/Chromium fix in P1-08 was caught by manual review, not a build. | Run `docker build ./api` and `docker build ./web` (or just let the new CI `docker` job do it) before relying on these images; smoke-test `prisma migrate deploy` and one real PDF export specifically. | DevOps owner. |
 | 8 | `web/next.config.ts` comments show real prior production hosting: web on Vercel, API on `sparktechh.com`. | Feed into the `D0-06` decision — this repository is not evidence-free on hosting history, even though no current infra access exists. | Whoever owns `D0-06`. |
-| 9 | This repository has no git history (confirmed at Phase 1 start) — by the user's explicit choice this session, no `git init` was performed and no commits/PRs/changelog exist for this Phase 1 work. | Decide whether to initialize git now (recommended before Phase 2, to get real diff review and rollback capability) or continue file-based. | You. |
+| 9 | ~~This repository has no git history~~ — **resolved 2026-08-13**: git initialized at Phase 2 kickoff (user's explicit choice), with an initial baseline commit capturing all Phase 1 work, and atomic commits per Phase 2 step from that point on. | None — informational. | — |
+
+## 16. Phase 2 execution log
+
+**Authorisation:** user authorised Phase 2 start on 2026-08-13, as sole decision-maker for this session (no formal multi-stakeholder RACI named — see residual finding below), using the plan's proposed tenancy default (§3.2: single logical Postgres database, application-enforced + DB-constrained `companyId` scope, RLS deferred to a later hardening pass, not required at go-live). Custom `Company`/`CompanyMembership` tables were chosen over Better Auth's official `organization` plugin — the plugin's flat, generic SaaS model doesn't fit the Group→Company hierarchy or the domain-specific fields (NUIT, alvará, tax regime, bank accounts) without fighting its assumptions.
+
+Grounding note: this slice was designed from a **direct extraction of the functional-map PDF** (§02 Arquitectura Multi-Empresa, §03 Identidade/Acessos/Perfis, §23 Matriz de Permissões, §24 Modelo de Dados), not only the plan's own summary — the PDF specifies exact field names, a 16-role catalog, and a full RBAC matrix that materially sharpened the design versus §3.2 of this document.
+
+| ID | Status | Task | Result |
+|---|---|---|---|
+| P2-01 | `DONE` | Data-model foundation, minimal scope (user-selected, not full RBAC): `Group`, `Company`, `BankAccount`, `CompanyMembership`, `Session.activeCompanyId`. | `api/prisma/schema.prisma` — new models matching Mapa Funcional §2.2 field names exactly (`legalName`/`nome_legal`, `nuit` unique, `taxRegime`, `defaultVatRate`, `baseCurrency`, `alvaraClass`/`alvaraExpiresAt`, `active`). `CompanyMembership` is a minimal enum-role join (`COMPANY_ADMIN`/`MEMBER`), not yet the full §3.2 Atribuição (role catalog, scope, approval limit, temporal validity) — deferred to the next slice by explicit user choice. `activeCompanyId` added to `Session` via `session.additionalFields` in `auth.config.ts` (same pattern as existing `user.additionalFields`), not by hand-editing Better Auth's core schema. Migration `20260813214400_add_group_company_foundation` created and applied against a local, empty (0-table, never-migrated) Postgres instance — no Greenbush data present or touched. Build, unit tests (13/13), e2e (3/3) all green after. |
+| P2-02 | `DONE` | Bugfix discovered while creating the above migration: duplicate `attendance_sheets_multiple` migration (see residual finding). | Removed the redundant migration folder; confirmed via `prisma migrate status` that the local database had zero applied migrations, so no drift risk. This also unblocks `prisma migrate deploy` against any fresh database going forward — it would have failed identically before this fix. |
+
+### Phase 2 residual findings and decisions required (in addition to the Phase 1 register above)
+
+| # | Finding | Action needed | Owner |
+|---|---|---|---|
+| 1 | No formal RACI/named stakeholders exist for Phase 2 (`D0-10`, `D0-02`, `D0-06`, `D0-09` in §14.2 remain unresolved) — the user proceeded as sole decision-maker for this session rather than convening the formal gate. | Acceptable for continued draft/technical work; real company legal/fiscal data, a staging environment, and production go-live still need the actual named owners and decisions before Phase 2 can be considered *complete*, not just started. | Sponsor. |
+| 2 | `CompanyMembership` is intentionally a minimal placeholder — no scope (project/warehouse/direction), no per-assignment approval limit, no temporal validity, and no dynamic `Papel`/`Permissão` catalog (the 16-role matrix in §23). Existing `UserPermission`/`PermissionSection` continues to govern fine-grained module access, orthogonally, for now. | Next Phase 2 slice: design and build the full Atribuição model, seed the 16-role catalog with its C/R/A/T matrix from §23, and wire the segregation-of-duties rule (same user can't both request and approve). | You + whoever owns product/process design for MT. |
+| 3 | No company-isolation guard exists yet — `Company`/`CompanyMembership` are pure data model with no enforcement layer. Nothing in the running application currently reads or requires `companyId` scope on any existing operational record (Lead, Project, etc.). | Next slice (deferred by explicit user choice this session): the actual scope/guard mechanism, plus retrofitting `companyId` onto existing operational tables — that's a schema-migration decision of its own and should probably get its own explicit go-ahead given it touches every existing table. | You. |
+| 4 | Company/BankAccount fields were modeled from the PDF directly, but the PDF's `24.2` cross-cutting rules (every record needs `criado_por`/`actualizado_por` actor tracking, not just timestamps; money at 4 decimal places, not 2) are not yet applied anywhere, including these new tables. | Decide whether to retrofit actor-tracking and the 4-decimal money convention now (touches new tables only, cheap) or defer to when the broader operational schema gets `companyId` (finding #3), since that's a bigger migration anyway. | You. |
