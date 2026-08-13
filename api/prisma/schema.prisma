@@ -243,6 +243,32 @@ enum InvoiceDocType {
   RECEIPT
 }
 
+// --- Grupo e Empresas (multi-empresa — Mapa Funcional §02/§03) ---
+
+// regime_iva — Mapa Funcional §2.2. Determina o cálculo do IVA nos documentos.
+enum TaxRegime {
+  NORMAL
+  ISENTO
+  SIMPLIFICADO
+}
+
+// moeda_base — Mapa Funcional §2.2. MZN por omissão; USD para contratos com
+// financiadores internacionais.
+enum Currency {
+  MZN
+  USD
+}
+
+// Papel de base da Atribuição (CompanyMembership) — versão mínima da Fase 2.
+// O catálogo completo de 16 papéis com âmbito/limite de aprovação/validade
+// (Mapa Funcional §3.2/§23) fica para uma fatia seguinte; por agora isto só
+// distingue quem gere a ficha da empresa de quem tem acesso operacional.
+// Permissões finas por módulo continuam via UserPermission/PermissionSection.
+enum CompanyMembershipRole {
+  COMPANY_ADMIN
+  MEMBER
+}
+
 // ═════════════════════════════════════════════════════════════════════════
 // AUTH — Better Auth core (não alterar a estrutura, só estender relações)
 // ═════════════════════════════════════════════════════════════════════════
@@ -275,6 +301,9 @@ model User {
   notifications Notification[]
   permissions   UserPermission[]
 
+  // Empresas do Grupo M&T a que este utilizador tem acesso (Mapa Funcional §3.2)
+  companyMemberships CompanyMembership[]
+
   // Ligação opcional 1-1 a Staff (colaborador operacional) — nunca a mesma entidade
   staff Staff?
 
@@ -305,6 +334,13 @@ model Session {
   ipAddress      String?
   userAgent      String?
   impersonatedBy String?
+
+  // Contexto de empresa activo (Mapa Funcional §3.1 "Sessão Contextualizada")
+  // — campo gerido via session.additionalFields em auth.config.ts, mesmo
+  // padrão usado para os additionalFields de User acima. Nulo enquanto o
+  // utilizador não selecciona uma empresa (ou não tem nenhuma atribuída).
+  activeCompanyId String?
+  activeCompany   Company? @relation(fields: [activeCompanyId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -345,6 +381,108 @@ model Verification {
   updatedAt DateTime @updatedAt
 
   @@map("verification")
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// GRUPO E EMPRESAS — fundação multi-empresa (Mapa Funcional §02/§03/§24.1)
+//
+// Fase 2 (fundação mínima): modelo de dados só. Sem guarda de isolamento por
+// empresa, sem catálogo de Papéis/Atribuição rico com âmbito+limite de
+// aprovação+validade (Mapa Funcional §3.2/§23) — fica para uma fatia
+// seguinte. RLS do Postgres deliberadamente adiada (MT-MIGRATION-PLAN.md
+// §3.2): isolamento por agora é aplicação + constraint de base de dados.
+// ═════════════════════════════════════════════════════════════════════════
+
+model Group {
+  id   String @id @default(cuid())
+  name String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companies Company[]
+
+  @@map("group")
+}
+
+model Company {
+  id      String @id @default(cuid())
+  groupId String
+  group   Group  @relation(fields: [groupId], references: [id])
+
+  // Mapa Funcional §2.2 — Campos da entidade Empresa
+  legalName String // nome_legal — designação social completa
+  shortName String // nome_curto — usado em listas e no selector de empresa
+  nuit      String @unique // nuit — único no grupo, 9 dígitos (validado na app)
+
+  logoUrl      String? // logotipo — apresentado no selector e nos documentos emitidos
+  brandColor   String? // cor_identidade — cor nos gráficos comparativos do dashboard de grupo
+  address      String? // sede
+  contactPhone String?
+  contactEmail String?
+
+  alvaraClass     String? // alvara_classe — determina elegibilidade a concursos por valor
+  alvaraExpiresAt DateTime? // alvara_validade — alerta a 90/60/30 dias da expiração
+
+  taxRegime      TaxRegime @default(NORMAL) // regime_iva
+  defaultVatRate Decimal   @default(16) @db.Decimal(5, 2) // taxa_iva_padrao — % por omissão, alterável por documento
+  baseCurrency   Currency  @default(MZN) // moeda_base
+
+  // activa — empresa inactiva deixa de aceitar novos registos mas mantém
+  // histórico consultável (não é um soft-delete: histórico continua ligado).
+  active Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bankAccounts   BankAccount[]
+  memberships    CompanyMembership[]
+  activeSessions Session[]
+
+  @@map("company")
+}
+
+// contas_bancarias (Mapa Funcional §2.2) — lista por empresa, nunca consolidada.
+model BankAccount {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  bankName      String // banco
+  accountHolder String // titular
+  accountNumber String // número
+  nib           String? // NIB
+  iban          String? // IBAN
+  currency      Currency @default(MZN)
+  active        Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("bank_account")
+}
+
+// atribuicao_acesso (Mapa Funcional §3.2) — versão mínima da Fase 2: liga
+// utilizador a empresa. Âmbito (projecto/armazém/direcção), limite de
+// aprovação e validade temporal ficam para a fatia de RBAC completo.
+model CompanyMembership {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  role   CompanyMembershipRole @default(MEMBER)
+  active Boolean               @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Um utilizador tem no máximo uma atribuição por empresa nesta versão
+  // mínima (o Mapa Funcional permite acumular vários papéis por empresa —
+  // fica para quando "role" deixar de ser um enum único).
+  @@unique([userId, companyId])
+  @@map("company_membership")
 }
 
 // ═════════════════════════════════════════════════════════════════════════

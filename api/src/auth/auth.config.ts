@@ -88,6 +88,20 @@ export const auth = betterAuth({
     },
   },
 
+  // Contexto de empresa activo (Mapa Funcional §3.1 "Sessão Contextualizada").
+  // Fase 2 fundação mínima — só o campo; seleccionar/trocar de empresa e
+  // validar que o utilizador tem CompanyMembership activa fica para a fatia
+  // de guarda de isolamento (ver MT-MIGRATION-PLAN.md).
+  session: {
+    additionalFields: {
+      activeCompanyId: {
+        type: 'string',
+        required: false,
+        input: false, // only server-side writes, via a dedicated endpoint
+      },
+    },
+  },
+
   plugins: [
     admin({
       ac,
