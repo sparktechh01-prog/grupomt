@@ -1,0 +1,16 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts", "tsx", "mjs", "jsx"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)sx?$": "ts-jest",
+    "^.+\\.mjs$": "babel-jest"
+  },
+  "moduleNameMapper": {
+    "^(\\.\\.?\\/.+)\\.js$": "$1"
+  },
+  "transformIgnorePatterns": [
+    "node_modules/(?!.*better-auth)"
+  ]
+}

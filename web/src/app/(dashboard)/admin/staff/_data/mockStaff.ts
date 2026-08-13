@@ -1,0 +1,148 @@
+export type StaffEmploymentType = "EMPLOYEE" | "FREELANCER";
+
+export interface StaffMember {
+  id: string;
+  fullName: string;
+  role: string;
+  employmentType: StaffEmploymentType;
+  dailyCostMzn: number;
+  active: boolean;
+  availability?: string;
+  phone?: string;
+  email?: string;
+}
+
+export const MOCK_STAFF: StaffMember[] = [
+  {
+    id: "s1",
+    fullName: "Carlos Nhantumbo",
+    role: "Director de produção",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 8500,
+    active: true,
+    phone: "+258 84 100 1111",
+    email: "carlos@greenbush.mz",
+    availability: "Disponível",
+  },
+  {
+    id: "s2",
+    fullName: "Fátima Sitoe",
+    role: "Gestora de projecto",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 7200,
+    active: true,
+    phone: "+258 82 200 2222",
+    email: "fatima@greenbush.mz",
+    availability: undefined,
+  },
+  {
+    id: "s3",
+    fullName: "Hélio Macuácua",
+    role: "Técnico de som",
+    employmentType: "FREELANCER",
+    dailyCostMzn: 4500,
+    active: true,
+    phone: "+258 86 300 3333",
+    email: "helio.sound@gmail.com",
+    availability: "Indisponível 10–20 Jul",
+  },
+  {
+    id: "s4",
+    fullName: "Lurdes Cossa",
+    role: "Técnica de iluminação",
+    employmentType: "FREELANCER",
+    dailyCostMzn: 4000,
+    active: true,
+    phone: "+258 84 400 4444",
+    email: undefined,
+    availability: undefined,
+  },
+  {
+    id: "s5",
+    fullName: "Mário Tembe",
+    role: "Coordenador de logística",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 6000,
+    active: true,
+    phone: "+258 82 500 5555",
+    email: "mario@greenbush.mz",
+    availability: undefined,
+  },
+  {
+    id: "s6",
+    fullName: "Sónia Guiamba",
+    role: "Designer gráfica",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 5500,
+    active: true,
+    phone: "+258 86 600 6666",
+    email: "sonia@greenbush.mz",
+    availability: undefined,
+  },
+  {
+    id: "s7",
+    fullName: "Pedro Bila",
+    role: "Técnico audiovisual",
+    employmentType: "FREELANCER",
+    dailyCostMzn: 3500,
+    active: false,
+    phone: "+258 84 700 7777",
+    email: undefined,
+    availability: "Em pausa",
+  },
+  {
+    id: "s8",
+    fullName: "Ana Chirindza",
+    role: "Assistente de produção",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 4800,
+    active: true,
+    phone: "+258 82 800 8888",
+    email: "ana@greenbush.mz",
+    availability: undefined,
+  },
+  {
+    id: "s9",
+    fullName: "Joaquim Mondlane",
+    role: "Motorista / Logística",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 3200,
+    active: true,
+    phone: "+258 86 900 9999",
+    email: undefined,
+    availability: undefined,
+  },
+  {
+    id: "s10",
+    fullName: "Berta Nuvunga",
+    role: "Produtora executiva",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 9000,
+    active: true,
+    phone: "+258 84 010 0101",
+    email: "berta@greenbush.mz",
+    availability: undefined,
+  },
+  {
+    id: "s11",
+    fullName: "Tomás Guambe",
+    role: "Técnico de vídeo",
+    employmentType: "FREELANCER",
+    dailyCostMzn: 5000,
+    active: true,
+    phone: "+258 82 011 1011",
+    email: "tomas.video@gmail.com",
+    availability: "Disponível fins de semana",
+  },
+  {
+    id: "s12",
+    fullName: "Graça Machava",
+    role: "Assistente administrativa",
+    employmentType: "EMPLOYEE",
+    dailyCostMzn: 3800,
+    active: true,
+    phone: "+258 86 012 1212",
+    email: "graca@greenbush.mz",
+    availability: undefined,
+  },
+];

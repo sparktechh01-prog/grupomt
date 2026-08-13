@@ -1,0 +1,70 @@
+# Single-host reference/staging deployment built on the production
+# Dockerfiles (api/Dockerfile, web/Dockerfile). This is NOT a replacement for
+# the managed Postgres/Redis/object-storage/secrets stack to be decided under
+# D0-06 (see MT-MIGRATION-PLAN.md) — it exists so the built images can be
+# validated end-to-end on any Docker-capable host while that decision is
+# pending, and as a disposable staging environment in the meantime.
+#
+# Compose reads POSTGRES_* below from a `.env` file at the repo root
+# (compose's default `--env-file` lookup — see
+# https://docs.docker.com/compose/environment-variables/set-environment-variables/).
+# Application runtime config (DATABASE_URL, BETTER_AUTH_SECRET, etc.) is
+# injected separately via `env_file: api/.env.staging`, which you create from
+# api/.env.example — never commit it.
+#
+# Usage:
+#   printf 'POSTGRES_USER=grupomt\nPOSTGRES_PASSWORD=<generate one>\nPOSTGRES_DB=grupomt\n' > .env
+#   cp api/.env.example api/.env.staging   # fill in real values, matching the .env above
+#   docker compose -f compose.staging.yml build
+#   docker compose -f compose.staging.yml --profile migrate run --rm migrate
+#   docker compose -f compose.staging.yml up -d db redis api web
+#
+# Rollback: redeploy the previous known-good image tag for `api`/`web`; only
+# re-run the `migrate` job if a forward-fix migration was released — never
+# revert a schema by editing/deleting applied migrations.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in repo-root .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in repo-root .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set in repo-root .env}
+    volumes:
+      - staging-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  # `prisma migrate deploy` against `db`, using the same image as `api`.
+  # Only runs when explicitly invoked with --profile migrate; excluded from
+  # a plain `up` so a routine restart can never trigger a schema change.
+  migrate:
+    build: ./api
+    env_file: api/.env.staging
+    depends_on: [db]
+    command: ["pnpm", "exec", "prisma", "migrate", "deploy"]
+    profiles: ["migrate"]
+
+  api:
+    build: ./api
+    env_file: api/.env.staging
+    depends_on: [db, redis]
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_ORIGIN: ${NEXT_PUBLIC_API_ORIGIN:-http://localhost:3000}
+    depends_on: [api]
+    ports:
+      - "3001:3000"
+    restart: unless-stopped
+
+volumes:
+  staging-db-data:

@@ -1,0 +1,15 @@
+# Cada workspace (api/, web/) tem o seu próprio .gitignore mais específico;
+# isto cobre só o que é transversal ao repositório.
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Docker Compose local
+.env

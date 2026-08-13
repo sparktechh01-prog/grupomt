@@ -1,0 +1,30 @@
+{
+  "status": "healthy",
+  "timestamp": "2026-05-09T13:00:00.000Z",
+  "uptime": 86400.52,
+  "responseTimeMs": 42,
+  "environment": "production",
+  "service": "api",
+  "stack": "nestjs",
+  "deploymentServer": "cloud-vercel",
+  "project": "admin_dashboard",
+  "summary": {
+    "total": 1,
+    "healthy": 1,
+    "degraded": 0,
+    "unhealthy": 0,
+    "criticalFailures": 0
+  },
+  "services": {
+    "database": {
+      "critical": true,
+      "healthy": true,
+      "status": "up",
+      "checks": {
+        "configuration": { "status": "ok" },
+        "connectivity": { "status": "ok" },
+        "migration": { "status": "ok" }
+      }
+    }
+  }
+}

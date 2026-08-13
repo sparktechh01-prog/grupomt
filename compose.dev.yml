@@ -1,0 +1,26 @@
+# Ambiente de desenvolvimento local: Postgres (Prisma) + Redis (BullMQ).
+# DATABASE_URL/REDIS_URL conforme api/.env.example.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: greenbush
+    ports:
+      - "5432:5432"
+    volumes:
+      - greenbush-db-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  noop:
+    image: alpine:3.21
+    command: ["sleep", "infinity"]
+    profiles: ["minimal"]
+
+volumes:
+  greenbush-db-data:

@@ -1,0 +1,38 @@
+overrides:
+  # Phase 1 dependency-vulnerability remediation — pin transitive packages to
+  # patched versions without bumping any direct dependency's major version.
+  # Re-run `pnpm audit --prod` after any lockfile update and revisit these.
+  multer: ^2.2.0
+  fast-uri: ^3.1.5
+  js-yaml@4: ^4.3.1
+  hono: ^4.12.34
+  '@hono/node-server': ^1.19.15
+  body-parser: ^2.3.0
+  qs: ^6.15.2
+  valibot: ^1.4.2
+  undici: ^6.28.0
+  # Dev-tooling-only findings (jest/eslint/babel/supertest chains) — same
+  # patch/minor-only policy applied for consistency, not required by the
+  # Phase 1 "production dependency" exit bar.
+  form-data: ^4.0.6
+  brace-expansion: ^2.1.2
+  js-yaml@3: ^3.15.0
+  '@babel/core': ^7.29.1
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - '@prisma/engines'
+  - esbuild
+  - msgpackr-extract
+  - prisma
+  - unrs-resolver
+ignoredBuiltDependencies:
+  - '@scarf/scarf'
+allowBuilds:
+  '@nestjs/core': true
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  esbuild: true
+  msgpackr-extract: true
+  prisma: true
+  puppeteer: true
+  unrs-resolver: true

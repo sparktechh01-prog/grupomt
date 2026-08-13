@@ -1,0 +1,7 @@
+{
+  "_comment": "Trecho público apenas para ler formato; resposta verdadeira = GET /api/health/so.",
+  "status": "healthy",
+  "service": "api",
+  "stack": "nestjs",
+  "project": "architecture_demo"
+}
