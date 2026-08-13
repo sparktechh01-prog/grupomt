@@ -26,6 +26,7 @@ import { SuppliersModule } from './suppliers/suppliers.module';
 import { ClientPortalModule } from './client-portal/client-portal.module';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { FinancialModule } from './financial/financial.module';
+import { CompaniesModule } from './companies/companies.module';
 
 @Module({
   imports: [
@@ -51,6 +52,7 @@ import { FinancialModule } from './financial/financial.module';
     TasksModule,
     StaffModule,
     AccessControlModule,
+    CompaniesModule,
     SettingsModule,
     CatalogModule,
     SuppliersModule,

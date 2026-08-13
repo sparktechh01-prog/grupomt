@@ -25,7 +25,14 @@ export class LoggingInterceptor implements NestInterceptor {
     return next.handle().pipe(
       tap({
         next: () =>
-          this.log(method, originalUrl, res.statusCode, start, userId, requestId),
+          this.log(
+            method,
+            originalUrl,
+            res.statusCode,
+            start,
+            userId,
+            requestId,
+          ),
         error: () =>
           this.log(
             method,
