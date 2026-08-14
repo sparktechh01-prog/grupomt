@@ -82,3 +82,13 @@ export type AuditLog = Prisma.AuditLogModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model SequenceCounter
+ * 
+ */
+export type SequenceCounter = Prisma.SequenceCounterModel
+/**
+ * Model Projecto
+ * 
+ */
+export type Projecto = Prisma.ProjectoModel

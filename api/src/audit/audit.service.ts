@@ -23,6 +23,12 @@ export interface StateTransitionInput {
   field: string;
   from: string | number | null;
   to: string | number | null;
+  /**
+   * Contexto adicional mesclado em `newValues` — ex. a justificação exigida
+   * ao retomar um projecto suspenso (§5.3). Opcional: a maioria das
+   * transições não precisa de mais que from/to.
+   */
+  context?: Record<string, unknown>;
 }
 
 /**
@@ -81,7 +87,7 @@ export class AuditService {
       entityId: input.entityId,
       action: AuditAction.UPDATE,
       oldValues: { [input.field]: input.from },
-      newValues: { [input.field]: input.to },
+      newValues: { [input.field]: input.to, ...input.context },
     });
   }
 }

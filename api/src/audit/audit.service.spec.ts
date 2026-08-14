@@ -95,6 +95,27 @@ describe('AuditService', () => {
       });
     });
 
+    it('mescla context em newValues quando fornecido', async () => {
+      const { service, prisma } = makeService();
+      await service.logStateTransition({
+        actorId: 'u1',
+        entityType: 'Projecto',
+        entityId: 'p1',
+        field: 'estado',
+        from: 'SUSPENSO',
+        to: 'ACTIVO',
+        context: { justificativa: 'Financiamento reposto.' },
+      });
+
+      const [[{ data }]] = prisma.auditLog.create.mock.calls as [
+        [{ data: { newValues: unknown } }],
+      ];
+      expect(data.newValues).toEqual({
+        estado: 'ACTIVO',
+        justificativa: 'Financiamento reposto.',
+      });
+    });
+
     it('actorId é obrigatório em TypeScript — §24.2 exige autor', () => {
       // Verificação de tipo, não de runtime: StateTransitionInput.actorId
       // não é opcional. Se alguém o tornar opcional, isto deixa de compilar.

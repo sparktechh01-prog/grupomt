@@ -16,7 +16,8 @@ export const COMPANY_SCOPED_MODELS = new Set<string>([
   'BankAccount',
   'CompanyMembership',
   'AtribuicaoAcesso',
-  // A2+: Projecto, NoOrcamental, ArtigoMapaQuantidades, OrcamentoNo, ...
+  'Projecto',
+  // A2+: NoOrcamental, ArtigoMapaQuantidades, OrcamentoNo, ...
   // A3+: AutoMedicao, FacturaEmitida, Recebimento, ...
   // A4+: BAM, Requisicao, OrdemCompra, Armazem, MovimentoStock, ...
 ]);
@@ -34,6 +35,14 @@ export const COMPANY_SCOPE_EXEMPTIONS = new Map<string, string>([
       'explícito de cada chamador via AuditService, não injectado pelo ' +
       'ScopedPrismaService. Forçar todo o log de auditoria a passar por um ' +
       'companyId de sessão impediria auditar acções sem empresa activa.',
+  ],
+  [
+    'SequenceCounter',
+    'Acedido via $queryRaw (INSERT...ON CONFLICT...RETURNING, ver ' +
+      'src/common/sequence.ts), fora da extensão $allOperations do ' +
+      'ScopedPrismaService — SQL em bruto não passa pela query engine que a ' +
+      'extensão intercepta. Registá-lo aqui seria enganoso: implicaria uma ' +
+      'protecção que não existe. O companyId vem explícito de cada chamador.',
   ],
 ]);
 

@@ -25,6 +25,11 @@ const CRIADO_POR_EXEMPTIONS: Record<string, string> = {
 const DECIMAL_EXEMPTIONS: Record<string, string> = {
   'Company.defaultVatRate':
     'Percentagem (taxa_iva_padrao), não dinheiro nem quantidade.',
+  'Projecto.percentagemAdiantamento':
+    'Percentagem contratual, não dinheiro nem quantidade.',
+  'Projecto.percentagemContingencias':
+    'Percentagem contratual, não dinheiro nem quantidade.',
+  'Projecto.taxaIva': 'Percentagem (taxa_iva), não dinheiro nem quantidade.',
 };
 
 const MONEY_PRECISION = '@db.Decimal(19, 4)';

@@ -170,6 +170,9 @@ model User {
   atribuicoes           AtribuicaoAcesso[] @relation("AtribuicaoUtilizador")
   atribuicoesConcedidas AtribuicaoAcesso[] @relation("AtribuicaoConcedidaPor")
 
+  // Projectos onde este utilizador é o gestor (§5.1 gestor_projecto_id).
+  projectosGeridos Projecto[]
+
   @@map("user")
 }
 
@@ -316,6 +319,7 @@ model Company {
   memberships    CompanyMembership[]
   atribuicoes    AtribuicaoAcesso[]
   activeSessions Session[]
+  projectos      Projecto[]
 
   @@map("company")
 }
@@ -500,4 +504,104 @@ model Notification {
   readAt  DateTime?
 
   createdAt DateTime @default(now())
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// PROJECTOS E OBRAS — Mapa Funcional §05
+// ═════════════════════════════════════════════════════════════════════════
+
+// tipo (§5.1) — determina o regime contratual aplicável.
+enum ProjectType {
+  EMPREITADA_PUBLICA
+  EMPREITADA_PRIVADA
+  MANUTENCAO
+  PRESTACAO_SERVICOS
+}
+
+// estado (§5.1/§5.3). A frase introdutória de §5.1 fala em "5 estados", mas a
+// tabela de transições de §5.3 lista Em garantia -> Encerrado como transição
+// válida — Encerrado não está nos 5 nomeados. Tratada a tabela (mais
+// detalhada) como autoritativa sobre o resumo: 6 estados reais. Ver
+// ProjectStateMachine para as transições permitidas.
+enum ProjectStatus {
+  PLANEAMENTO
+  ACTIVO
+  SUSPENSO
+  CONCLUIDO
+  EM_GARANTIA
+  ENCERRADO
+}
+
+// Contador atómico por (empresa, série) — germe do que a fase A1-14
+// generaliza para todas as séries documentais (Requisição, Auto, Ordem de
+// Compra, ...). Construído aqui, restrito a 'PROJ', porque Projecto.codigo é
+// o primeiro consumidor real; generalizar antes disso seria adivinhar a
+// forma de séries que ainda não existem.
+//
+// Uma única UPDATE...RETURNING é atómica em Postgres via MVCC — não precisa
+// de $transaction nem de lock explícito. Ver src/common/sequence.ts.
+model SequenceCounter {
+  companyId String
+  series    String
+  value     Int    @default(0)
+
+  @@id([companyId, series])
+  @@map("sequence_counter")
+}
+
+// projecto (§5.1) — a empreitada, contrato ou serviço. Raiz da árvore de
+// decomposição da obra (§5.2): Projecto -> Edifício -> Especialidade ->
+// Capítulo -> Artigo, construída nas fatias seguintes (A2-02+).
+model Projecto {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  codigo       String // sequencial por empresa, ex. Proj-006 — ver SequenceCounter
+  designacao   String // designação oficial da empreitada, tal como consta do contrato
+  donoObra     String // entidade contratante
+  financiador  String? // quando distinto do dono de obra
+  fiscalizacao String? // contraparte na aprovação de BAMs e autos
+
+  tipo ProjectType
+
+  localizacao String // província, distrito e localidade
+  // coordenadas — não é dinheiro nem quantidade, por isso Float em vez de
+  // Decimal(19,4)/(18,3): a precisão de arredondamento decimal não é uma
+  // preocupação para latitude/longitude.
+  latitude    Float?
+  longitude   Float?
+
+  valorContratado          Decimal  @db.Decimal(19, 4) // valor da adjudicação sem IVA
+  percentagemAdiantamento  Decimal? @db.Decimal(5, 2) // tipicamente 20%
+  percentagemContingencias Decimal? @db.Decimal(5, 2) // tipicamente 10%
+  taxaIva                  Decimal  @default(16) @db.Decimal(5, 2)
+
+  // data_consignacao (§5.1) — nula em Planeamento; obrigatória a partir daí.
+  // A tabela §5.3 diz que a transição para Activo se dá "mediante registo da
+  // data de consignação" — por isso não é NOT NULL ao nível da base de
+  // dados, é imposta pela máquina de estados (ver project-state-machine.ts).
+  dataConsignacao       DateTime?
+  prazoDias             Int
+  // Calculada em dataConsignacao + prazoDias na transição para Activo.
+  // "ajustada por prorrogações aprovadas" (§5.1) fica para quando
+  // Prorrogacao existir (A2-09) — por agora não há prorrogação a aplicar.
+  dataConclusaoPrevista DateTime?
+
+  estado ProjectStatus @default(PLANEAMENTO)
+
+  gestorProjectoId String // destinatário principal dos alertas do projecto
+  gestorProjecto   User   @relation(fields: [gestorProjectoId], references: [id])
+
+  periodoGarantiaMeses Int?
+
+  // §24.2 regra 1 — actor tracking em todo o registo operacional.
+  criadoPor      String?
+  actualizadoPor String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([companyId, codigo])
+  @@index([companyId, estado])
+  @@map("projecto")
 }

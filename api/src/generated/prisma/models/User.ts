@@ -285,6 +285,7 @@ export type UserWhereInput = {
   companyMemberships?: Prisma.CompanyMembershipListRelationFilter
   atribuicoes?: Prisma.AtribuicaoAcessoListRelationFilter
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoListRelationFilter
+  projectosGeridos?: Prisma.ProjectoListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -312,6 +313,7 @@ export type UserOrderByWithRelationInput = {
   companyMemberships?: Prisma.CompanyMembershipOrderByRelationAggregateInput
   atribuicoes?: Prisma.AtribuicaoAcessoOrderByRelationAggregateInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoOrderByRelationAggregateInput
+  projectosGeridos?: Prisma.ProjectoOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -342,6 +344,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   companyMemberships?: Prisma.CompanyMembershipListRelationFilter
   atribuicoes?: Prisma.AtribuicaoAcessoListRelationFilter
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoListRelationFilter
+  projectosGeridos?: Prisma.ProjectoListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -415,6 +418,7 @@ export type UserCreateInput = {
   companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -442,6 +446,7 @@ export type UserUncheckedCreateInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUpdateInput = {
@@ -469,6 +474,7 @@ export type UserUpdateInput = {
   companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -496,6 +502,7 @@ export type UserUncheckedUpdateInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -762,6 +769,20 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type UserCreateNestedOneWithoutProjectosGeridosInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProjectosGeridosInput, Prisma.UserUncheckedCreateWithoutProjectosGeridosInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectosGeridosInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProjectosGeridosNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProjectosGeridosInput, Prisma.UserUncheckedCreateWithoutProjectosGeridosInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectosGeridosInput
+  upsert?: Prisma.UserUpsertWithoutProjectosGeridosInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjectosGeridosInput, Prisma.UserUpdateWithoutProjectosGeridosInput>, Prisma.UserUncheckedUpdateWithoutProjectosGeridosInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   name: string
@@ -786,6 +807,7 @@ export type UserCreateWithoutSessionsInput = {
   companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -812,6 +834,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -854,6 +877,7 @@ export type UserUpdateWithoutSessionsInput = {
   companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -880,6 +904,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -906,6 +931,7 @@ export type UserCreateWithoutAccountsInput = {
   companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -932,6 +958,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -974,6 +1001,7 @@ export type UserUpdateWithoutAccountsInput = {
   companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1000,6 +1028,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserCreateWithoutCompanyMembershipsInput = {
@@ -1026,6 +1055,7 @@ export type UserCreateWithoutCompanyMembershipsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateWithoutCompanyMembershipsInput = {
@@ -1052,6 +1082,7 @@ export type UserUncheckedCreateWithoutCompanyMembershipsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserCreateOrConnectWithoutCompanyMembershipsInput = {
@@ -1094,6 +1125,7 @@ export type UserUpdateWithoutCompanyMembershipsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCompanyMembershipsInput = {
@@ -1120,6 +1152,7 @@ export type UserUncheckedUpdateWithoutCompanyMembershipsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserCreateWithoutAtribuicoesInput = {
@@ -1146,6 +1179,7 @@ export type UserCreateWithoutAtribuicoesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateWithoutAtribuicoesInput = {
@@ -1172,6 +1206,7 @@ export type UserUncheckedCreateWithoutAtribuicoesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserCreateOrConnectWithoutAtribuicoesInput = {
@@ -1203,6 +1238,7 @@ export type UserCreateWithoutAtribuicoesConcedidasInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateWithoutAtribuicoesConcedidasInput = {
@@ -1229,6 +1265,7 @@ export type UserUncheckedCreateWithoutAtribuicoesConcedidasInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserCreateOrConnectWithoutAtribuicoesConcedidasInput = {
@@ -1271,6 +1308,7 @@ export type UserUpdateWithoutAtribuicoesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAtribuicoesInput = {
@@ -1297,6 +1335,7 @@ export type UserUncheckedUpdateWithoutAtribuicoesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUpsertWithoutAtribuicoesConcedidasInput = {
@@ -1334,6 +1373,7 @@ export type UserUpdateWithoutAtribuicoesConcedidasInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAtribuicoesConcedidasInput = {
@@ -1360,6 +1400,7 @@ export type UserUncheckedUpdateWithoutAtribuicoesConcedidasInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1386,6 +1427,7 @@ export type UserCreateWithoutAuditLogsInput = {
   companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1412,6 +1454,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1454,6 +1497,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1480,6 +1524,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -1506,6 +1551,7 @@ export type UserCreateWithoutNotificationsInput = {
   companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -1532,6 +1578,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+  projectosGeridos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutGestorProjectoInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -1574,6 +1621,7 @@ export type UserUpdateWithoutNotificationsInput = {
   companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUpdateManyWithoutGestorProjectoNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1600,6 +1648,131 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
   atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
+  projectosGeridos?: Prisma.ProjectoUncheckedUpdateManyWithoutGestorProjectoNestedInput
+}
+
+export type UserCreateWithoutProjectosGeridosInput = {
+  id?: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  phone?: string | null
+  functionalArea?: string | null
+  avatarUrl?: string | null
+  lastLoginAt?: Date | string | null
+  mustChangePassword?: boolean
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  companyMemberships?: Prisma.CompanyMembershipCreateNestedManyWithoutUserInput
+  atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutUserInput
+  atribuicoesConcedidas?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutConcedidoPorUserInput
+}
+
+export type UserUncheckedCreateWithoutProjectosGeridosInput = {
+  id?: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  phone?: string | null
+  functionalArea?: string | null
+  avatarUrl?: string | null
+  lastLoginAt?: Date | string | null
+  mustChangePassword?: boolean
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  companyMemberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
+  atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutUserInput
+  atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutConcedidoPorUserInput
+}
+
+export type UserCreateOrConnectWithoutProjectosGeridosInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProjectosGeridosInput, Prisma.UserUncheckedCreateWithoutProjectosGeridosInput>
+}
+
+export type UserUpsertWithoutProjectosGeridosInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProjectosGeridosInput, Prisma.UserUncheckedUpdateWithoutProjectosGeridosInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProjectosGeridosInput, Prisma.UserUncheckedCreateWithoutProjectosGeridosInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProjectosGeridosInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProjectosGeridosInput, Prisma.UserUncheckedUpdateWithoutProjectosGeridosInput>
+}
+
+export type UserUpdateWithoutProjectosGeridosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  functionalArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  companyMemberships?: Prisma.CompanyMembershipUpdateManyWithoutUserNestedInput
+  atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutUserNestedInput
+  atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUpdateManyWithoutConcedidoPorUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProjectosGeridosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  functionalArea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mustChangePassword?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  companyMemberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
+  atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutUserNestedInput
+  atribuicoesConcedidas?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutConcedidoPorUserNestedInput
 }
 
 
@@ -1615,6 +1788,7 @@ export type UserCountOutputType = {
   companyMemberships: number
   atribuicoes: number
   atribuicoesConcedidas: number
+  projectosGeridos: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1625,6 +1799,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   companyMemberships?: boolean | UserCountOutputTypeCountCompanyMembershipsArgs
   atribuicoes?: boolean | UserCountOutputTypeCountAtribuicoesArgs
   atribuicoesConcedidas?: boolean | UserCountOutputTypeCountAtribuicoesConcedidasArgs
+  projectosGeridos?: boolean | UserCountOutputTypeCountProjectosGeridosArgs
 }
 
 /**
@@ -1686,6 +1861,13 @@ export type UserCountOutputTypeCountAtribuicoesConcedidasArgs<ExtArgs extends ru
   where?: Prisma.AtribuicaoAcessoWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProjectosGeridosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectoWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1712,6 +1894,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   companyMemberships?: boolean | Prisma.User$companyMembershipsArgs<ExtArgs>
   atribuicoes?: boolean | Prisma.User$atribuicoesArgs<ExtArgs>
   atribuicoesConcedidas?: boolean | Prisma.User$atribuicoesConcedidasArgs<ExtArgs>
+  projectosGeridos?: boolean | Prisma.User$projectosGeridosArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1784,6 +1967,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   companyMemberships?: boolean | Prisma.User$companyMembershipsArgs<ExtArgs>
   atribuicoes?: boolean | Prisma.User$atribuicoesArgs<ExtArgs>
   atribuicoesConcedidas?: boolean | Prisma.User$atribuicoesConcedidasArgs<ExtArgs>
+  projectosGeridos?: boolean | Prisma.User$projectosGeridosArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1799,6 +1983,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     companyMemberships: Prisma.$CompanyMembershipPayload<ExtArgs>[]
     atribuicoes: Prisma.$AtribuicaoAcessoPayload<ExtArgs>[]
     atribuicoesConcedidas: Prisma.$AtribuicaoAcessoPayload<ExtArgs>[]
+    projectosGeridos: Prisma.$ProjectoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2219,6 +2404,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   companyMemberships<T extends Prisma.User$companyMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$companyMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   atribuicoes<T extends Prisma.User$atribuicoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$atribuicoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AtribuicaoAcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   atribuicoesConcedidas<T extends Prisma.User$atribuicoesConcedidasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$atribuicoesConcedidasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AtribuicaoAcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projectosGeridos<T extends Prisma.User$projectosGeridosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectosGeridosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2823,6 +3009,30 @@ export type User$atribuicoesConcedidasArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.AtribuicaoAcessoScalarFieldEnum | Prisma.AtribuicaoAcessoScalarFieldEnum[]
+}
+
+/**
+ * User.projectosGeridos
+ */
+export type User$projectosGeridosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Projecto
+   */
+  select?: Prisma.ProjectoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Projecto
+   */
+  omit?: Prisma.ProjectoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectoInclude<ExtArgs> | null
+  where?: Prisma.ProjectoWhereInput
+  orderBy?: Prisma.ProjectoOrderByWithRelationInput | Prisma.ProjectoOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectoScalarFieldEnum | Prisma.ProjectoScalarFieldEnum[]
 }
 
 /**

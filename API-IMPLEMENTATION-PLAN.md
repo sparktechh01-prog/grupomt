@@ -390,19 +390,19 @@ routed and acknowledged end-to-end. Group routes reject all writes.
 **Objective:** answer the founding question — *how much was spent on this phase of this building* —
 without opening a spreadsheet.
 
-| ID | Task |
-|---|---|
-| A2-01 | `Projecto` + 5-state machine (§5.3) with transition guards |
-| A2-02 | `NoOrcamental` — WBS: Edifício → Especialidade → Capítulo |
-| A2-03 | `ArtigoMapaQuantidades` — closed unit list (`un, ml, m2, m3, kg, vg, mês`) |
-| A2-04 | `ComposicaoArtigo` — material ratios. **The mechanism that later blocks excess requisitions.** |
-| A2-05 | Bill-of-quantities import (XLSX) with dry-run + validation report |
-| A2-06 | `OrcamentoNo` — 6 cost lines + computed margin (§6.1) |
-| A2-07 | Cost/deviation engine — motor #2 |
-| A2-08 | `CronogramaFinanceiroLinha` — planned vs realised by month (§6.2) |
-| A2-09 | `Prorrogacao`, `EquipaProjecto` |
-| A2-10 | Project dashboard read models (§4.3) |
-| A2-11 | Alerts A01–A06 |
+| ID | Task | Estado |
+|---|---|---|
+| A2-01 | `Projecto` + 5/6-state machine (§5.3) with transition guards | ✅ |
+| A2-02 | `NoOrcamental` — WBS: Edifício → Especialidade → Capítulo | ⬜ |
+| A2-03 | `ArtigoMapaQuantidades` — closed unit list (`un, ml, m2, m3, kg, vg, mês`) | ⬜ |
+| A2-04 | `ComposicaoArtigo` — material ratios. **The mechanism that later blocks excess requisitions.** | ⬜ |
+| A2-05 | Bill-of-quantities import (XLSX) with dry-run + validation report | ⬜ |
+| A2-06 | `OrcamentoNo` — 6 cost lines + computed margin (§6.1) | ⬜ |
+| A2-07 | Cost/deviation engine — motor #2 | ⬜ |
+| A2-08 | `CronogramaFinanceiroLinha` — planned vs realised by month (§6.2) | ⬜ |
+| A2-09 | `Prorrogacao`, `EquipaProjecto` | ⬜ |
+| A2-10 | Project dashboard read models (§4.3) | ⬜ |
+| A2-11 | Alerts A01–A06 | ⬜ |
 
 **Computed contract** (§6.1 — test against signed examples, `D0-03`):
 

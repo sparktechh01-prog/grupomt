@@ -14,6 +14,7 @@ import { MailerModule } from './mailer/mailer.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { UsersModule } from './users/users.module';
 import { CompaniesModule } from './companies/companies.module';
+import { ProjectosModule } from './projectos/projectos.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { CompaniesModule } from './companies/companies.module';
     // Domínio
     UsersModule,
     CompaniesModule,
+    ProjectosModule,
 
     HealthModule,
   ],

@@ -63,7 +63,9 @@ export const ModelName = {
   Permissao: 'Permissao',
   AtribuicaoAcesso: 'AtribuicaoAcesso',
   AuditLog: 'AuditLog',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  SequenceCounter: 'SequenceCounter',
+  Projecto: 'Projecto'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -290,6 +292,46 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const SequenceCounterScalarFieldEnum = {
+  companyId: 'companyId',
+  series: 'series',
+  value: 'value'
+} as const
+
+export type SequenceCounterScalarFieldEnum = (typeof SequenceCounterScalarFieldEnum)[keyof typeof SequenceCounterScalarFieldEnum]
+
+
+export const ProjectoScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  codigo: 'codigo',
+  designacao: 'designacao',
+  donoObra: 'donoObra',
+  financiador: 'financiador',
+  fiscalizacao: 'fiscalizacao',
+  tipo: 'tipo',
+  localizacao: 'localizacao',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  valorContratado: 'valorContratado',
+  percentagemAdiantamento: 'percentagemAdiantamento',
+  percentagemContingencias: 'percentagemContingencias',
+  taxaIva: 'taxaIva',
+  dataConsignacao: 'dataConsignacao',
+  prazoDias: 'prazoDias',
+  dataConclusaoPrevista: 'dataConclusaoPrevista',
+  estado: 'estado',
+  gestorProjectoId: 'gestorProjectoId',
+  periodoGarantiaMeses: 'periodoGarantiaMeses',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectoScalarFieldEnum = (typeof ProjectoScalarFieldEnum)[keyof typeof ProjectoScalarFieldEnum]
 
 
 export const SortOrder = {

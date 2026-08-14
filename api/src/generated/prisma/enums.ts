@@ -130,3 +130,25 @@ export const ScopeType = {
 } as const
 
 export type ScopeType = (typeof ScopeType)[keyof typeof ScopeType]
+
+
+export const ProjectType = {
+  EMPREITADA_PUBLICA: 'EMPREITADA_PUBLICA',
+  EMPREITADA_PRIVADA: 'EMPREITADA_PRIVADA',
+  MANUTENCAO: 'MANUTENCAO',
+  PRESTACAO_SERVICOS: 'PRESTACAO_SERVICOS'
+} as const
+
+export type ProjectType = (typeof ProjectType)[keyof typeof ProjectType]
+
+
+export const ProjectStatus = {
+  PLANEAMENTO: 'PLANEAMENTO',
+  ACTIVO: 'ACTIVO',
+  SUSPENSO: 'SUSPENSO',
+  CONCLUIDO: 'CONCLUIDO',
+  EM_GARANTIA: 'EM_GARANTIA',
+  ENCERRADO: 'ENCERRADO'
+} as const
+
+export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]

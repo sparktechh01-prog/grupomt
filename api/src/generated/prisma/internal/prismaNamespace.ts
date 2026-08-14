@@ -396,7 +396,9 @@ export const ModelName = {
   Permissao: 'Permissao',
   AtribuicaoAcesso: 'AtribuicaoAcesso',
   AuditLog: 'AuditLog',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  SequenceCounter: 'SequenceCounter',
+  Projecto: 'Projecto'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -412,7 +414,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "group" | "company" | "bankAccount" | "companyMembership" | "papel" | "permissao" | "atribuicaoAcesso" | "auditLog" | "notification"
+    modelProps: "user" | "session" | "account" | "verification" | "group" | "company" | "bankAccount" | "companyMembership" | "papel" | "permissao" | "atribuicaoAcesso" | "auditLog" | "notification" | "sequenceCounter" | "projecto"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1378,6 +1380,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SequenceCounter: {
+      payload: Prisma.$SequenceCounterPayload<ExtArgs>
+      fields: Prisma.SequenceCounterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SequenceCounterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SequenceCounterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>
+        }
+        findFirst: {
+          args: Prisma.SequenceCounterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SequenceCounterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>
+        }
+        findMany: {
+          args: Prisma.SequenceCounterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>[]
+        }
+        create: {
+          args: Prisma.SequenceCounterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>
+        }
+        createMany: {
+          args: Prisma.SequenceCounterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SequenceCounterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>[]
+        }
+        delete: {
+          args: Prisma.SequenceCounterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>
+        }
+        update: {
+          args: Prisma.SequenceCounterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>
+        }
+        deleteMany: {
+          args: Prisma.SequenceCounterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SequenceCounterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SequenceCounterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>[]
+        }
+        upsert: {
+          args: Prisma.SequenceCounterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SequenceCounterPayload>
+        }
+        aggregate: {
+          args: Prisma.SequenceCounterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSequenceCounter>
+        }
+        groupBy: {
+          args: Prisma.SequenceCounterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SequenceCounterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SequenceCounterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SequenceCounterCountAggregateOutputType> | number
+        }
+      }
+    }
+    Projecto: {
+      payload: Prisma.$ProjectoPayload<ExtArgs>
+      fields: Prisma.ProjectoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProjectoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProjectoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>
+        }
+        findFirst: {
+          args: Prisma.ProjectoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProjectoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>
+        }
+        findMany: {
+          args: Prisma.ProjectoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>[]
+        }
+        create: {
+          args: Prisma.ProjectoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>
+        }
+        createMany: {
+          args: Prisma.ProjectoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProjectoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>[]
+        }
+        delete: {
+          args: Prisma.ProjectoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>
+        }
+        update: {
+          args: Prisma.ProjectoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProjectoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProjectoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProjectoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProjectoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProjectoPayload>
+        }
+        aggregate: {
+          args: Prisma.ProjectoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProjecto>
+        }
+        groupBy: {
+          args: Prisma.ProjectoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProjectoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProjectoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1625,6 +1775,46 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const SequenceCounterScalarFieldEnum = {
+  companyId: 'companyId',
+  series: 'series',
+  value: 'value'
+} as const
+
+export type SequenceCounterScalarFieldEnum = (typeof SequenceCounterScalarFieldEnum)[keyof typeof SequenceCounterScalarFieldEnum]
+
+
+export const ProjectoScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  codigo: 'codigo',
+  designacao: 'designacao',
+  donoObra: 'donoObra',
+  financiador: 'financiador',
+  fiscalizacao: 'fiscalizacao',
+  tipo: 'tipo',
+  localizacao: 'localizacao',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  valorContratado: 'valorContratado',
+  percentagemAdiantamento: 'percentagemAdiantamento',
+  percentagemContingencias: 'percentagemContingencias',
+  taxaIva: 'taxaIva',
+  dataConsignacao: 'dataConsignacao',
+  prazoDias: 'prazoDias',
+  dataConclusaoPrevista: 'dataConclusaoPrevista',
+  estado: 'estado',
+  gestorProjectoId: 'gestorProjectoId',
+  periodoGarantiaMeses: 'periodoGarantiaMeses',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProjectoScalarFieldEnum = (typeof ProjectoScalarFieldEnum)[keyof typeof ProjectoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1904,6 +2094,48 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
+
+/**
+ * Reference to a field of type 'ProjectType'
+ */
+export type EnumProjectTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectType'>
+    
+
+
+/**
+ * Reference to a field of type 'ProjectType[]'
+ */
+export type ListEnumProjectTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ProjectStatus'
+ */
+export type EnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ProjectStatus[]'
+ */
+export type ListEnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectStatus[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -2027,6 +2259,8 @@ export type GlobalOmitConfig = {
   atribuicaoAcesso?: Prisma.AtribuicaoAcessoOmit
   auditLog?: Prisma.AuditLogOmit
   notification?: Prisma.NotificationOmit
+  sequenceCounter?: Prisma.SequenceCounterOmit
+  projecto?: Prisma.ProjectoOmit
 }
 
 /* Types for Logging */
