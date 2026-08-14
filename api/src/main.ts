@@ -8,6 +8,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
 import { validateEnvOrExit } from './config/validate-env';
+import { configureRouting } from './config/configure-routing';
 
 const isProduction = process.env.NODE_ENV === 'production';
 // Swagger/OpenAPI schema is never exposed in production, regardless of
@@ -31,6 +32,8 @@ async function bootstrap() {
   app.set('trust proxy', 1);
 
   app.use(helmet());
+
+  configureRouting(app);
 
   // Serves files saved by the local-disk storage fallback (see BlobStorageService)
   // when BLOB_READ_WRITE_TOKEN isn't configured.

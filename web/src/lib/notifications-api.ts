@@ -32,15 +32,15 @@ export function listNotifications(params?: {
     page: number;
     limit: number;
   }>(
-    "/api/notifications",
+    "/api/v1/notifications",
     params as Record<string, string | number | boolean | undefined>,
   );
 }
 
 export function markNotificationRead(id: string) {
-  return api.patch<Notification>(`/api/notifications/${id}/read`, {});
+  return api.patch<Notification>(`/api/v1/notifications/${id}/read`, {});
 }
 
 export function markAllNotificationsRead() {
-  return api.patch<{ count: number }>("/api/notifications/read-all", {});
+  return api.patch<{ count: number }>("/api/v1/notifications/read-all", {});
 }

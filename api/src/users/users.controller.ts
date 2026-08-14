@@ -22,7 +22,7 @@ import { UserRole } from './enums/user-role.enum';
 import { UsersService } from './users.service';
 import { callerRoleOf } from '../auth/session-user';
 
-@Controller('api/users')
+@Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 

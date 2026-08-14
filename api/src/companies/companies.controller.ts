@@ -7,17 +7,17 @@ type SessionWithId = UserSession & {
   session: UserSession['session'] & { id: string };
 };
 
-@Controller('api/companies')
+@Controller('companies')
 export class CompaniesController {
   constructor(private readonly companiesService: CompaniesService) {}
 
-  // ── GET /api/companies/mine — any authenticated user, para o selector ─────
+  // ── GET /api/v1/companies/mine — any authenticated user, para o selector ──
   @Get('mine')
   listMine(@Session() session: UserSession) {
     return this.companiesService.listMyCompanies(session.user.id);
   }
 
-  // ── POST /api/companies/:id/select — troca de contexto de empresa ─────────
+  // ── POST /api/v1/companies/:id/select — troca de contexto de empresa ─────
   @Post(':id/select')
   select(@Param('id') companyId: string, @Session() session: SessionWithId) {
     return this.companiesService.selectCompany(

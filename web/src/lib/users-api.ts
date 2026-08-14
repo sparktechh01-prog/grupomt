@@ -63,7 +63,7 @@ export function listUsers(params?: {
   limit?: number;
 }) {
   return api.get<{ data: User[]; total: number; page: number; limit: number }>(
-    "/api/users",
+    "/api/v1/users",
     params as Record<string, string | number | undefined>,
   );
 }
@@ -75,7 +75,7 @@ export function createUser(data: {
   phone?: string;
   functionalArea?: string;
 }) {
-  return api.post<User>("/api/users", data);
+  return api.post<User>("/api/v1/users", data);
 }
 
 export function updateUser(
@@ -88,19 +88,22 @@ export function updateUser(
     functionalArea: string | null;
   }>,
 ) {
-  return api.patch<User>(`/api/users/${id}`, data);
+  return api.patch<User>(`/api/v1/users/${id}`, data);
 }
 
 export function deleteUser(id: string) {
-  return api.delete<{ message: string }>(`/api/users/${id}`);
+  return api.delete<{ message: string }>(`/api/v1/users/${id}`);
 }
 
 export function resetPassword(id: string) {
-  return api.post<{ message: string }>(`/api/users/${id}/reset-password`, {});
+  return api.post<{ message: string }>(
+    `/api/v1/users/${id}/reset-password`,
+    {},
+  );
 }
 
 export function getMe() {
-  return api.get<User>("/api/users/me");
+  return api.get<User>("/api/v1/users/me");
 }
 
 export function updateMyProfile(data: {
@@ -109,16 +112,21 @@ export function updateMyProfile(data: {
   functionalArea?: string;
   avatarUrl?: string;
 }) {
-  return api.patch<User>("/api/users/me", data);
+  return api.patch<User>("/api/v1/users/me", data);
 }
 
 export function changeMyPassword(data: {
   currentPassword: string;
   newPassword: string;
 }) {
-  return api.post<{ message: string }>("/api/users/me/change-password", data);
+  return api.post<{ message: string }>(
+    "/api/v1/users/me/change-password",
+    data,
+  );
 }
 
 export function forgotPassword(email: string) {
-  return api.post<{ message: string }>("/api/users/forgot-password", { email });
+  return api.post<{ message: string }>("/api/v1/users/forgot-password", {
+    email,
+  });
 }

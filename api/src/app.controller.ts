@@ -1,7 +1,10 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, VERSION_NEUTRAL } from '@nestjs/common';
 import { AppService } from './app.service';
 
-@Controller()
+// Fica fora do prefixo /api e do versionamento — é a raiz "/" que o
+// HEALTHCHECK do Dockerfile invoca (`GET http://.../`, ver Dockerfile).
+// Ver exclude em main.ts.
+@Controller({ version: VERSION_NEUTRAL })
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
