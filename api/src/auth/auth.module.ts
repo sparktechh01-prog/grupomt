@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
 import { auth } from './auth.config';
 import { PermissionGuard } from './permission.guard';
+import { ScopeGuard } from './scope.guard';
 
 @Module({
   imports: [
@@ -20,6 +21,8 @@ import { PermissionGuard } from './permission.guard';
     // CompanyContextGuard. Registar globalmente evita que uma rota nova fique
     // sem autorização por alguém se esquecer de a ligar.
     { provide: APP_GUARD, useClass: PermissionGuard },
+    // Corre depois do PermissionGuard, que resolve os âmbitos efectivos.
+    { provide: APP_GUARD, useClass: ScopeGuard },
   ],
 })
 export class AuthModule {}

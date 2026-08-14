@@ -344,10 +344,10 @@ data exists. The phase that is expensive to retrofit.
 | A1-01 | `Papel` / `Permissao` / `AtribuicaoAcesso` (§3.4) | ✅ `73f9556` |
 | A1-02 | Seed dos 16 papéis e da matriz §23 como dados | ✅ `73f9556` |
 | A1-03 | `PermissionGuard` + `@RequirePermission(modulo, nivel)` | ✅ `c28b117` |
-| A1-04 | `ScopeGuard` — projecto / armazém / direcção | ⬜ |
+| A1-04 | `ScopeGuard` — projecto / armazém / direcção | ✅ `4514fd3`+ |
 | A1-05 | `ApprovalLimitGuard` — tecto em MZN por atribuição | ⬜ |
 | A1-06 | `SoDGuard` — requisitante ≠ aprovador, com dispensa registada (§3.3) | ⬜ |
-| A1-07 | `ScopedPrismaService` via Prisma `$extends` (§3.3) | ⬜ |
+| A1-07 | `ScopedPrismaService` via Prisma `$extends` (§3.3) | ✅ `4514fd3` |
 | A1-08 | Convenção de entidade base — `empresaId` + colunas de actor + Decimal (§24.2) | ⬜ |
 | A1-09 | Auditoria v2 — eventos de transição de estado, append-only | ⬜ |
 | A1-10 | Versionamento + prefixo global (§3.5) | ⬜ |
