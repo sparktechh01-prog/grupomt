@@ -59,6 +59,9 @@ export const ModelName = {
   Company: 'Company',
   BankAccount: 'BankAccount',
   CompanyMembership: 'CompanyMembership',
+  Papel: 'Papel',
+  Permissao: 'Permissao',
+  AtribuicaoAcesso: 'AtribuicaoAcesso',
   AuditLog: 'AuditLog',
   Notification: 'Notification'
 } as const
@@ -211,6 +214,50 @@ export const CompanyMembershipScalarFieldEnum = {
 } as const
 
 export type CompanyMembershipScalarFieldEnum = (typeof CompanyMembershipScalarFieldEnum)[keyof typeof CompanyMembershipScalarFieldEnum]
+
+
+export const PapelScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  name: 'name',
+  description: 'description',
+  level: 'level',
+  system: 'system',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PapelScalarFieldEnum = (typeof PapelScalarFieldEnum)[keyof typeof PapelScalarFieldEnum]
+
+
+export const PermissaoScalarFieldEnum = {
+  id: 'id',
+  papelId: 'papelId',
+  module: 'module',
+  level: 'level'
+} as const
+
+export type PermissaoScalarFieldEnum = (typeof PermissaoScalarFieldEnum)[keyof typeof PermissaoScalarFieldEnum]
+
+
+export const AtribuicaoAcessoScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  companyId: 'companyId',
+  papelId: 'papelId',
+  ambitoTipo: 'ambitoTipo',
+  ambitoIds: 'ambitoIds',
+  limiteAprovacao: 'limiteAprovacao',
+  validoDe: 'validoDe',
+  validoAte: 'validoAte',
+  active: 'active',
+  concedidoPor: 'concedidoPor',
+  createdAt: 'createdAt',
+  actualizadoPor: 'actualizadoPor',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AtribuicaoAcessoScalarFieldEnum = (typeof AtribuicaoAcessoScalarFieldEnum)[keyof typeof AtribuicaoAcessoScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {

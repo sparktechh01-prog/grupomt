@@ -3,6 +3,7 @@ import { PrismaClient } from '../src/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { getPgPool } from '../src/db/pg-pool';
 import { seedAdmin } from '../seeds/seed-admin';
+import { seedRbac } from '../seeds/seed-rbac';
 
 // Modos de seed disponíveis. O antigo modo `complete` semeava o domínio
 // Greenbush (leads, propostas, catálogo de eventos, ...) e foi removido com
@@ -30,6 +31,9 @@ async function main() {
   console.info(`[seed] Iniciando execução do seed no modo: ${seedMode}`);
 
   try {
+    // O catálogo de papéis (§3.3/§23) é infra-estrutura, não dados de exemplo:
+    // corre em todos os modos e é idempotente.
+    await seedRbac(prisma);
     await seedAdmin(prisma);
   } catch (error) {
     console.error('[seed] Erro durante a execução do seed:', error);

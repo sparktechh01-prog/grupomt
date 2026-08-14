@@ -72,3 +72,61 @@ export const CompanyMembershipRole = {
 } as const
 
 export type CompanyMembershipRole = (typeof CompanyMembershipRole)[keyof typeof CompanyMembershipRole]
+
+
+export const PermissionLevel = {
+  C: 'C',
+  R: 'R',
+  A: 'A',
+  T: 'T'
+} as const
+
+export type PermissionLevel = (typeof PermissionLevel)[keyof typeof PermissionLevel]
+
+
+export const ModuleKey = {
+  CONFIGURACAO_EMPRESAS: 'CONFIGURACAO_EMPRESAS',
+  UTILIZADORES_PERMISSOES: 'UTILIZADORES_PERMISSOES',
+  DASHBOARD_GRUPO: 'DASHBOARD_GRUPO',
+  PROJECTOS: 'PROJECTOS',
+  ORCAMENTOS_CRONOGRAMA: 'ORCAMENTOS_CRONOGRAMA',
+  AUTOS_MEDICAO: 'AUTOS_MEDICAO',
+  RECEBIMENTOS: 'RECEBIMENTOS',
+  BAMS: 'BAMS',
+  REQUISICOES: 'REQUISICOES',
+  COMPRAS_FORNECEDORES: 'COMPRAS_FORNECEDORES',
+  STOCK_ARMAZENS: 'STOCK_ARMAZENS',
+  APROVISIONAMENTO: 'APROVISIONAMENTO',
+  SUBEMPREITEIROS: 'SUBEMPREITEIROS',
+  REPOSITORIO_TECNICO: 'REPOSITORIO_TECNICO',
+  RECURSOS_HUMANOS: 'RECURSOS_HUMANOS',
+  FOLHA_SALARIAL: 'FOLHA_SALARIAL',
+  ASSIDUIDADE: 'ASSIDUIDADE',
+  FROTA_TRANSPORTES: 'FROTA_TRANSPORTES',
+  CONCURSOS: 'CONCURSOS',
+  DESPESAS_GERAIS: 'DESPESAS_GERAIS',
+  RELATORIOS_EXPORTACOES: 'RELATORIOS_EXPORTACOES',
+  REGISTO_AUDITORIA: 'REGISTO_AUDITORIA'
+} as const
+
+export type ModuleKey = (typeof ModuleKey)[keyof typeof ModuleKey]
+
+
+export const RoleLevel = {
+  GRUPO: 'GRUPO',
+  EMPRESA: 'EMPRESA',
+  PROJECTO: 'PROJECTO',
+  ARMAZEM: 'ARMAZEM'
+} as const
+
+export type RoleLevel = (typeof RoleLevel)[keyof typeof RoleLevel]
+
+
+export const ScopeType = {
+  EMPRESA: 'EMPRESA',
+  PROJECTOS: 'PROJECTOS',
+  ARMAZENS: 'ARMAZENS',
+  DIRECCAO: 'DIRECCAO'
+} as const
+
+export type ScopeType = (typeof ScopeType)[keyof typeof ScopeType]

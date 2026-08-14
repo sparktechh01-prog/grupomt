@@ -6,14 +6,18 @@ export async function seedAdmin(prisma: PrismaClient): Promise<void> {
   const password = process.env.SEED_SUPER_ADMIN_PASSWORD || 'ChangeMe123!';
   const name = process.env.SEED_SUPER_ADMIN_NAME || 'Super Admin';
 
-  console.info(`[seed-admin] Verificando existência de super admin com email: ${email}`);
+  console.info(
+    `[seed-admin] Verificando existência de super admin com email: ${email}`,
+  );
 
   const existingUser = await prisma.user.findUnique({
     where: { email },
   });
 
   if (existingUser) {
-    console.info(`[seed-admin] Utilizador com email ${email} já existe. Ignorando.`);
+    console.info(
+      `[seed-admin] Utilizador com email ${email} já existe. Ignorando.`,
+    );
     return;
   }
 

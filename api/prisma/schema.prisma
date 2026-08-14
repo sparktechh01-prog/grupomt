@@ -65,11 +65,70 @@ enum Currency {
 }
 
 // Papel de base da Atribuição (CompanyMembership) — versão mínima da Fase 2.
-// O catálogo completo de 16 papéis com âmbito/limite de aprovação/validade
-// (Mapa Funcional §3.2/§23) fica para uma fatia seguinte.
+// Substituído pelo catálogo completo abaixo (Papel/Permissao/AtribuicaoAcesso).
+// Mantido enquanto CompanyMembership existir; sai quando as atribuições forem
+// migradas e o CompanyContextGuard passar a ler AtribuicaoAcesso.
 enum CompanyMembershipRole {
   COMPANY_ADMIN
   MEMBER
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// RBAC — Mapa Funcional §3.2 (Estrutura de permissões) e §23 (Matriz)
+// ═════════════════════════════════════════════════════════════════════════
+
+// Níveis da matriz §23. A ordem importa: cada nível contém os anteriores
+// (quem pode APROVAR também pode CONSULTAR). Ver PermissionGuard.
+enum PermissionLevel {
+  C // consultar
+  R // registar ou editar
+  A // aprovar
+  T // total, incluindo eliminar
+}
+
+// Os 22 módulos que são linhas da matriz §23. São a unidade de autorização:
+// cada rota declara o módulo que toca e o nível que exige.
+enum ModuleKey {
+  CONFIGURACAO_EMPRESAS
+  UTILIZADORES_PERMISSOES
+  DASHBOARD_GRUPO
+  PROJECTOS
+  ORCAMENTOS_CRONOGRAMA
+  AUTOS_MEDICAO
+  RECEBIMENTOS
+  BAMS
+  REQUISICOES
+  COMPRAS_FORNECEDORES
+  STOCK_ARMAZENS
+  APROVISIONAMENTO
+  SUBEMPREITEIROS
+  REPOSITORIO_TECNICO
+  RECURSOS_HUMANOS
+  FOLHA_SALARIAL
+  ASSIDUIDADE
+  FROTA_TRANSPORTES
+  CONCURSOS
+  DESPESAS_GERAIS
+  RELATORIOS_EXPORTACOES
+  REGISTO_AUDITORIA
+}
+
+// Nível a que o papel opera (§3.3, coluna NÍVEL). Não restringe por si só —
+// é o `ambito` da atribuição que restringe. Serve para validar combinações
+// (um papel de nível PROJECTO exige âmbito de projectos, não empresa inteira).
+enum RoleLevel {
+  GRUPO
+  EMPRESA
+  PROJECTO
+  ARMAZEM
+}
+
+// ambito_tipo (§3.2) — restrição adicional dentro da empresa.
+enum ScopeType {
+  EMPRESA // empresa inteira
+  PROJECTOS // lista de projectos
+  ARMAZENS // lista de armazéns
+  DIRECCAO // direcção específica
 }
 
 // ═════════════════════════════════════════════════════════════════════════
@@ -105,6 +164,11 @@ model User {
 
   // Empresas do Grupo M&T a que este utilizador tem acesso (Mapa Funcional §3.2)
   companyMemberships CompanyMembership[]
+
+  // RBAC §3.2 — atribuições (utilizador × empresa × papel) que este utilizador
+  // detém, e as que concedeu a outros.
+  atribuicoes           AtribuicaoAcesso[] @relation("AtribuicaoUtilizador")
+  atribuicoesConcedidas AtribuicaoAcesso[] @relation("AtribuicaoConcedidaPor")
 
   @@map("user")
 }
@@ -220,6 +284,7 @@ model Company {
 
   bankAccounts   BankAccount[]
   memberships    CompanyMembership[]
+  atribuicoes    AtribuicaoAcesso[]
   activeSessions Session[]
 
   @@map("company")
@@ -266,6 +331,92 @@ model CompanyMembership {
   // fica para quando "role" deixar de ser um enum único).
   @@unique([userId, companyId])
   @@map("company_membership")
+}
+
+// ═════════════════════════════════════════════════════════════════════════
+// RBAC — Papel, Permissão e Atribuição de Acesso (§3.2/§23)
+// ═════════════════════════════════════════════════════════════════════════
+
+// Papel (§3.2) — "conjunto nomeado de permissões, definido ao nível do grupo e
+// reutilizável". Os 16 papéis do catálogo §3.3 são semeados como DADOS, não
+// como enum: o grupo tem de os poder ajustar sem um deploy.
+model Papel {
+  id          String    @id @default(cuid())
+  key         String    @unique // identificador estável, ex. GESTOR_PROJECTO
+  name        String
+  description String?
+  level       RoleLevel
+
+  // Papéis do catálogo §3.3 não podem ser eliminados — só as suas permissões
+  // são editáveis. Papéis criados pelo grupo são livremente editáveis.
+  system Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  permissions Permissao[]
+  assignments AtribuicaoAcesso[]
+
+  @@map("papel")
+}
+
+// Permissão (§3.2) — "acção atómica sobre um módulo". Uma linha por par
+// (papel, módulo); a ausência de linha significa sem acesso, que é como a
+// matriz §23 representa a célula vazia.
+model Permissao {
+  id      String @id @default(cuid())
+  papelId String
+  papel   Papel  @relation(fields: [papelId], references: [id], onDelete: Cascade)
+
+  module ModuleKey
+  level  PermissionLevel
+
+  @@unique([papelId, module])
+  @@index([module])
+  @@map("permissao")
+}
+
+// atribuicao_acesso (§3.2) — liga utilizador ↔ empresa ↔ papel, com âmbito,
+// limite de aprovação e validade temporal. Substitui CompanyMembership.
+model AtribuicaoAcesso {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation("AtribuicaoUtilizador", fields: [userId], references: [id], onDelete: Cascade)
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  papelId   String
+  papel     Papel   @relation(fields: [papelId], references: [id])
+
+  // ambito_tipo / ambito_ids — quando o âmbito não é a empresa inteira,
+  // ambitoIds enumera os projectos/armazéns/direcções abrangidos.
+  ambitoTipo ScopeType @default(EMPRESA)
+  ambitoIds  String[]  @default([])
+
+  // limite_aprovacao — valor máximo em MZN que este utilizador pode aprovar
+  // nesta empresa. Zero significa sem poder de aprovação (§3.2).
+  // 4 casas decimais por §24.2: dinheiro guardado a 4, apresentado a 2.
+  limiteAprovacao Decimal @default(0) @db.Decimal(19, 4)
+
+  // valido_de / valido_ate — acessos temporários (auditores externos,
+  // substituições por férias). Nulo em ambos = sem limite temporal.
+  validoDe  DateTime?
+  validoAte DateTime?
+
+  active Boolean @default(true)
+
+  // §24.2 regra 1 — actor tracking, não só timestamps.
+  concedidoPor     String? // autor da concessão, registado para auditoria
+  concedidoPorUser User?    @relation("AtribuicaoConcedidaPor", fields: [concedidoPor], references: [id], onDelete: SetNull)
+  createdAt        DateTime @default(now())
+  actualizadoPor   String?
+  updatedAt        DateTime @updatedAt
+
+  // Um utilizador pode acumular vários papéis na mesma empresa (§3.2), por
+  // isso a chave inclui o papel — mas não o mesmo papel duas vezes.
+  @@unique([userId, companyId, papelId])
+  @@index([userId, active])
+  @@index([companyId])
+  @@map("atribuicao_acesso")
 }
 
 // ═════════════════════════════════════════════════════════════════════════

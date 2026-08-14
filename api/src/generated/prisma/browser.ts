@@ -58,6 +58,21 @@ export type BankAccount = Prisma.BankAccountModel
  */
 export type CompanyMembership = Prisma.CompanyMembershipModel
 /**
+ * Model Papel
+ * 
+ */
+export type Papel = Prisma.PapelModel
+/**
+ * Model Permissao
+ * 
+ */
+export type Permissao = Prisma.PermissaoModel
+/**
+ * Model AtribuicaoAcesso
+ * 
+ */
+export type AtribuicaoAcesso = Prisma.AtribuicaoAcessoModel
+/**
  * Model AuditLog
  * 
  */

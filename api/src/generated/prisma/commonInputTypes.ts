@@ -273,6 +273,74 @@ export type EnumCompanyMembershipRoleWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumCompanyMembershipRoleFilter<$PrismaModel>
 }
 
+export type EnumRoleLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.RoleLevel | Prisma.EnumRoleLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleLevelFilter<$PrismaModel> | $Enums.RoleLevel
+}
+
+export type EnumRoleLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RoleLevel | Prisma.EnumRoleLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleLevelWithAggregatesFilter<$PrismaModel> | $Enums.RoleLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRoleLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRoleLevelFilter<$PrismaModel>
+}
+
+export type EnumModuleKeyFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModuleKey | Prisma.EnumModuleKeyFieldRefInput<$PrismaModel>
+  in?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumModuleKeyFilter<$PrismaModel> | $Enums.ModuleKey
+}
+
+export type EnumPermissionLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionLevel | Prisma.EnumPermissionLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPermissionLevelFilter<$PrismaModel> | $Enums.PermissionLevel
+}
+
+export type EnumModuleKeyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModuleKey | Prisma.EnumModuleKeyFieldRefInput<$PrismaModel>
+  in?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumModuleKeyWithAggregatesFilter<$PrismaModel> | $Enums.ModuleKey
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumModuleKeyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumModuleKeyFilter<$PrismaModel>
+}
+
+export type EnumPermissionLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionLevel | Prisma.EnumPermissionLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPermissionLevelWithAggregatesFilter<$PrismaModel> | $Enums.PermissionLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPermissionLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPermissionLevelFilter<$PrismaModel>
+}
+
+export type EnumScopeTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScopeType | Prisma.EnumScopeTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumScopeTypeFilter<$PrismaModel> | $Enums.ScopeType
+}
+
+export type EnumScopeTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScopeType | Prisma.EnumScopeTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumScopeTypeWithAggregatesFilter<$PrismaModel> | $Enums.ScopeType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumScopeTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumScopeTypeFilter<$PrismaModel>
+}
+
 export type EnumAuditActionFilter<$PrismaModel = never> = {
   equals?: $Enums.AuditAction | Prisma.EnumAuditActionFieldRefInput<$PrismaModel>
   in?: $Enums.AuditAction[] | Prisma.ListEnumAuditActionFieldRefInput<$PrismaModel>
@@ -628,6 +696,74 @@ export type NestedEnumCompanyMembershipRoleWithAggregatesFilter<$PrismaModel = n
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCompanyMembershipRoleFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCompanyMembershipRoleFilter<$PrismaModel>
+}
+
+export type NestedEnumRoleLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.RoleLevel | Prisma.EnumRoleLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleLevelFilter<$PrismaModel> | $Enums.RoleLevel
+}
+
+export type NestedEnumRoleLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RoleLevel | Prisma.EnumRoleLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RoleLevel[] | Prisma.ListEnumRoleLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRoleLevelWithAggregatesFilter<$PrismaModel> | $Enums.RoleLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRoleLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRoleLevelFilter<$PrismaModel>
+}
+
+export type NestedEnumModuleKeyFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModuleKey | Prisma.EnumModuleKeyFieldRefInput<$PrismaModel>
+  in?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumModuleKeyFilter<$PrismaModel> | $Enums.ModuleKey
+}
+
+export type NestedEnumPermissionLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionLevel | Prisma.EnumPermissionLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPermissionLevelFilter<$PrismaModel> | $Enums.PermissionLevel
+}
+
+export type NestedEnumModuleKeyWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ModuleKey | Prisma.EnumModuleKeyFieldRefInput<$PrismaModel>
+  in?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ModuleKey[] | Prisma.ListEnumModuleKeyFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumModuleKeyWithAggregatesFilter<$PrismaModel> | $Enums.ModuleKey
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumModuleKeyFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumModuleKeyFilter<$PrismaModel>
+}
+
+export type NestedEnumPermissionLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PermissionLevel | Prisma.EnumPermissionLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PermissionLevel[] | Prisma.ListEnumPermissionLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPermissionLevelWithAggregatesFilter<$PrismaModel> | $Enums.PermissionLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPermissionLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPermissionLevelFilter<$PrismaModel>
+}
+
+export type NestedEnumScopeTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScopeType | Prisma.EnumScopeTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumScopeTypeFilter<$PrismaModel> | $Enums.ScopeType
+}
+
+export type NestedEnumScopeTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ScopeType | Prisma.EnumScopeTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ScopeType[] | Prisma.ListEnumScopeTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumScopeTypeWithAggregatesFilter<$PrismaModel> | $Enums.ScopeType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumScopeTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumScopeTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumAuditActionFilter<$PrismaModel = never> = {
