@@ -1,4 +1,14 @@
-import { PrismaService } from '../prisma.service';
+/**
+ * O suficiente de PrismaService/PrismaClient para gerar um número de série —
+ * evita amarrar esta função à classe do Nest, para poder ser chamada também
+ * a partir de scripts de seed, que usam PrismaClient simples sem DI.
+ */
+interface QueryRawCapable {
+  $queryRaw<T = unknown>(
+    query: TemplateStringsArray,
+    ...values: unknown[]
+  ): Promise<T>;
+}
 
 /**
  * Próximo número de uma série sequencial por empresa (§5.1 `codigo`:
@@ -14,7 +24,7 @@ import { PrismaService } from '../prisma.service';
  * generalizar a partir de algo real.
  */
 export async function nextSequenceNumber(
-  prisma: PrismaService,
+  prisma: QueryRawCapable,
   companyId: string,
   series: string,
 ): Promise<number> {

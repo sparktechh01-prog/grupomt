@@ -42,6 +42,16 @@ pnpm start:dev
 `pnpm db:seed` semeia o catálogo de 16 papéis e a matriz de permissões (Mapa Funcional §3.3/§23) e
 cria o super admin a partir de `SEED_SUPER_ADMIN_EMAIL`/`SEED_SUPER_ADMIN_PASSWORD`.
 
+Para dados de desenvolvimento mais próximos do real — o Grupo M&T, as quatro empresas, um
+utilizador por papel-chave da matriz e um projecto de demonstração —, use `SEED_MODE=dev`:
+
+```bash
+SEED_MODE=dev pnpm db:seed
+```
+
+Idempotente e recusa-se a correr se `NODE_ENV=production` (ver `seeds/seed-demo.ts`). Password
+comum a todos os utilizadores de demonstração: `SEED_DEMO_PASSWORD` (por omissão `Demo123!`).
+
 ## Variáveis de ambiente
 
 - `PORT`

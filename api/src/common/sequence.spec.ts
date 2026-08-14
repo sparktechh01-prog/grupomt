@@ -4,7 +4,6 @@ jest.mock('../generated/prisma/client', () => ({
 }));
 
 import { formatProjectCode, nextSequenceNumber } from './sequence';
-import type { PrismaService } from '../prisma.service';
 
 /**
  * A atomicidade real (concorrência, ON CONFLICT) foi verificada manualmente
@@ -17,11 +16,7 @@ describe('nextSequenceNumber', () => {
     const queryRaw = jest.fn().mockResolvedValue([{ value: 7 }]);
     const prisma = { $queryRaw: queryRaw };
 
-    const n = await nextSequenceNumber(
-      prisma as unknown as PrismaService,
-      'c1',
-      'PROJ',
-    );
+    const n = await nextSequenceNumber(prisma, 'c1', 'PROJ');
 
     expect(n).toBe(7);
     expect(queryRaw).toHaveBeenCalledTimes(1);
