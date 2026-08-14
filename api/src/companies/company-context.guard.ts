@@ -1,12 +1,9 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  ForbiddenException,
-  Injectable,
-} from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
 import { PrismaService } from '../prisma.service';
+import { ForbiddenDomainException } from '../common/domain-exception';
+import { ErrorCode } from '../common/error-codes';
 import { REQUIRE_COMPANY_CONTEXT_KEY } from './require-company-context.decorator';
 
 export interface CompanyContext {
@@ -57,8 +54,9 @@ export class CompanyContextGuard implements CanActivate {
     if (!userId) return true; // AuthGuard já teria bloqueado um pedido anónimo
 
     if (!activeCompanyId) {
-      throw new ForbiddenException(
-        'Nenhuma empresa activa nesta sessão — seleccione uma empresa primeiro (POST /api/companies/:id/select).',
+      throw new ForbiddenDomainException(
+        ErrorCode.COMPANY_CONTEXT_MISSING,
+        'Nenhuma empresa activa nesta sessão — seleccione uma empresa primeiro (POST /api/v1/companies/:id/select).',
       );
     }
 
@@ -66,7 +64,8 @@ export class CompanyContextGuard implements CanActivate {
       where: { userId_companyId: { userId, companyId: activeCompanyId } },
     });
     if (!membership || !membership.active) {
-      throw new ForbiddenException(
+      throw new ForbiddenDomainException(
+        ErrorCode.COMPANY_MEMBERSHIP_INACTIVE,
         'Sem acesso activo à empresa seleccionada nesta sessão.',
       );
     }
@@ -75,7 +74,10 @@ export class CompanyContextGuard implements CanActivate {
       where: { id: activeCompanyId },
     });
     if (!company || !company.active) {
-      throw new ForbiddenException('A empresa seleccionada está inactiva.');
+      throw new ForbiddenDomainException(
+        ErrorCode.COMPANY_INACTIVE,
+        'A empresa seleccionada está inactiva.',
+      );
     }
 
     request.companyContext = {

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
-import { NotificationType } from '../generated/prisma/client';
+import { Notification, NotificationType } from '../generated/prisma/client';
+import { paginate, type Paginated } from '../common/pagination';
 
 export interface CreateNotificationDto {
   userId: string;
@@ -32,7 +33,12 @@ export class NotificationsService {
     }
   }
 
-  async findOwn(userId: string, onlyUnread = false, page = 1, limit = 50) {
+  async findOwn(
+    userId: string,
+    onlyUnread = false,
+    page = 1,
+    limit = 50,
+  ): Promise<Paginated<Notification>> {
     const where = {
       userId,
       ...(onlyUnread && { readAt: null }),
@@ -50,7 +56,7 @@ export class NotificationsService {
       this.prisma.notification.count({ where }),
     ]);
 
-    return { data, total, page, limit: take };
+    return paginate(data, total, page, take);
   }
 
   async markRead(id: string, userId: string) {

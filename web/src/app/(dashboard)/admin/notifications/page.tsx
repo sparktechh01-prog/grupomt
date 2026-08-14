@@ -44,7 +44,10 @@ const POR_PAGINA = 30;
 
 export default function NotificationsPage() {
   const [items, setItems] = useState<Notification[]>([]);
-  const [total, setTotal] = useState(0);
+  // Vem directamente de res.meta.hasMore — o servidor já sabe se a página
+  // pedida esgotou a colecção, não há razão para o cliente recalcular a
+  // partir de items.length/total (ver §3.6 do plano: envelope de paginação).
+  const [hasMore, setHasMore] = useState(false);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [marking, setMarking] = useState(false);
@@ -55,7 +58,7 @@ export default function NotificationsPage() {
     listNotifications({ unread: f === "unread", page: p, limit: POR_PAGINA })
       .then((res) => {
         setItems(p === 1 ? res.data : (prev) => [...prev, ...res.data]);
-        setTotal(res.total);
+        setHasMore(res.meta.hasMore);
         setPage(p);
       })
       .finally(() => setLoading(false));
@@ -93,7 +96,6 @@ export default function NotificationsPage() {
   }
 
   const unreadCount = items.filter((n) => !n.readAt).length;
-  const hasMore = items.length < total;
 
   return (
     <div className="space-y-5">

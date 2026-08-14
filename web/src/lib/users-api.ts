@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api, type Paginated } from "./api";
 
 export type UserRole =
   | "SUPER_ADMIN"
@@ -62,7 +62,7 @@ export function listUsers(params?: {
   page?: number;
   limit?: number;
 }) {
-  return api.get<{ data: User[]; total: number; page: number; limit: number }>(
+  return api.get<Paginated<User>>(
     "/api/v1/users",
     params as Record<string, string | number | undefined>,
   );

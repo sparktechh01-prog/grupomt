@@ -5,10 +5,33 @@ const API_ORIGIN = "";
 
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  /** Código de erro estável do backend (plano de implementação §3.6). */
+  code?: string;
+  details?: Record<string, unknown>;
+  constructor(
+    status: number,
+    message: string,
+    code?: string,
+    details?: Record<string, unknown>,
+  ) {
     super(message);
     this.status = status;
+    this.code = code;
+    this.details = details;
   }
+}
+
+/** Envelope de paginação partilhado por toda a API (§3.6). */
+export interface PaginationMeta {
+  total: number;
+  page: number;
+  limit: number;
+  hasMore: boolean;
+}
+
+export interface Paginated<T> {
+  data: T[];
+  meta: PaginationMeta;
 }
 
 // Traduz mensagens técnicas (tipicamente vindas de bibliotecas de baixo
@@ -100,14 +123,18 @@ async function request<T>(
 
   if (!res.ok) {
     let message = `Erro ${res.status}`;
+    let code: string | undefined;
+    let details: Record<string, unknown> | undefined;
     try {
       const body = await res.json();
       message = body.message ?? message;
       if (Array.isArray(message)) message = message.join(", ");
+      code = body.code;
+      details = body.details;
     } catch {
       // resposta sem corpo JSON
     }
-    throw new ApiError(res.status, friendlyMessage(message));
+    throw new ApiError(res.status, friendlyMessage(message), code, details);
   }
 
   if (res.status === 204) return undefined as T;

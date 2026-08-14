@@ -279,7 +279,7 @@ export default function AdminUsersPage() {
     })
       .then((res) => {
         setUsers(res.data);
-        setTotal(res.total);
+        setTotal(res.meta.total);
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));

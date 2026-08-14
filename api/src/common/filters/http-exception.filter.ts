@@ -17,6 +17,9 @@ interface ErrorResponseBody {
   path: string;
   timestamp: string;
   requestId?: string;
+  /** Código de erro estável e legível por máquina (§3.6) — ver DomainException. */
+  code?: string;
+  details?: Record<string, unknown>;
 }
 
 const PRISMA_ERROR_STATUS: Record<string, number> = {
@@ -45,7 +48,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const response = ctx.getResponse<Response>();
     const request = ctx.getRequest<Request>();
 
-    const { statusCode, message, error } = this.resolve(exception);
+    const { statusCode, message, error, code, details } =
+      this.resolve(exception);
     const requestIdHeader = request.headers['x-request-id'];
     const requestId = Array.isArray(requestIdHeader)
       ? requestIdHeader[0]
@@ -65,6 +69,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
       path: request.url,
       timestamp: new Date().toISOString(),
       ...(requestId && { requestId }),
+      ...(code && { code }),
+      ...(details && { details }),
     };
     response.status(statusCode).json(body);
   }
@@ -73,6 +79,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
     statusCode: number;
     message: string | string[];
     error: string;
+    code?: string;
+    details?: Record<string, unknown>;
   } {
     if (exception instanceof HttpException) {
       const body = exception.getResponse();
@@ -85,6 +93,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         statusCode,
         message: (b.message as string | string[]) ?? exception.message,
         error: (b.error as string) ?? exception.name,
+        code: b.code as string | undefined,
+        details: b.details as Record<string, unknown> | undefined,
       };
     }
 

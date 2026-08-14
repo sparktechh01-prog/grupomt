@@ -1,7 +1,9 @@
-import { ForbiddenException, Inject, Injectable, Scope } from '@nestjs/common';
+import { Inject, Injectable, Scope } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 import { PrismaService } from '../prisma.service';
 import type { RequestWithCompanyContext } from '../companies/company-context.guard';
+import { ForbiddenDomainException } from './domain-exception';
+import { ErrorCode } from './error-codes';
 import {
   COMPANY_SCOPED_MODELS,
   CREATE_OPERATIONS,
@@ -26,8 +28,10 @@ function enforce(
   const obj = target ?? {};
   const existing = obj.companyId;
   if (existing !== undefined && existing !== companyId) {
-    throw new ForbiddenException(
+    throw new ForbiddenDomainException(
+      ErrorCode.COMPANY_ID_CLIENT_SUPPLIED,
       `companyId não pode ser fornecido pelo cliente (${where}). É resolvido a partir da empresa activa da sessão.`,
+      { where },
     );
   }
   return { ...obj, companyId };
@@ -60,7 +64,8 @@ export class ScopedPrismaService {
   get companyId(): string {
     const id = this.request.companyContext?.companyId;
     if (!id) {
-      throw new ForbiddenException(
+      throw new ForbiddenDomainException(
+        ErrorCode.COMPANY_CONTEXT_NOT_RESOLVED,
         'Contexto de empresa não resolvido — a rota precisa de @RequireCompanyContext().',
       );
     }
@@ -128,8 +133,10 @@ export class ScopedPrismaService {
             // Operação desconhecida sobre um modelo com âmbito: recusar em vez
             // de deixar passar sem filtro. Se o Prisma acrescentar operações,
             // isto falha de forma visível em vez de abrir uma fuga silenciosa.
-            throw new ForbiddenException(
+            throw new ForbiddenDomainException(
+              ErrorCode.SCOPED_OPERATION_UNSUPPORTED,
               `Operação '${operation}' sobre '${model}' não é suportada pelo isolamento de empresa.`,
+              { model, operation },
             );
           },
         },

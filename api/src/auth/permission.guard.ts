@@ -1,13 +1,10 @@
-import {
-  CanActivate,
-  ExecutionContext,
-  ForbiddenException,
-  Injectable,
-} from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { PrismaService } from '../prisma.service';
 import { PermissionLevel } from '../generated/prisma/enums';
 import type { RequestWithCompanyContext } from '../companies/company-context.guard';
+import { ForbiddenDomainException } from '../common/domain-exception';
+import { ErrorCode } from '../common/error-codes';
 import {
   REQUIRE_PERMISSION_KEY,
   type RequiredPermission,
@@ -71,7 +68,8 @@ export class PermissionGuard implements CanActivate {
     // proíbe.
     const companyId = request.companyContext?.companyId;
     if (!companyId) {
-      throw new ForbiddenException(
+      throw new ForbiddenDomainException(
+        ErrorCode.COMPANY_CONTEXT_NOT_RESOLVED,
         'Contexto de empresa não resolvido — a rota exige @RequireCompanyContext() antes de @RequirePermission().',
       );
     }
@@ -100,8 +98,10 @@ export class PermissionGuard implements CanActivate {
     );
 
     if (concedentes.length === 0) {
-      throw new ForbiddenException(
+      throw new ForbiddenDomainException(
+        ErrorCode.PERMISSION_DENIED,
         `Sem permissão ${required.level} sobre ${required.module} nesta empresa.`,
+        { module: required.module, level: required.level },
       );
     }
 

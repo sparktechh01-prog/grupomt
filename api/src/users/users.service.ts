@@ -22,6 +22,7 @@ import { UserResponseDto } from './dto/user-response.dto';
 import { UserRole } from './enums/user-role.enum';
 import { UserStatus } from './enums/user-status.enum';
 import { UserStatus as DbUserStatus } from '../generated/prisma/client';
+import { paginate, type Paginated } from '../common/pagination';
 
 /** Prisma select mask that never returns sensitive account data. */
 const USER_SELECT = {
@@ -242,12 +243,7 @@ export class UsersService {
   // READ
   // ──────────────────────────────────────────────────────────────────────────
 
-  async findAll(query: ListUsersQueryDto): Promise<{
-    data: UserResponseDto[];
-    total: number;
-    page: number;
-    limit: number;
-  }> {
+  async findAll(query: ListUsersQueryDto): Promise<Paginated<UserResponseDto>> {
     const page = query.page ?? 1;
     const limit = query.limit ?? 20;
     const skip = (page - 1) * limit;
@@ -275,14 +271,12 @@ export class UsersService {
       prisma.user.count({ where }),
     ]);
 
-    return {
-      data: (users as Record<string, unknown>[]).map(
-        (u) => new UserResponseDto(u),
-      ),
+    return paginate(
+      (users as Record<string, unknown>[]).map((u) => new UserResponseDto(u)),
       total,
       page,
       limit,
-    };
+    );
   }
 
   async findOne(id: string): Promise<UserResponseDto> {

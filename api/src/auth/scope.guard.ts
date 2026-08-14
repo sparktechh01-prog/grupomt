@@ -1,12 +1,13 @@
 import {
   CanActivate,
   ExecutionContext,
-  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { RequestWithPermission } from './permission.guard';
+import { ForbiddenDomainException } from '../common/domain-exception';
+import { ErrorCode } from '../common/error-codes';
 import {
   REQUIRE_SCOPE_KEY,
   type RequiredScope,
@@ -40,7 +41,8 @@ export class ScopeGuard implements CanActivate {
     // Sem contexto de permissão não há âmbito resolvido. Falhar é deliberado:
     // deixar passar seria conceder acesso irrestrito por omissão.
     if (!ctx) {
-      throw new ForbiddenException(
+      throw new ForbiddenDomainException(
+        ErrorCode.SCOPE_NOT_RESOLVED,
         'Âmbito não resolvido — a rota exige @RequirePermission() antes de @RequireScope().',
       );
     }
@@ -54,7 +56,8 @@ export class ScopeGuard implements CanActivate {
     // Rota declarou um parâmetro que não existe: erro de programação, não de
     // autorização. Falhar alto em vez de deixar passar sem verificar.
     if (!recursoId) {
-      throw new ForbiddenException(
+      throw new ForbiddenDomainException(
+        ErrorCode.SCOPE_PARAM_MISCONFIGURED,
         `@RequireScope declara o parâmetro '${required.param}', que não existe nesta rota.`,
       );
     }

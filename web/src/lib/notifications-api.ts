@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api, type Paginated } from "./api";
 
 export type NotificationType =
   | "LEAD_ASSIGNED"
@@ -26,12 +26,7 @@ export function listNotifications(params?: {
   page?: number;
   limit?: number;
 }) {
-  return api.get<{
-    data: Notification[];
-    total: number;
-    page: number;
-    limit: number;
-  }>(
+  return api.get<Paginated<Notification>>(
     "/api/v1/notifications",
     params as Record<string, string | number | boolean | undefined>,
   );
