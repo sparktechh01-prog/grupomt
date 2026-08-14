@@ -320,6 +320,7 @@ model Company {
   atribuicoes    AtribuicaoAcesso[]
   activeSessions Session[]
   projectos      Projecto[]
+  noOrcamentals  NoOrcamental[]
 
   @@map("company")
 }
@@ -601,7 +602,63 @@ model Projecto {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
+  nos NoOrcamental[]
+
   @@unique([companyId, codigo])
   @@index([companyId, estado])
   @@map("projecto")
+}
+
+// nivel do nó orçamental (§5.2) — os três níveis intermédios entre Projecto e
+// Artigo. Artigo (A2-03) não é um NoOrcamental: tem campos e regras muito
+// diferentes (quantidade contratada/executada, preço unitário), é uma
+// entidade à parte que se liga ao Capítulo mais fino.
+enum BudgetNodeLevel {
+  EDIFICIO
+  ESPECIALIDADE
+  CAPITULO
+}
+
+// no_orcamental (§5.2/§24.1) — árvore de decomposição da obra: Projecto ->
+// Edifício/Lote -> Especialidade -> Capítulo. Estrutura pura aqui; o
+// orçamento de cada nó (§6.1: valor_venda, orcamento_total, margem, ...) é
+// OrcamentoNo, uma entidade relacionada à parte (A2-06) — mantém este modelo
+// como WBS, sem se misturar com dados financeiros que mudam a outro ritmo.
+model NoOrcamental {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  projectoId String
+  projecto   Projecto @relation(fields: [projectoId], references: [id], onDelete: Restrict)
+
+  // Auto-relação da árvore. Nulo = filho directo do Projecto (nível
+  // Edifício). Ver no-orcamental-tree.ts para a regra de que nível pode ser
+  // filho de que nível — não imposta pela base de dados, só pela aplicação,
+  // porque uma FK não consegue expressar "o pai tem de ser exactamente um
+  // nível acima".
+  parentId String?
+  parent   NoOrcamental?  @relation("ArvoreOrcamental", fields: [parentId], references: [id], onDelete: Restrict)
+  filhos   NoOrcamental[] @relation("ArvoreOrcamental")
+
+  nivel      BudgetNodeLevel
+  codigo     String // ex. "A" (edifício), "Electricidade", "2.2"
+  designacao String // ex. "Edifício A (Principal)", "Rede de terras"
+
+  // §24.2 regra 1 — actor tracking em todo o registo operacional.
+  criadoPor      String?
+  actualizadoPor String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // ATENÇÃO: só protege Especialidade e Capítulo (parentId não-nulo).
+  // Verificado empiricamente que Postgres NÃO trata NULL como igual a NULL
+  // em UNIQUE — dois Edifícios do mesmo projecto com o mesmo código
+  // (parentId nulo) passariam esta constraint. Ao nível Edifício a
+  // unicidade é aplicada em NoOrcamentalService.create() antes do INSERT —
+  // ver no-orcamental-tree.spec.ts.
+  @@unique([projectoId, parentId, codigo])
+  @@index([companyId, projectoId])
+  @@index([parentId])
+  @@map("no_orcamental")
 }

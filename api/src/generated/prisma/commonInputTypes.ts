@@ -568,6 +568,23 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumBudgetNodeLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.BudgetNodeLevel | Prisma.EnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel> | $Enums.BudgetNodeLevel
+}
+
+export type EnumBudgetNodeLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BudgetNodeLevel | Prisma.EnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBudgetNodeLevelWithAggregatesFilter<$PrismaModel> | $Enums.BudgetNodeLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1095,6 +1112,23 @@ export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumBudgetNodeLevelFilter<$PrismaModel = never> = {
+  equals?: $Enums.BudgetNodeLevel | Prisma.EnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel> | $Enums.BudgetNodeLevel
+}
+
+export type NestedEnumBudgetNodeLevelWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BudgetNodeLevel | Prisma.EnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  in?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  notIn?: $Enums.BudgetNodeLevel[] | Prisma.ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumBudgetNodeLevelWithAggregatesFilter<$PrismaModel> | $Enums.BudgetNodeLevel
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel>
 }
 
 

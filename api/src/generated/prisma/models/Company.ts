@@ -326,6 +326,7 @@ export type CompanyWhereInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoListRelationFilter
   activeSessions?: Prisma.SessionListRelationFilter
   projectos?: Prisma.ProjectoListRelationFilter
+  noOrcamentals?: Prisma.NoOrcamentalListRelationFilter
 }
 
 export type CompanyOrderByWithRelationInput = {
@@ -353,6 +354,7 @@ export type CompanyOrderByWithRelationInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoOrderByRelationAggregateInput
   activeSessions?: Prisma.SessionOrderByRelationAggregateInput
   projectos?: Prisma.ProjectoOrderByRelationAggregateInput
+  noOrcamentals?: Prisma.NoOrcamentalOrderByRelationAggregateInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -383,6 +385,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   atribuicoes?: Prisma.AtribuicaoAcessoListRelationFilter
   activeSessions?: Prisma.SessionListRelationFilter
   projectos?: Prisma.ProjectoListRelationFilter
+  noOrcamentals?: Prisma.NoOrcamentalListRelationFilter
 }, "id" | "nuit">
 
 export type CompanyOrderByWithAggregationInput = {
@@ -459,6 +462,7 @@ export type CompanyCreateInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateInput = {
@@ -485,6 +489,7 @@ export type CompanyUncheckedCreateInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUpdateInput = {
@@ -511,6 +516,7 @@ export type CompanyUpdateInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateInput = {
@@ -537,6 +543,7 @@ export type CompanyUncheckedUpdateInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUncheckedUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUncheckedUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyInput = {
@@ -822,6 +829,20 @@ export type CompanyUpdateOneRequiredWithoutProjectosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutProjectosInput, Prisma.CompanyUpdateWithoutProjectosInput>, Prisma.CompanyUncheckedUpdateWithoutProjectosInput>
 }
 
+export type CompanyCreateNestedOneWithoutNoOrcamentalsInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNoOrcamentalsInput, Prisma.CompanyUncheckedCreateWithoutNoOrcamentalsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNoOrcamentalsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyUpdateOneRequiredWithoutNoOrcamentalsNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNoOrcamentalsInput, Prisma.CompanyUncheckedCreateWithoutNoOrcamentalsInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNoOrcamentalsInput
+  upsert?: Prisma.CompanyUpsertWithoutNoOrcamentalsInput
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutNoOrcamentalsInput, Prisma.CompanyUpdateWithoutNoOrcamentalsInput>, Prisma.CompanyUncheckedUpdateWithoutNoOrcamentalsInput>
+}
+
 export type CompanyCreateWithoutActiveSessionsInput = {
   id?: string
   legalName: string
@@ -845,6 +866,7 @@ export type CompanyCreateWithoutActiveSessionsInput = {
   memberships?: Prisma.CompanyMembershipCreateNestedManyWithoutCompanyInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutCompanyInput
   projectos?: Prisma.ProjectoCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutActiveSessionsInput = {
@@ -870,6 +892,7 @@ export type CompanyUncheckedCreateWithoutActiveSessionsInput = {
   memberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutCompanyInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutCompanyInput
   projectos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutActiveSessionsInput = {
@@ -911,6 +934,7 @@ export type CompanyUpdateWithoutActiveSessionsInput = {
   memberships?: Prisma.CompanyMembershipUpdateManyWithoutCompanyNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutCompanyNestedInput
   projectos?: Prisma.ProjectoUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutActiveSessionsInput = {
@@ -936,6 +960,7 @@ export type CompanyUncheckedUpdateWithoutActiveSessionsInput = {
   memberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutCompanyNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutCompanyNestedInput
   projectos?: Prisma.ProjectoUncheckedUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutGroupInput = {
@@ -961,6 +986,7 @@ export type CompanyCreateWithoutGroupInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutGroupInput = {
@@ -986,6 +1012,7 @@ export type CompanyUncheckedCreateWithoutGroupInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutGroupInput = {
@@ -1061,6 +1088,7 @@ export type CompanyCreateWithoutBankAccountsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutBankAccountsInput = {
@@ -1086,6 +1114,7 @@ export type CompanyUncheckedCreateWithoutBankAccountsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutBankAccountsInput = {
@@ -1127,6 +1156,7 @@ export type CompanyUpdateWithoutBankAccountsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutBankAccountsInput = {
@@ -1152,6 +1182,7 @@ export type CompanyUncheckedUpdateWithoutBankAccountsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUncheckedUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUncheckedUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutMembershipsInput = {
@@ -1177,6 +1208,7 @@ export type CompanyCreateWithoutMembershipsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutMembershipsInput = {
@@ -1202,6 +1234,7 @@ export type CompanyUncheckedCreateWithoutMembershipsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutMembershipsInput = {
@@ -1243,6 +1276,7 @@ export type CompanyUpdateWithoutMembershipsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutMembershipsInput = {
@@ -1268,6 +1302,7 @@ export type CompanyUncheckedUpdateWithoutMembershipsInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUncheckedUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUncheckedUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutAtribuicoesInput = {
@@ -1293,6 +1328,7 @@ export type CompanyCreateWithoutAtribuicoesInput = {
   memberships?: Prisma.CompanyMembershipCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutAtribuicoesInput = {
@@ -1318,6 +1354,7 @@ export type CompanyUncheckedCreateWithoutAtribuicoesInput = {
   memberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutActiveCompanyInput
   projectos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutAtribuicoesInput = {
@@ -1359,6 +1396,7 @@ export type CompanyUpdateWithoutAtribuicoesInput = {
   memberships?: Prisma.CompanyMembershipUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutAtribuicoesInput = {
@@ -1384,6 +1422,7 @@ export type CompanyUncheckedUpdateWithoutAtribuicoesInput = {
   memberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUncheckedUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUncheckedUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutProjectosInput = {
@@ -1409,6 +1448,7 @@ export type CompanyCreateWithoutProjectosInput = {
   memberships?: Prisma.CompanyMembershipCreateNestedManyWithoutCompanyInput
   atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionCreateNestedManyWithoutActiveCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutProjectosInput = {
@@ -1434,6 +1474,7 @@ export type CompanyUncheckedCreateWithoutProjectosInput = {
   memberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutCompanyInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutCompanyInput
   activeSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutActiveCompanyInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutProjectosInput = {
@@ -1475,6 +1516,7 @@ export type CompanyUpdateWithoutProjectosInput = {
   memberships?: Prisma.CompanyMembershipUpdateManyWithoutCompanyNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUpdateManyWithoutActiveCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutProjectosInput = {
@@ -1500,6 +1542,127 @@ export type CompanyUncheckedUpdateWithoutProjectosInput = {
   memberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutCompanyNestedInput
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUncheckedUpdateManyWithoutActiveCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyCreateWithoutNoOrcamentalsInput = {
+  id?: string
+  legalName: string
+  shortName: string
+  nuit: string
+  logoUrl?: string | null
+  brandColor?: string | null
+  address?: string | null
+  contactPhone?: string | null
+  contactEmail?: string | null
+  alvaraClass?: string | null
+  alvaraExpiresAt?: Date | string | null
+  taxRegime?: $Enums.TaxRegime
+  defaultVatRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: $Enums.Currency
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  group: Prisma.GroupCreateNestedOneWithoutCompaniesInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutCompanyInput
+  memberships?: Prisma.CompanyMembershipCreateNestedManyWithoutCompanyInput
+  atribuicoes?: Prisma.AtribuicaoAcessoCreateNestedManyWithoutCompanyInput
+  activeSessions?: Prisma.SessionCreateNestedManyWithoutActiveCompanyInput
+  projectos?: Prisma.ProjectoCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutNoOrcamentalsInput = {
+  id?: string
+  groupId: string
+  legalName: string
+  shortName: string
+  nuit: string
+  logoUrl?: string | null
+  brandColor?: string | null
+  address?: string | null
+  contactPhone?: string | null
+  contactEmail?: string | null
+  alvaraClass?: string | null
+  alvaraExpiresAt?: Date | string | null
+  taxRegime?: $Enums.TaxRegime
+  defaultVatRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: $Enums.Currency
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutCompanyInput
+  memberships?: Prisma.CompanyMembershipUncheckedCreateNestedManyWithoutCompanyInput
+  atribuicoes?: Prisma.AtribuicaoAcessoUncheckedCreateNestedManyWithoutCompanyInput
+  activeSessions?: Prisma.SessionUncheckedCreateNestedManyWithoutActiveCompanyInput
+  projectos?: Prisma.ProjectoUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutNoOrcamentalsInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutNoOrcamentalsInput, Prisma.CompanyUncheckedCreateWithoutNoOrcamentalsInput>
+}
+
+export type CompanyUpsertWithoutNoOrcamentalsInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutNoOrcamentalsInput, Prisma.CompanyUncheckedUpdateWithoutNoOrcamentalsInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutNoOrcamentalsInput, Prisma.CompanyUncheckedCreateWithoutNoOrcamentalsInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutNoOrcamentalsInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutNoOrcamentalsInput, Prisma.CompanyUncheckedUpdateWithoutNoOrcamentalsInput>
+}
+
+export type CompanyUpdateWithoutNoOrcamentalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  shortName?: Prisma.StringFieldUpdateOperationsInput | string
+  nuit?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alvaraClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alvaraExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taxRegime?: Prisma.EnumTaxRegimeFieldUpdateOperationsInput | $Enums.TaxRegime
+  defaultVatRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  group?: Prisma.GroupUpdateOneRequiredWithoutCompaniesNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutCompanyNestedInput
+  memberships?: Prisma.CompanyMembershipUpdateManyWithoutCompanyNestedInput
+  atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutCompanyNestedInput
+  activeSessions?: Prisma.SessionUpdateManyWithoutActiveCompanyNestedInput
+  projectos?: Prisma.ProjectoUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutNoOrcamentalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  groupId?: Prisma.StringFieldUpdateOperationsInput | string
+  legalName?: Prisma.StringFieldUpdateOperationsInput | string
+  shortName?: Prisma.StringFieldUpdateOperationsInput | string
+  nuit?: Prisma.StringFieldUpdateOperationsInput | string
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  brandColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alvaraClass?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  alvaraExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  taxRegime?: Prisma.EnumTaxRegimeFieldUpdateOperationsInput | $Enums.TaxRegime
+  defaultVatRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutCompanyNestedInput
+  memberships?: Prisma.CompanyMembershipUncheckedUpdateManyWithoutCompanyNestedInput
+  atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutCompanyNestedInput
+  activeSessions?: Prisma.SessionUncheckedUpdateManyWithoutActiveCompanyNestedInput
+  projectos?: Prisma.ProjectoUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyGroupInput = {
@@ -1545,6 +1708,7 @@ export type CompanyUpdateWithoutGroupInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutGroupInput = {
@@ -1570,6 +1734,7 @@ export type CompanyUncheckedUpdateWithoutGroupInput = {
   atribuicoes?: Prisma.AtribuicaoAcessoUncheckedUpdateManyWithoutCompanyNestedInput
   activeSessions?: Prisma.SessionUncheckedUpdateManyWithoutActiveCompanyNestedInput
   projectos?: Prisma.ProjectoUncheckedUpdateManyWithoutCompanyNestedInput
+  noOrcamentals?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateManyWithoutGroupInput = {
@@ -1603,6 +1768,7 @@ export type CompanyCountOutputType = {
   atribuicoes: number
   activeSessions: number
   projectos: number
+  noOrcamentals: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1611,6 +1777,7 @@ export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   atribuicoes?: boolean | CompanyCountOutputTypeCountAtribuicoesArgs
   activeSessions?: boolean | CompanyCountOutputTypeCountActiveSessionsArgs
   projectos?: boolean | CompanyCountOutputTypeCountProjectosArgs
+  noOrcamentals?: boolean | CompanyCountOutputTypeCountNoOrcamentalsArgs
 }
 
 /**
@@ -1658,6 +1825,13 @@ export type CompanyCountOutputTypeCountProjectosArgs<ExtArgs extends runtime.Typ
   where?: Prisma.ProjectoWhereInput
 }
 
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountNoOrcamentalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NoOrcamentalWhereInput
+}
+
 
 export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1684,6 +1858,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   atribuicoes?: boolean | Prisma.Company$atribuicoesArgs<ExtArgs>
   activeSessions?: boolean | Prisma.Company$activeSessionsArgs<ExtArgs>
   projectos?: boolean | Prisma.Company$projectosArgs<ExtArgs>
+  noOrcamentals?: boolean | Prisma.Company$noOrcamentalsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
@@ -1760,6 +1935,7 @@ export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   atribuicoes?: boolean | Prisma.Company$atribuicoesArgs<ExtArgs>
   activeSessions?: boolean | Prisma.Company$activeSessionsArgs<ExtArgs>
   projectos?: boolean | Prisma.Company$projectosArgs<ExtArgs>
+  noOrcamentals?: boolean | Prisma.Company$noOrcamentalsArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1778,6 +1954,7 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     atribuicoes: Prisma.$AtribuicaoAcessoPayload<ExtArgs>[]
     activeSessions: Prisma.$SessionPayload<ExtArgs>[]
     projectos: Prisma.$ProjectoPayload<ExtArgs>[]
+    noOrcamentals: Prisma.$NoOrcamentalPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2198,6 +2375,7 @@ export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.
   atribuicoes<T extends Prisma.Company$atribuicoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$atribuicoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AtribuicaoAcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activeSessions<T extends Prisma.Company$activeSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$activeSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectos<T extends Prisma.Company$projectosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$projectosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  noOrcamentals<T extends Prisma.Company$noOrcamentalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$noOrcamentalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NoOrcamentalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2763,6 +2941,30 @@ export type Company$projectosArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.ProjectoScalarFieldEnum | Prisma.ProjectoScalarFieldEnum[]
+}
+
+/**
+ * Company.noOrcamentals
+ */
+export type Company$noOrcamentalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NoOrcamental
+   */
+  select?: Prisma.NoOrcamentalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NoOrcamental
+   */
+  omit?: Prisma.NoOrcamentalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NoOrcamentalInclude<ExtArgs> | null
+  where?: Prisma.NoOrcamentalWhereInput
+  orderBy?: Prisma.NoOrcamentalOrderByWithRelationInput | Prisma.NoOrcamentalOrderByWithRelationInput[]
+  cursor?: Prisma.NoOrcamentalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NoOrcamentalScalarFieldEnum | Prisma.NoOrcamentalScalarFieldEnum[]
 }
 
 /**

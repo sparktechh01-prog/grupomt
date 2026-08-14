@@ -65,7 +65,8 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   Notification: 'Notification',
   SequenceCounter: 'SequenceCounter',
-  Projecto: 'Projecto'
+  Projecto: 'Projecto',
+  NoOrcamental: 'NoOrcamental'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -332,6 +333,23 @@ export const ProjectoScalarFieldEnum = {
 } as const
 
 export type ProjectoScalarFieldEnum = (typeof ProjectoScalarFieldEnum)[keyof typeof ProjectoScalarFieldEnum]
+
+
+export const NoOrcamentalScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  projectoId: 'projectoId',
+  parentId: 'parentId',
+  nivel: 'nivel',
+  codigo: 'codigo',
+  designacao: 'designacao',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NoOrcamentalScalarFieldEnum = (typeof NoOrcamentalScalarFieldEnum)[keyof typeof NoOrcamentalScalarFieldEnum]
 
 
 export const SortOrder = {

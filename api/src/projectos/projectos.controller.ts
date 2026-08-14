@@ -5,15 +5,20 @@ import { RequireCompanyContext } from '../companies/require-company-context.deco
 import { RequirePermission } from '../auth/require-permission.decorator';
 import { ModuleKey, PermissionLevel } from '../generated/prisma/enums';
 import { ProjectosService } from './projectos.service';
+import { NoOrcamentalService } from './no-orcamental.service';
 import {
   CreateProjectoDto,
   TransitionProjectoDto,
 } from './dto/create-projecto.dto';
+import { CreateNoOrcamentalDto } from './dto/create-no-orcamental.dto';
 
 @Controller('projectos')
 @RequireCompanyContext()
 export class ProjectosController {
-  constructor(private readonly projectos: ProjectosService) {}
+  constructor(
+    private readonly projectos: ProjectosService,
+    private readonly nos: NoOrcamentalService,
+  ) {}
 
   @Post()
   @RequirePermission(ModuleKey.PROJECTOS, PermissionLevel.R)
@@ -41,5 +46,23 @@ export class ProjectosController {
     @Session() session: UserSession,
   ) {
     return this.projectos.transition(id, dto, session.user.id);
+  }
+
+  // ── Árvore de decomposição da obra (§5.2) ──────────────────────────────
+
+  @Post(':projectoId/nos')
+  @RequirePermission(ModuleKey.PROJECTOS, PermissionLevel.R)
+  createNo(
+    @Param('projectoId') projectoId: string,
+    @Body() dto: CreateNoOrcamentalDto,
+    @Session() session: UserSession,
+  ) {
+    return this.nos.create(projectoId, dto, session.user.id);
+  }
+
+  @Get(':projectoId/nos')
+  @RequirePermission(ModuleKey.PROJECTOS, PermissionLevel.C)
+  findAllNos(@Param('projectoId') projectoId: string) {
+    return this.nos.findAllForProjecto(projectoId);
   }
 }

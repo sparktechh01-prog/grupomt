@@ -152,3 +152,12 @@ export const ProjectStatus = {
 } as const
 
 export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
+
+
+export const BudgetNodeLevel = {
+  EDIFICIO: 'EDIFICIO',
+  ESPECIALIDADE: 'ESPECIALIDADE',
+  CAPITULO: 'CAPITULO'
+} as const
+
+export type BudgetNodeLevel = (typeof BudgetNodeLevel)[keyof typeof BudgetNodeLevel]

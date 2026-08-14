@@ -398,7 +398,8 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   Notification: 'Notification',
   SequenceCounter: 'SequenceCounter',
-  Projecto: 'Projecto'
+  Projecto: 'Projecto',
+  NoOrcamental: 'NoOrcamental'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "group" | "company" | "bankAccount" | "companyMembership" | "papel" | "permissao" | "atribuicaoAcesso" | "auditLog" | "notification" | "sequenceCounter" | "projecto"
+    modelProps: "user" | "session" | "account" | "verification" | "group" | "company" | "bankAccount" | "companyMembership" | "papel" | "permissao" | "atribuicaoAcesso" | "auditLog" | "notification" | "sequenceCounter" | "projecto" | "noOrcamental"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1528,6 +1529,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    NoOrcamental: {
+      payload: Prisma.$NoOrcamentalPayload<ExtArgs>
+      fields: Prisma.NoOrcamentalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NoOrcamentalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NoOrcamentalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>
+        }
+        findFirst: {
+          args: Prisma.NoOrcamentalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NoOrcamentalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>
+        }
+        findMany: {
+          args: Prisma.NoOrcamentalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>[]
+        }
+        create: {
+          args: Prisma.NoOrcamentalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>
+        }
+        createMany: {
+          args: Prisma.NoOrcamentalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NoOrcamentalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>[]
+        }
+        delete: {
+          args: Prisma.NoOrcamentalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>
+        }
+        update: {
+          args: Prisma.NoOrcamentalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>
+        }
+        deleteMany: {
+          args: Prisma.NoOrcamentalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NoOrcamentalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NoOrcamentalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>[]
+        }
+        upsert: {
+          args: Prisma.NoOrcamentalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NoOrcamentalPayload>
+        }
+        aggregate: {
+          args: Prisma.NoOrcamentalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNoOrcamental>
+        }
+        groupBy: {
+          args: Prisma.NoOrcamentalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoOrcamentalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NoOrcamentalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NoOrcamentalCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1815,6 +1890,23 @@ export const ProjectoScalarFieldEnum = {
 } as const
 
 export type ProjectoScalarFieldEnum = (typeof ProjectoScalarFieldEnum)[keyof typeof ProjectoScalarFieldEnum]
+
+
+export const NoOrcamentalScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  projectoId: 'projectoId',
+  parentId: 'parentId',
+  nivel: 'nivel',
+  codigo: 'codigo',
+  designacao: 'designacao',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NoOrcamentalScalarFieldEnum = (typeof NoOrcamentalScalarFieldEnum)[keyof typeof NoOrcamentalScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2136,6 +2228,20 @@ export type EnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 export type ListEnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'BudgetNodeLevel'
+ */
+export type EnumBudgetNodeLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BudgetNodeLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'BudgetNodeLevel[]'
+ */
+export type ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BudgetNodeLevel[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -2261,6 +2367,7 @@ export type GlobalOmitConfig = {
   notification?: Prisma.NotificationOmit
   sequenceCounter?: Prisma.SequenceCounterOmit
   projecto?: Prisma.ProjectoOmit
+  noOrcamental?: Prisma.NoOrcamentalOmit
 }
 
 /* Types for Logging */

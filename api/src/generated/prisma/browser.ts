@@ -92,3 +92,8 @@ export type SequenceCounter = Prisma.SequenceCounterModel
  * 
  */
 export type Projecto = Prisma.ProjectoModel
+/**
+ * Model NoOrcamental
+ * 
+ */
+export type NoOrcamental = Prisma.NoOrcamentalModel
