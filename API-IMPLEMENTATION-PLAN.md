@@ -339,23 +339,24 @@ Person-days are **backend + QA only**, at the companion plan's §10 team shape (
 **Objective:** complete, non-bypassable company boundary and permission model **before** operational
 data exists. The phase that is expensive to retrofit.
 
-| ID | Task |
-|---|---|
-| A1-01 | `Papel` / `Permissao` / `AtribuicaoAcesso` (§3.4); retire `CompanyMembershipRole` |
-| A1-02 | Seed the 16 roles and the §23 matrix as data |
-| A1-03 | `PermissionGuard` + `@RequirePermission(modulo, nivel)` |
-| A1-04 | `ScopeGuard` — projecto / armazém / direcção |
-| A1-05 | `ApprovalLimitGuard` — per-assignment MZN ceiling |
-| A1-06 | `SoDGuard` — requester ≠ approver, with recorded waiver (§3.3) |
-| A1-07 | `ScopedPrismaService` via Prisma `$extends` (§3.3) |
-| A1-08 | Base entity convention — `empresaId` + actor columns + Decimal conventions (§24.2) |
-| A1-09 | Audit v2 — state-transition events, append-only |
-| A1-10 | Versioning + global prefix (§3.5) |
-| A1-11 | Error-code catalogue + pagination envelope (§3.6) |
-| A1-12 | Alert framework — `Alerta` entity, severity, acknowledgement, BullMQ scheduler (empty catalogue) |
-| A1-13 | Document repository §15 — scope, versioning, checksum, validity dates |
-| A1-14 | Per-company settings + document series (replaces `CompanySettings`) |
-| A1-15 | Negative isolation suite (§7.2) |
+| ID | Task | Estado |
+|---|---|---|
+| A1-01 | `Papel` / `Permissao` / `AtribuicaoAcesso` (§3.4) | ✅ `73f9556` |
+| A1-02 | Seed dos 16 papéis e da matriz §23 como dados | ✅ `73f9556` |
+| A1-03 | `PermissionGuard` + `@RequirePermission(modulo, nivel)` | ✅ `c28b117` |
+| A1-04 | `ScopeGuard` — projecto / armazém / direcção | ⬜ |
+| A1-05 | `ApprovalLimitGuard` — tecto em MZN por atribuição | ⬜ |
+| A1-06 | `SoDGuard` — requisitante ≠ aprovador, com dispensa registada (§3.3) | ⬜ |
+| A1-07 | `ScopedPrismaService` via Prisma `$extends` (§3.3) | ⬜ |
+| A1-08 | Convenção de entidade base — `empresaId` + colunas de actor + Decimal (§24.2) | ⬜ |
+| A1-09 | Auditoria v2 — eventos de transição de estado, append-only | ⬜ |
+| A1-10 | Versionamento + prefixo global (§3.5) | ⬜ |
+| A1-11 | Catálogo de códigos de erro + envelope de paginação (§3.6) | ⬜ |
+| A1-12 | Framework de alertas — entidade `Alerta`, severidade, reconhecimento, agendador BullMQ | ⬜ |
+| A1-13 | Repositório documental §15 — âmbito, versionamento, checksum, validades | ⬜ |
+| A1-14 | Definições por empresa + séries documentais (substitui `CompanySettings`) | ⬜ |
+| A1-15 | Suíte de isolamento negativo (§7.2) | ⬜ |
+| — | Retirar o enum `UserRole` (A0-08 adiada para aqui) | ⬜ |
 
 **Endpoints:** `/companies/mine`, `/companies/:id/select`, `/companies/:id`, `/roles`,
 `/roles/:id/permissions`, `/users/:id/assignments`, `/documents`, `/documents/:id/versions`, `/alerts`,
