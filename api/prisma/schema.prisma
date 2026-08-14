@@ -321,6 +321,7 @@ model Company {
   activeSessions Session[]
   projectos      Projecto[]
   noOrcamentals  NoOrcamental[]
+  artigos        ArtigoMapaQuantidades[]
 
   @@map("company")
 }
@@ -602,7 +603,8 @@ model Projecto {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  nos NoOrcamental[]
+  nos     NoOrcamental[]
+  artigos ArtigoMapaQuantidades[]
 
   @@unique([companyId, codigo])
   @@index([companyId, estado])
@@ -641,6 +643,10 @@ model NoOrcamental {
   parent   NoOrcamental?  @relation("ArvoreOrcamental", fields: [parentId], references: [id], onDelete: Restrict)
   filhos   NoOrcamental[] @relation("ArvoreOrcamental")
 
+  // Artigos deste nó — só populado quando nivel = CAPITULO (ver
+  // assertArtigoParentIsCapitulo em no-orcamental-tree.ts).
+  artigos ArtigoMapaQuantidades[]
+
   nivel      BudgetNodeLevel
   codigo     String // ex. "A" (edifício), "Electricidade", "2.2"
   designacao String // ex. "Edifício A (Principal)", "Rede de terras"
@@ -661,4 +667,71 @@ model NoOrcamental {
   @@index([companyId, projectoId])
   @@index([parentId])
   @@map("no_orcamental")
+}
+
+// unidade do artigo (§5.2) — "lista fechada para garantir consistência". Os
+// sete códigos vêm literalmente do documento: un, ml, m2, m3, kg, vg, mês.
+// `MES` porque enums Prisma não aceitam acento no identificador; o valor
+// exibido ao utilizador vem do mapeamento em src/projectos/artigo-unidades.ts.
+enum ArtigoUnidade {
+  UN
+  ML
+  M2
+  M3
+  KG
+  VG
+  MES
+}
+
+// artigo_mapa_quantidades (§5.2) — a folha da árvore, sempre filho de um
+// Capítulo (nunca de Edifício ou Especialidade directamente — ver
+// assertArtigoParentIsCapitulo em no-orcamental-tree.ts). A composição em
+// materiais (§5.2 "consumo_material_previsto") é ComposicaoArtigo, entidade
+// à parte (A2-04) — é o mecanismo que trava requisições em excesso, grande
+// e testado o suficiente para não se misturar aqui.
+model ArtigoMapaQuantidades {
+  id        String  @id @default(cuid())
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  // Denormalizados a partir do capítulo — mesma razão de NoOrcamental ter
+  // projectoId directo: evita um join em cada leitura/validação de âmbito.
+  projectoId String
+  projecto   Projecto @relation(fields: [projectoId], references: [id], onDelete: Restrict)
+
+  capituloId String
+  capitulo   NoOrcamental @relation(fields: [capituloId], references: [id], onDelete: Restrict)
+
+  // código_artigo — hierárquico, já único ao longo de toda a árvore do
+  // projecto (ex. 2.2.2.1), não só dentro do capítulo.
+  codigoArtigo String
+  descricao    String // texto longo, tal como consta do caderno de encargos
+  unidade      ArtigoUnidade
+
+  // Fonte, escrita na criação/importação do mapa de quantidades.
+  quantidadeContratada Decimal @db.Decimal(18, 3)
+  precoUnitario        Decimal @db.Decimal(19, 4)
+
+  // Calculado uma vez, na escrita — os dois valores de que depende vivem na
+  // mesma linha e mudam juntos. Ver calcularValorTotal em
+  // artigo-calculos.ts.
+  valorTotal Decimal @db.Decimal(19, 4)
+
+  // Acumulado das medições aprovadas (§07, A3) — 0 até A3 escrever aqui.
+  // percentagem_executada e quantidade_por_facturar NÃO são colunas: são
+  // aritmética pura sobre quantidadeContratada/quantidadeExecutada,
+  // recalculadas em cada leitura (ver artigo-calculos.ts) para nunca poderem
+  // dessincronizar de quantidadeExecutada quando A3 a actualizar.
+  quantidadeExecutada Decimal @default(0) @db.Decimal(18, 3)
+
+  // §24.2 regra 1 — actor tracking em todo o registo operacional.
+  criadoPor      String?
+  actualizadoPor String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([projectoId, codigoArtigo])
+  @@index([companyId, projectoId])
+  @@index([capituloId])
+  @@map("artigo_mapa_quantidades")
 }

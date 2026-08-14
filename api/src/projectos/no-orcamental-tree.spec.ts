@@ -3,7 +3,10 @@ jest.mock('../generated/prisma/client', () => ({
 }));
 
 import { BadRequestException } from '@nestjs/common';
-import { assertValidPlacement } from './no-orcamental-tree';
+import {
+  assertArtigoParentIsCapitulo,
+  assertValidPlacement,
+} from './no-orcamental-tree';
 import { BudgetNodeLevel } from '../generated/prisma/enums';
 
 const L = BudgetNodeLevel;
@@ -83,5 +86,17 @@ describe('assertValidPlacement — árvore de decomposição da obra (§5.2)', (
         assertValidPlacement({ nivel: L.CAPITULO, parentLevel: L.CAPITULO }),
       ).toThrow(BadRequestException);
     });
+  });
+});
+
+describe('assertArtigoParentIsCapitulo — folha da árvore (§5.2, A2-03)', () => {
+  it('aceita Capítulo', () => {
+    expect(() => assertArtigoParentIsCapitulo(L.CAPITULO)).not.toThrow();
+  });
+
+  it.each([L.EDIFICIO, L.ESPECIALIDADE])('rejeita %s', (nivel) => {
+    expect(() => assertArtigoParentIsCapitulo(nivel)).toThrow(
+      BadRequestException,
+    );
   });
 });

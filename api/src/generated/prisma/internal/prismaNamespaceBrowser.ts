@@ -66,7 +66,8 @@ export const ModelName = {
   Notification: 'Notification',
   SequenceCounter: 'SequenceCounter',
   Projecto: 'Projecto',
-  NoOrcamental: 'NoOrcamental'
+  NoOrcamental: 'NoOrcamental',
+  ArtigoMapaQuantidades: 'ArtigoMapaQuantidades'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -350,6 +351,27 @@ export const NoOrcamentalScalarFieldEnum = {
 } as const
 
 export type NoOrcamentalScalarFieldEnum = (typeof NoOrcamentalScalarFieldEnum)[keyof typeof NoOrcamentalScalarFieldEnum]
+
+
+export const ArtigoMapaQuantidadesScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  projectoId: 'projectoId',
+  capituloId: 'capituloId',
+  codigoArtigo: 'codigoArtigo',
+  descricao: 'descricao',
+  unidade: 'unidade',
+  quantidadeContratada: 'quantidadeContratada',
+  precoUnitario: 'precoUnitario',
+  valorTotal: 'valorTotal',
+  quantidadeExecutada: 'quantidadeExecutada',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ArtigoMapaQuantidadesScalarFieldEnum = (typeof ArtigoMapaQuantidadesScalarFieldEnum)[keyof typeof ArtigoMapaQuantidadesScalarFieldEnum]
 
 
 export const SortOrder = {

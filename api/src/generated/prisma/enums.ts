@@ -161,3 +161,16 @@ export const BudgetNodeLevel = {
 } as const
 
 export type BudgetNodeLevel = (typeof BudgetNodeLevel)[keyof typeof BudgetNodeLevel]
+
+
+export const ArtigoUnidade = {
+  UN: 'UN',
+  ML: 'ML',
+  M2: 'M2',
+  M3: 'M3',
+  KG: 'KG',
+  VG: 'VG',
+  MES: 'MES'
+} as const
+
+export type ArtigoUnidade = (typeof ArtigoUnidade)[keyof typeof ArtigoUnidade]

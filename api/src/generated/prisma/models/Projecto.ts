@@ -407,6 +407,7 @@ export type ProjectoWhereInput = {
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   gestorProjecto?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   nos?: Prisma.NoOrcamentalListRelationFilter
+  artigos?: Prisma.ArtigoMapaQuantidadesListRelationFilter
 }
 
 export type ProjectoOrderByWithRelationInput = {
@@ -438,6 +439,7 @@ export type ProjectoOrderByWithRelationInput = {
   company?: Prisma.CompanyOrderByWithRelationInput
   gestorProjecto?: Prisma.UserOrderByWithRelationInput
   nos?: Prisma.NoOrcamentalOrderByRelationAggregateInput
+  artigos?: Prisma.ArtigoMapaQuantidadesOrderByRelationAggregateInput
 }
 
 export type ProjectoWhereUniqueInput = Prisma.AtLeast<{
@@ -473,6 +475,7 @@ export type ProjectoWhereUniqueInput = Prisma.AtLeast<{
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
   gestorProjecto?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   nos?: Prisma.NoOrcamentalListRelationFilter
+  artigos?: Prisma.ArtigoMapaQuantidadesListRelationFilter
 }, "id" | "companyId_codigo">
 
 export type ProjectoOrderByWithAggregationInput = {
@@ -566,6 +569,7 @@ export type ProjectoCreateInput = {
   company: Prisma.CompanyCreateNestedOneWithoutProjectosInput
   gestorProjecto: Prisma.UserCreateNestedOneWithoutProjectosGeridosInput
   nos?: Prisma.NoOrcamentalCreateNestedManyWithoutProjectoInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoUncheckedCreateInput = {
@@ -595,6 +599,7 @@ export type ProjectoUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   nos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutProjectoInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoUpdateInput = {
@@ -624,6 +629,7 @@ export type ProjectoUpdateInput = {
   company?: Prisma.CompanyUpdateOneRequiredWithoutProjectosNestedInput
   gestorProjecto?: Prisma.UserUpdateOneRequiredWithoutProjectosGeridosNestedInput
   nos?: Prisma.NoOrcamentalUpdateManyWithoutProjectoNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoUncheckedUpdateInput = {
@@ -653,6 +659,7 @@ export type ProjectoUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutProjectoNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoCreateManyInput = {
@@ -993,6 +1000,20 @@ export type ProjectoUpdateOneRequiredWithoutNosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectoUpdateToOneWithWhereWithoutNosInput, Prisma.ProjectoUpdateWithoutNosInput>, Prisma.ProjectoUncheckedUpdateWithoutNosInput>
 }
 
+export type ProjectoCreateNestedOneWithoutArtigosInput = {
+  create?: Prisma.XOR<Prisma.ProjectoCreateWithoutArtigosInput, Prisma.ProjectoUncheckedCreateWithoutArtigosInput>
+  connectOrCreate?: Prisma.ProjectoCreateOrConnectWithoutArtigosInput
+  connect?: Prisma.ProjectoWhereUniqueInput
+}
+
+export type ProjectoUpdateOneRequiredWithoutArtigosNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectoCreateWithoutArtigosInput, Prisma.ProjectoUncheckedCreateWithoutArtigosInput>
+  connectOrCreate?: Prisma.ProjectoCreateOrConnectWithoutArtigosInput
+  upsert?: Prisma.ProjectoUpsertWithoutArtigosInput
+  connect?: Prisma.ProjectoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectoUpdateToOneWithWhereWithoutArtigosInput, Prisma.ProjectoUpdateWithoutArtigosInput>, Prisma.ProjectoUncheckedUpdateWithoutArtigosInput>
+}
+
 export type ProjectoCreateWithoutGestorProjectoInput = {
   id?: string
   codigo: string
@@ -1019,6 +1040,7 @@ export type ProjectoCreateWithoutGestorProjectoInput = {
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutProjectosInput
   nos?: Prisma.NoOrcamentalCreateNestedManyWithoutProjectoInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoUncheckedCreateWithoutGestorProjectoInput = {
@@ -1047,6 +1069,7 @@ export type ProjectoUncheckedCreateWithoutGestorProjectoInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   nos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutProjectoInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoCreateOrConnectWithoutGestorProjectoInput = {
@@ -1132,6 +1155,7 @@ export type ProjectoCreateWithoutCompanyInput = {
   updatedAt?: Date | string
   gestorProjecto: Prisma.UserCreateNestedOneWithoutProjectosGeridosInput
   nos?: Prisma.NoOrcamentalCreateNestedManyWithoutProjectoInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoUncheckedCreateWithoutCompanyInput = {
@@ -1160,6 +1184,7 @@ export type ProjectoUncheckedCreateWithoutCompanyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   nos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutProjectoInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoCreateOrConnectWithoutCompanyInput = {
@@ -1214,6 +1239,7 @@ export type ProjectoCreateWithoutNosInput = {
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutProjectosInput
   gestorProjecto: Prisma.UserCreateNestedOneWithoutProjectosGeridosInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoUncheckedCreateWithoutNosInput = {
@@ -1242,6 +1268,7 @@ export type ProjectoUncheckedCreateWithoutNosInput = {
   actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutProjectoInput
 }
 
 export type ProjectoCreateOrConnectWithoutNosInput = {
@@ -1286,6 +1313,7 @@ export type ProjectoUpdateWithoutNosInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutProjectosNestedInput
   gestorProjecto?: Prisma.UserUpdateOneRequiredWithoutProjectosGeridosNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoUncheckedUpdateWithoutNosInput = {
@@ -1314,6 +1342,139 @@ export type ProjectoUncheckedUpdateWithoutNosInput = {
   actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutProjectoNestedInput
+}
+
+export type ProjectoCreateWithoutArtigosInput = {
+  id?: string
+  codigo: string
+  designacao: string
+  donoObra: string
+  financiador?: string | null
+  fiscalizacao?: string | null
+  tipo: $Enums.ProjectType
+  localizacao: string
+  latitude?: number | null
+  longitude?: number | null
+  valorContratado: runtime.Decimal | runtime.DecimalJsLike | number | string
+  percentagemAdiantamento?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  percentagemContingencias?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxaIva?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dataConsignacao?: Date | string | null
+  prazoDias: number
+  dataConclusaoPrevista?: Date | string | null
+  estado?: $Enums.ProjectStatus
+  periodoGarantiaMeses?: number | null
+  criadoPor?: string | null
+  actualizadoPor?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutProjectosInput
+  gestorProjecto: Prisma.UserCreateNestedOneWithoutProjectosGeridosInput
+  nos?: Prisma.NoOrcamentalCreateNestedManyWithoutProjectoInput
+}
+
+export type ProjectoUncheckedCreateWithoutArtigosInput = {
+  id?: string
+  companyId: string
+  codigo: string
+  designacao: string
+  donoObra: string
+  financiador?: string | null
+  fiscalizacao?: string | null
+  tipo: $Enums.ProjectType
+  localizacao: string
+  latitude?: number | null
+  longitude?: number | null
+  valorContratado: runtime.Decimal | runtime.DecimalJsLike | number | string
+  percentagemAdiantamento?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  percentagemContingencias?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxaIva?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  dataConsignacao?: Date | string | null
+  prazoDias: number
+  dataConclusaoPrevista?: Date | string | null
+  estado?: $Enums.ProjectStatus
+  gestorProjectoId: string
+  periodoGarantiaMeses?: number | null
+  criadoPor?: string | null
+  actualizadoPor?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  nos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutProjectoInput
+}
+
+export type ProjectoCreateOrConnectWithoutArtigosInput = {
+  where: Prisma.ProjectoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectoCreateWithoutArtigosInput, Prisma.ProjectoUncheckedCreateWithoutArtigosInput>
+}
+
+export type ProjectoUpsertWithoutArtigosInput = {
+  update: Prisma.XOR<Prisma.ProjectoUpdateWithoutArtigosInput, Prisma.ProjectoUncheckedUpdateWithoutArtigosInput>
+  create: Prisma.XOR<Prisma.ProjectoCreateWithoutArtigosInput, Prisma.ProjectoUncheckedCreateWithoutArtigosInput>
+  where?: Prisma.ProjectoWhereInput
+}
+
+export type ProjectoUpdateToOneWithWhereWithoutArtigosInput = {
+  where?: Prisma.ProjectoWhereInput
+  data: Prisma.XOR<Prisma.ProjectoUpdateWithoutArtigosInput, Prisma.ProjectoUncheckedUpdateWithoutArtigosInput>
+}
+
+export type ProjectoUpdateWithoutArtigosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  designacao?: Prisma.StringFieldUpdateOperationsInput | string
+  donoObra?: Prisma.StringFieldUpdateOperationsInput | string
+  financiador?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fiscalizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipo?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  valorContratado?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  percentagemAdiantamento?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  percentagemContingencias?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxaIva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dataConsignacao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prazoDias?: Prisma.IntFieldUpdateOperationsInput | number
+  dataConclusaoPrevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estado?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  periodoGarantiaMeses?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutProjectosNestedInput
+  gestorProjecto?: Prisma.UserUpdateOneRequiredWithoutProjectosGeridosNestedInput
+  nos?: Prisma.NoOrcamentalUpdateManyWithoutProjectoNestedInput
+}
+
+export type ProjectoUncheckedUpdateWithoutArtigosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  designacao?: Prisma.StringFieldUpdateOperationsInput | string
+  donoObra?: Prisma.StringFieldUpdateOperationsInput | string
+  financiador?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fiscalizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipo?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  valorContratado?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  percentagemAdiantamento?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  percentagemContingencias?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxaIva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  dataConsignacao?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  prazoDias?: Prisma.IntFieldUpdateOperationsInput | number
+  dataConclusaoPrevista?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estado?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  gestorProjectoId?: Prisma.StringFieldUpdateOperationsInput | string
+  periodoGarantiaMeses?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  nos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoCreateManyGestorProjectoInput = {
@@ -1369,6 +1530,7 @@ export type ProjectoUpdateWithoutGestorProjectoInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutProjectosNestedInput
   nos?: Prisma.NoOrcamentalUpdateManyWithoutProjectoNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoUncheckedUpdateWithoutGestorProjectoInput = {
@@ -1397,6 +1559,7 @@ export type ProjectoUncheckedUpdateWithoutGestorProjectoInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutProjectoNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoUncheckedUpdateManyWithoutGestorProjectoInput = {
@@ -1479,6 +1642,7 @@ export type ProjectoUpdateWithoutCompanyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   gestorProjecto?: Prisma.UserUpdateOneRequiredWithoutProjectosGeridosNestedInput
   nos?: Prisma.NoOrcamentalUpdateManyWithoutProjectoNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoUncheckedUpdateWithoutCompanyInput = {
@@ -1507,6 +1671,7 @@ export type ProjectoUncheckedUpdateWithoutCompanyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutProjectoNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutProjectoNestedInput
 }
 
 export type ProjectoUncheckedUpdateManyWithoutCompanyInput = {
@@ -1543,10 +1708,12 @@ export type ProjectoUncheckedUpdateManyWithoutCompanyInput = {
 
 export type ProjectoCountOutputType = {
   nos: number
+  artigos: number
 }
 
 export type ProjectoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   nos?: boolean | ProjectoCountOutputTypeCountNosArgs
+  artigos?: boolean | ProjectoCountOutputTypeCountArtigosArgs
 }
 
 /**
@@ -1564,6 +1731,13 @@ export type ProjectoCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
  */
 export type ProjectoCountOutputTypeCountNosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NoOrcamentalWhereInput
+}
+
+/**
+ * ProjectoCountOutputType without action
+ */
+export type ProjectoCountOutputTypeCountArtigosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ArtigoMapaQuantidadesWhereInput
 }
 
 
@@ -1596,6 +1770,7 @@ export type ProjectoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   gestorProjecto?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   nos?: boolean | Prisma.Projecto$nosArgs<ExtArgs>
+  artigos?: boolean | Prisma.Projecto$artigosArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projecto"]>
 
@@ -1692,6 +1867,7 @@ export type ProjectoInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   gestorProjecto?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   nos?: boolean | Prisma.Projecto$nosArgs<ExtArgs>
+  artigos?: boolean | Prisma.Projecto$artigosArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1709,6 +1885,7 @@ export type $ProjectoPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     company: Prisma.$CompanyPayload<ExtArgs>
     gestorProjecto: Prisma.$UserPayload<ExtArgs>
     nos: Prisma.$NoOrcamentalPayload<ExtArgs>[]
+    artigos: Prisma.$ArtigoMapaQuantidadesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2133,6 +2310,7 @@ export interface Prisma__ProjectoClient<T, Null = never, ExtArgs extends runtime
   company<T extends Prisma.CompanyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CompanyDefaultArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   gestorProjecto<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   nos<T extends Prisma.Projecto$nosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projecto$nosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NoOrcamentalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  artigos<T extends Prisma.Projecto$artigosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Projecto$artigosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArtigoMapaQuantidadesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2609,6 +2787,30 @@ export type Projecto$nosArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.NoOrcamentalScalarFieldEnum | Prisma.NoOrcamentalScalarFieldEnum[]
+}
+
+/**
+ * Projecto.artigos
+ */
+export type Projecto$artigosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ArtigoMapaQuantidades
+   */
+  select?: Prisma.ArtigoMapaQuantidadesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ArtigoMapaQuantidades
+   */
+  omit?: Prisma.ArtigoMapaQuantidadesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ArtigoMapaQuantidadesInclude<ExtArgs> | null
+  where?: Prisma.ArtigoMapaQuantidadesWhereInput
+  orderBy?: Prisma.ArtigoMapaQuantidadesOrderByWithRelationInput | Prisma.ArtigoMapaQuantidadesOrderByWithRelationInput[]
+  cursor?: Prisma.ArtigoMapaQuantidadesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ArtigoMapaQuantidadesScalarFieldEnum | Prisma.ArtigoMapaQuantidadesScalarFieldEnum[]
 }
 
 /**

@@ -46,3 +46,16 @@ export function assertValidPlacement(input: NodePlacementInput): void {
     );
   }
 }
+
+/**
+ * Um Artigo (folha da árvore, A2-03) só pode ligar-se a um nó de nível
+ * Capítulo — nunca directamente a um Edifício ou Especialidade. O exemplo do
+ * próprio documento confirma: artigo 2.2.2.1 sob o capítulo 2.2.
+ */
+export function assertArtigoParentIsCapitulo(nivel: BudgetNodeLevel): void {
+  if (nivel !== BudgetNodeLevel.CAPITULO) {
+    throw new BadRequestException(
+      `Um artigo só pode ser criado sob um nó de nível ${BudgetNodeLevel.CAPITULO}. O nó indicado é ${nivel}.`,
+    );
+  }
+}

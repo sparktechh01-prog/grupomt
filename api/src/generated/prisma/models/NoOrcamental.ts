@@ -234,6 +234,7 @@ export type NoOrcamentalWhereInput = {
   projecto?: Prisma.XOR<Prisma.ProjectoScalarRelationFilter, Prisma.ProjectoWhereInput>
   parent?: Prisma.XOR<Prisma.NoOrcamentalNullableScalarRelationFilter, Prisma.NoOrcamentalWhereInput> | null
   filhos?: Prisma.NoOrcamentalListRelationFilter
+  artigos?: Prisma.ArtigoMapaQuantidadesListRelationFilter
 }
 
 export type NoOrcamentalOrderByWithRelationInput = {
@@ -252,6 +253,7 @@ export type NoOrcamentalOrderByWithRelationInput = {
   projecto?: Prisma.ProjectoOrderByWithRelationInput
   parent?: Prisma.NoOrcamentalOrderByWithRelationInput
   filhos?: Prisma.NoOrcamentalOrderByRelationAggregateInput
+  artigos?: Prisma.ArtigoMapaQuantidadesOrderByRelationAggregateInput
 }
 
 export type NoOrcamentalWhereUniqueInput = Prisma.AtLeast<{
@@ -274,6 +276,7 @@ export type NoOrcamentalWhereUniqueInput = Prisma.AtLeast<{
   projecto?: Prisma.XOR<Prisma.ProjectoScalarRelationFilter, Prisma.ProjectoWhereInput>
   parent?: Prisma.XOR<Prisma.NoOrcamentalNullableScalarRelationFilter, Prisma.NoOrcamentalWhereInput> | null
   filhos?: Prisma.NoOrcamentalListRelationFilter
+  artigos?: Prisma.ArtigoMapaQuantidadesListRelationFilter
 }, "id" | "projectoId_parentId_codigo">
 
 export type NoOrcamentalOrderByWithAggregationInput = {
@@ -323,6 +326,7 @@ export type NoOrcamentalCreateInput = {
   projecto: Prisma.ProjectoCreateNestedOneWithoutNosInput
   parent?: Prisma.NoOrcamentalCreateNestedOneWithoutFilhosInput
   filhos?: Prisma.NoOrcamentalCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalUncheckedCreateInput = {
@@ -338,6 +342,7 @@ export type NoOrcamentalUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   filhos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalUpdateInput = {
@@ -353,6 +358,7 @@ export type NoOrcamentalUpdateInput = {
   projecto?: Prisma.ProjectoUpdateOneRequiredWithoutNosNestedInput
   parent?: Prisma.NoOrcamentalUpdateOneWithoutFilhosNestedInput
   filhos?: Prisma.NoOrcamentalUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateInput = {
@@ -368,6 +374,7 @@ export type NoOrcamentalUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   filhos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalCreateManyInput = {
@@ -470,6 +477,11 @@ export type NoOrcamentalMinOrderByAggregateInput = {
   actualizadoPor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type NoOrcamentalScalarRelationFilter = {
+  is?: Prisma.NoOrcamentalWhereInput
+  isNot?: Prisma.NoOrcamentalWhereInput
 }
 
 export type NoOrcamentalCreateNestedManyWithoutCompanyInput = {
@@ -618,6 +630,20 @@ export type NoOrcamentalUncheckedUpdateManyWithoutParentNestedInput = {
   deleteMany?: Prisma.NoOrcamentalScalarWhereInput | Prisma.NoOrcamentalScalarWhereInput[]
 }
 
+export type NoOrcamentalCreateNestedOneWithoutArtigosInput = {
+  create?: Prisma.XOR<Prisma.NoOrcamentalCreateWithoutArtigosInput, Prisma.NoOrcamentalUncheckedCreateWithoutArtigosInput>
+  connectOrCreate?: Prisma.NoOrcamentalCreateOrConnectWithoutArtigosInput
+  connect?: Prisma.NoOrcamentalWhereUniqueInput
+}
+
+export type NoOrcamentalUpdateOneRequiredWithoutArtigosNestedInput = {
+  create?: Prisma.XOR<Prisma.NoOrcamentalCreateWithoutArtigosInput, Prisma.NoOrcamentalUncheckedCreateWithoutArtigosInput>
+  connectOrCreate?: Prisma.NoOrcamentalCreateOrConnectWithoutArtigosInput
+  upsert?: Prisma.NoOrcamentalUpsertWithoutArtigosInput
+  connect?: Prisma.NoOrcamentalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.NoOrcamentalUpdateToOneWithWhereWithoutArtigosInput, Prisma.NoOrcamentalUpdateWithoutArtigosInput>, Prisma.NoOrcamentalUncheckedUpdateWithoutArtigosInput>
+}
+
 export type NoOrcamentalCreateWithoutCompanyInput = {
   id?: string
   nivel: $Enums.BudgetNodeLevel
@@ -630,6 +656,7 @@ export type NoOrcamentalCreateWithoutCompanyInput = {
   projecto: Prisma.ProjectoCreateNestedOneWithoutNosInput
   parent?: Prisma.NoOrcamentalCreateNestedOneWithoutFilhosInput
   filhos?: Prisma.NoOrcamentalCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalUncheckedCreateWithoutCompanyInput = {
@@ -644,6 +671,7 @@ export type NoOrcamentalUncheckedCreateWithoutCompanyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   filhos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalCreateOrConnectWithoutCompanyInput = {
@@ -701,6 +729,7 @@ export type NoOrcamentalCreateWithoutProjectoInput = {
   company: Prisma.CompanyCreateNestedOneWithoutNoOrcamentalsInput
   parent?: Prisma.NoOrcamentalCreateNestedOneWithoutFilhosInput
   filhos?: Prisma.NoOrcamentalCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalUncheckedCreateWithoutProjectoInput = {
@@ -715,6 +744,7 @@ export type NoOrcamentalUncheckedCreateWithoutProjectoInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   filhos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalCreateOrConnectWithoutProjectoInput = {
@@ -755,6 +785,7 @@ export type NoOrcamentalCreateWithoutFilhosInput = {
   company: Prisma.CompanyCreateNestedOneWithoutNoOrcamentalsInput
   projecto: Prisma.ProjectoCreateNestedOneWithoutNosInput
   parent?: Prisma.NoOrcamentalCreateNestedOneWithoutFilhosInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalUncheckedCreateWithoutFilhosInput = {
@@ -769,6 +800,7 @@ export type NoOrcamentalUncheckedCreateWithoutFilhosInput = {
   actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalCreateOrConnectWithoutFilhosInput = {
@@ -788,6 +820,7 @@ export type NoOrcamentalCreateWithoutParentInput = {
   company: Prisma.CompanyCreateNestedOneWithoutNoOrcamentalsInput
   projecto: Prisma.ProjectoCreateNestedOneWithoutNosInput
   filhos?: Prisma.NoOrcamentalCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalUncheckedCreateWithoutParentInput = {
@@ -802,6 +835,7 @@ export type NoOrcamentalUncheckedCreateWithoutParentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   filhos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutParentInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedCreateNestedManyWithoutCapituloInput
 }
 
 export type NoOrcamentalCreateOrConnectWithoutParentInput = {
@@ -837,6 +871,7 @@ export type NoOrcamentalUpdateWithoutFilhosInput = {
   company?: Prisma.CompanyUpdateOneRequiredWithoutNoOrcamentalsNestedInput
   projecto?: Prisma.ProjectoUpdateOneRequiredWithoutNosNestedInput
   parent?: Prisma.NoOrcamentalUpdateOneWithoutFilhosNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateWithoutFilhosInput = {
@@ -851,6 +886,7 @@ export type NoOrcamentalUncheckedUpdateWithoutFilhosInput = {
   actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUpsertWithWhereUniqueWithoutParentInput = {
@@ -867,6 +903,82 @@ export type NoOrcamentalUpdateWithWhereUniqueWithoutParentInput = {
 export type NoOrcamentalUpdateManyWithWhereWithoutParentInput = {
   where: Prisma.NoOrcamentalScalarWhereInput
   data: Prisma.XOR<Prisma.NoOrcamentalUpdateManyMutationInput, Prisma.NoOrcamentalUncheckedUpdateManyWithoutParentInput>
+}
+
+export type NoOrcamentalCreateWithoutArtigosInput = {
+  id?: string
+  nivel: $Enums.BudgetNodeLevel
+  codigo: string
+  designacao: string
+  criadoPor?: string | null
+  actualizadoPor?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  company: Prisma.CompanyCreateNestedOneWithoutNoOrcamentalsInput
+  projecto: Prisma.ProjectoCreateNestedOneWithoutNosInput
+  parent?: Prisma.NoOrcamentalCreateNestedOneWithoutFilhosInput
+  filhos?: Prisma.NoOrcamentalCreateNestedManyWithoutParentInput
+}
+
+export type NoOrcamentalUncheckedCreateWithoutArtigosInput = {
+  id?: string
+  companyId: string
+  projectoId: string
+  parentId?: string | null
+  nivel: $Enums.BudgetNodeLevel
+  codigo: string
+  designacao: string
+  criadoPor?: string | null
+  actualizadoPor?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  filhos?: Prisma.NoOrcamentalUncheckedCreateNestedManyWithoutParentInput
+}
+
+export type NoOrcamentalCreateOrConnectWithoutArtigosInput = {
+  where: Prisma.NoOrcamentalWhereUniqueInput
+  create: Prisma.XOR<Prisma.NoOrcamentalCreateWithoutArtigosInput, Prisma.NoOrcamentalUncheckedCreateWithoutArtigosInput>
+}
+
+export type NoOrcamentalUpsertWithoutArtigosInput = {
+  update: Prisma.XOR<Prisma.NoOrcamentalUpdateWithoutArtigosInput, Prisma.NoOrcamentalUncheckedUpdateWithoutArtigosInput>
+  create: Prisma.XOR<Prisma.NoOrcamentalCreateWithoutArtigosInput, Prisma.NoOrcamentalUncheckedCreateWithoutArtigosInput>
+  where?: Prisma.NoOrcamentalWhereInput
+}
+
+export type NoOrcamentalUpdateToOneWithWhereWithoutArtigosInput = {
+  where?: Prisma.NoOrcamentalWhereInput
+  data: Prisma.XOR<Prisma.NoOrcamentalUpdateWithoutArtigosInput, Prisma.NoOrcamentalUncheckedUpdateWithoutArtigosInput>
+}
+
+export type NoOrcamentalUpdateWithoutArtigosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nivel?: Prisma.EnumBudgetNodeLevelFieldUpdateOperationsInput | $Enums.BudgetNodeLevel
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  designacao?: Prisma.StringFieldUpdateOperationsInput | string
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  company?: Prisma.CompanyUpdateOneRequiredWithoutNoOrcamentalsNestedInput
+  projecto?: Prisma.ProjectoUpdateOneRequiredWithoutNosNestedInput
+  parent?: Prisma.NoOrcamentalUpdateOneWithoutFilhosNestedInput
+  filhos?: Prisma.NoOrcamentalUpdateManyWithoutParentNestedInput
+}
+
+export type NoOrcamentalUncheckedUpdateWithoutArtigosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectoId?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nivel?: Prisma.EnumBudgetNodeLevelFieldUpdateOperationsInput | $Enums.BudgetNodeLevel
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  designacao?: Prisma.StringFieldUpdateOperationsInput | string
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  filhos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutParentNestedInput
 }
 
 export type NoOrcamentalCreateManyCompanyInput = {
@@ -894,6 +1006,7 @@ export type NoOrcamentalUpdateWithoutCompanyInput = {
   projecto?: Prisma.ProjectoUpdateOneRequiredWithoutNosNestedInput
   parent?: Prisma.NoOrcamentalUpdateOneWithoutFilhosNestedInput
   filhos?: Prisma.NoOrcamentalUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateWithoutCompanyInput = {
@@ -908,6 +1021,7 @@ export type NoOrcamentalUncheckedUpdateWithoutCompanyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   filhos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateManyWithoutCompanyInput = {
@@ -948,6 +1062,7 @@ export type NoOrcamentalUpdateWithoutProjectoInput = {
   company?: Prisma.CompanyUpdateOneRequiredWithoutNoOrcamentalsNestedInput
   parent?: Prisma.NoOrcamentalUpdateOneWithoutFilhosNestedInput
   filhos?: Prisma.NoOrcamentalUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateWithoutProjectoInput = {
@@ -962,6 +1077,7 @@ export type NoOrcamentalUncheckedUpdateWithoutProjectoInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   filhos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateManyWithoutProjectoInput = {
@@ -1002,6 +1118,7 @@ export type NoOrcamentalUpdateWithoutParentInput = {
   company?: Prisma.CompanyUpdateOneRequiredWithoutNoOrcamentalsNestedInput
   projecto?: Prisma.ProjectoUpdateOneRequiredWithoutNosNestedInput
   filhos?: Prisma.NoOrcamentalUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateWithoutParentInput = {
@@ -1016,6 +1133,7 @@ export type NoOrcamentalUncheckedUpdateWithoutParentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   filhos?: Prisma.NoOrcamentalUncheckedUpdateManyWithoutParentNestedInput
+  artigos?: Prisma.ArtigoMapaQuantidadesUncheckedUpdateManyWithoutCapituloNestedInput
 }
 
 export type NoOrcamentalUncheckedUpdateManyWithoutParentInput = {
@@ -1038,10 +1156,12 @@ export type NoOrcamentalUncheckedUpdateManyWithoutParentInput = {
 
 export type NoOrcamentalCountOutputType = {
   filhos: number
+  artigos: number
 }
 
 export type NoOrcamentalCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   filhos?: boolean | NoOrcamentalCountOutputTypeCountFilhosArgs
+  artigos?: boolean | NoOrcamentalCountOutputTypeCountArtigosArgs
 }
 
 /**
@@ -1061,6 +1181,13 @@ export type NoOrcamentalCountOutputTypeCountFilhosArgs<ExtArgs extends runtime.T
   where?: Prisma.NoOrcamentalWhereInput
 }
 
+/**
+ * NoOrcamentalCountOutputType without action
+ */
+export type NoOrcamentalCountOutputTypeCountArtigosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ArtigoMapaQuantidadesWhereInput
+}
+
 
 export type NoOrcamentalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1078,6 +1205,7 @@ export type NoOrcamentalSelect<ExtArgs extends runtime.Types.Extensions.Internal
   projecto?: boolean | Prisma.ProjectoDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.NoOrcamental$parentArgs<ExtArgs>
   filhos?: boolean | Prisma.NoOrcamental$filhosArgs<ExtArgs>
+  artigos?: boolean | Prisma.NoOrcamental$artigosArgs<ExtArgs>
   _count?: boolean | Prisma.NoOrcamentalCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["noOrcamental"]>
 
@@ -1135,6 +1263,7 @@ export type NoOrcamentalInclude<ExtArgs extends runtime.Types.Extensions.Interna
   projecto?: boolean | Prisma.ProjectoDefaultArgs<ExtArgs>
   parent?: boolean | Prisma.NoOrcamental$parentArgs<ExtArgs>
   filhos?: boolean | Prisma.NoOrcamental$filhosArgs<ExtArgs>
+  artigos?: boolean | Prisma.NoOrcamental$artigosArgs<ExtArgs>
   _count?: boolean | Prisma.NoOrcamentalCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type NoOrcamentalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1155,6 +1284,7 @@ export type $NoOrcamentalPayload<ExtArgs extends runtime.Types.Extensions.Intern
     projecto: Prisma.$ProjectoPayload<ExtArgs>
     parent: Prisma.$NoOrcamentalPayload<ExtArgs> | null
     filhos: Prisma.$NoOrcamentalPayload<ExtArgs>[]
+    artigos: Prisma.$ArtigoMapaQuantidadesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1566,6 +1696,7 @@ export interface Prisma__NoOrcamentalClient<T, Null = never, ExtArgs extends run
   projecto<T extends Prisma.ProjectoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectoDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectoClient<runtime.Types.Result.GetResult<Prisma.$ProjectoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   parent<T extends Prisma.NoOrcamental$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NoOrcamental$parentArgs<ExtArgs>>): Prisma.Prisma__NoOrcamentalClient<runtime.Types.Result.GetResult<Prisma.$NoOrcamentalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   filhos<T extends Prisma.NoOrcamental$filhosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NoOrcamental$filhosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NoOrcamentalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  artigos<T extends Prisma.NoOrcamental$artigosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NoOrcamental$artigosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArtigoMapaQuantidadesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2047,6 +2178,30 @@ export type NoOrcamental$filhosArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.NoOrcamentalScalarFieldEnum | Prisma.NoOrcamentalScalarFieldEnum[]
+}
+
+/**
+ * NoOrcamental.artigos
+ */
+export type NoOrcamental$artigosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ArtigoMapaQuantidades
+   */
+  select?: Prisma.ArtigoMapaQuantidadesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ArtigoMapaQuantidades
+   */
+  omit?: Prisma.ArtigoMapaQuantidadesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ArtigoMapaQuantidadesInclude<ExtArgs> | null
+  where?: Prisma.ArtigoMapaQuantidadesWhereInput
+  orderBy?: Prisma.ArtigoMapaQuantidadesOrderByWithRelationInput | Prisma.ArtigoMapaQuantidadesOrderByWithRelationInput[]
+  cursor?: Prisma.ArtigoMapaQuantidadesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ArtigoMapaQuantidadesScalarFieldEnum | Prisma.ArtigoMapaQuantidadesScalarFieldEnum[]
 }
 
 /**

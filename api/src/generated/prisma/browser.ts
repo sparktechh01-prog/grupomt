@@ -97,3 +97,8 @@ export type Projecto = Prisma.ProjectoModel
  * 
  */
 export type NoOrcamental = Prisma.NoOrcamentalModel
+/**
+ * Model ArtigoMapaQuantidades
+ * 
+ */
+export type ArtigoMapaQuantidades = Prisma.ArtigoMapaQuantidadesModel

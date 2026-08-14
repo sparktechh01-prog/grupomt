@@ -394,7 +394,7 @@ without opening a spreadsheet.
 |---|---|---|
 | A2-01 | `Projecto` + 5/6-state machine (§5.3) with transition guards | ✅ |
 | A2-02 | `NoOrcamental` — WBS: Edifício → Especialidade → Capítulo | ✅ |
-| A2-03 | `ArtigoMapaQuantidades` — closed unit list (`un, ml, m2, m3, kg, vg, mês`) | ⬜ |
+| A2-03 | `ArtigoMapaQuantidades` — closed unit list (`un, ml, m2, m3, kg, vg, mês`) | ✅ |
 | A2-04 | `ComposicaoArtigo` — material ratios. **The mechanism that later blocks excess requisitions.** | ⬜ |
 | A2-05 | Bill-of-quantities import (XLSX) with dry-run + validation report | ⬜ |
 | A2-06 | `OrcamentoNo` — 6 cost lines + computed margin (§6.1) | ⬜ |

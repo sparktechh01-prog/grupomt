@@ -399,7 +399,8 @@ export const ModelName = {
   Notification: 'Notification',
   SequenceCounter: 'SequenceCounter',
   Projecto: 'Projecto',
-  NoOrcamental: 'NoOrcamental'
+  NoOrcamental: 'NoOrcamental',
+  ArtigoMapaQuantidades: 'ArtigoMapaQuantidades'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "group" | "company" | "bankAccount" | "companyMembership" | "papel" | "permissao" | "atribuicaoAcesso" | "auditLog" | "notification" | "sequenceCounter" | "projecto" | "noOrcamental"
+    modelProps: "user" | "session" | "account" | "verification" | "group" | "company" | "bankAccount" | "companyMembership" | "papel" | "permissao" | "atribuicaoAcesso" | "auditLog" | "notification" | "sequenceCounter" | "projecto" | "noOrcamental" | "artigoMapaQuantidades"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1603,6 +1604,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ArtigoMapaQuantidades: {
+      payload: Prisma.$ArtigoMapaQuantidadesPayload<ExtArgs>
+      fields: Prisma.ArtigoMapaQuantidadesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ArtigoMapaQuantidadesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ArtigoMapaQuantidadesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>
+        }
+        findFirst: {
+          args: Prisma.ArtigoMapaQuantidadesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ArtigoMapaQuantidadesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>
+        }
+        findMany: {
+          args: Prisma.ArtigoMapaQuantidadesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>[]
+        }
+        create: {
+          args: Prisma.ArtigoMapaQuantidadesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>
+        }
+        createMany: {
+          args: Prisma.ArtigoMapaQuantidadesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ArtigoMapaQuantidadesCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>[]
+        }
+        delete: {
+          args: Prisma.ArtigoMapaQuantidadesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>
+        }
+        update: {
+          args: Prisma.ArtigoMapaQuantidadesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>
+        }
+        deleteMany: {
+          args: Prisma.ArtigoMapaQuantidadesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ArtigoMapaQuantidadesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ArtigoMapaQuantidadesUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>[]
+        }
+        upsert: {
+          args: Prisma.ArtigoMapaQuantidadesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ArtigoMapaQuantidadesPayload>
+        }
+        aggregate: {
+          args: Prisma.ArtigoMapaQuantidadesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateArtigoMapaQuantidades>
+        }
+        groupBy: {
+          args: Prisma.ArtigoMapaQuantidadesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ArtigoMapaQuantidadesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ArtigoMapaQuantidadesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ArtigoMapaQuantidadesCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1907,6 +1982,27 @@ export const NoOrcamentalScalarFieldEnum = {
 } as const
 
 export type NoOrcamentalScalarFieldEnum = (typeof NoOrcamentalScalarFieldEnum)[keyof typeof NoOrcamentalScalarFieldEnum]
+
+
+export const ArtigoMapaQuantidadesScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  projectoId: 'projectoId',
+  capituloId: 'capituloId',
+  codigoArtigo: 'codigoArtigo',
+  descricao: 'descricao',
+  unidade: 'unidade',
+  quantidadeContratada: 'quantidadeContratada',
+  precoUnitario: 'precoUnitario',
+  valorTotal: 'valorTotal',
+  quantidadeExecutada: 'quantidadeExecutada',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ArtigoMapaQuantidadesScalarFieldEnum = (typeof ArtigoMapaQuantidadesScalarFieldEnum)[keyof typeof ArtigoMapaQuantidadesScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2242,6 +2338,20 @@ export type EnumBudgetNodeLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$
 export type ListEnumBudgetNodeLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BudgetNodeLevel[]'>
     
 
+
+/**
+ * Reference to a field of type 'ArtigoUnidade'
+ */
+export type EnumArtigoUnidadeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ArtigoUnidade'>
+    
+
+
+/**
+ * Reference to a field of type 'ArtigoUnidade[]'
+ */
+export type ListEnumArtigoUnidadeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ArtigoUnidade[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -2368,6 +2478,7 @@ export type GlobalOmitConfig = {
   sequenceCounter?: Prisma.SequenceCounterOmit
   projecto?: Prisma.ProjectoOmit
   noOrcamental?: Prisma.NoOrcamentalOmit
+  artigoMapaQuantidades?: Prisma.ArtigoMapaQuantidadesOmit
 }
 
 /* Types for Logging */

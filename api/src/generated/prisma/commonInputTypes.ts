@@ -585,6 +585,23 @@ export type EnumBudgetNodeLevelWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel>
 }
 
+export type EnumArtigoUnidadeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArtigoUnidade | Prisma.EnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  in?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArtigoUnidadeFilter<$PrismaModel> | $Enums.ArtigoUnidade
+}
+
+export type EnumArtigoUnidadeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArtigoUnidade | Prisma.EnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  in?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArtigoUnidadeWithAggregatesFilter<$PrismaModel> | $Enums.ArtigoUnidade
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumArtigoUnidadeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumArtigoUnidadeFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -1129,6 +1146,23 @@ export type NestedEnumBudgetNodeLevelWithAggregatesFilter<$PrismaModel = never> 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel>
   _max?: Prisma.NestedEnumBudgetNodeLevelFilter<$PrismaModel>
+}
+
+export type NestedEnumArtigoUnidadeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArtigoUnidade | Prisma.EnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  in?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArtigoUnidadeFilter<$PrismaModel> | $Enums.ArtigoUnidade
+}
+
+export type NestedEnumArtigoUnidadeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ArtigoUnidade | Prisma.EnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  in?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ArtigoUnidade[] | Prisma.ListEnumArtigoUnidadeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumArtigoUnidadeWithAggregatesFilter<$PrismaModel> | $Enums.ArtigoUnidade
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumArtigoUnidadeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumArtigoUnidadeFilter<$PrismaModel>
 }
 
 
