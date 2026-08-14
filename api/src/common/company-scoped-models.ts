@@ -1,0 +1,61 @@
+/**
+ * Registo dos modelos cujos registos pertencem a uma empresa (Mapa Funcional
+ * §2.3 regra 1: "todo o registo operacional carrega obrigatoriamente
+ * empresa_id. Não existe registo órfão de empresa").
+ *
+ * O ScopedPrismaService injecta `companyId` no WHERE de toda a leitura e no
+ * DATA de toda a escrita destes modelos. Um modelo fora desta lista NÃO é
+ * filtrado — por isso a lista é verificada por teste contra o schema:
+ * `company-scoped-models.spec.ts` falha se algum modelo ganhar `companyId`
+ * sem ser registado aqui.
+ *
+ * As chaves são os nomes de modelo do Prisma (não os `@@map`), porque é isso
+ * que a extensão `$allOperations` recebe em `model`.
+ */
+export const COMPANY_SCOPED_MODELS = new Set<string>([
+  'BankAccount',
+  'CompanyMembership',
+  'AtribuicaoAcesso',
+  // A2+: Projecto, NoOrcamental, ArtigoMapaQuantidades, OrcamentoNo, ...
+  // A3+: AutoMedicao, FacturaEmitida, Recebimento, ...
+  // A4+: BAM, Requisicao, OrdemCompra, Armazem, MovimentoStock, ...
+]);
+
+/**
+ * Modelos que têm `companyId` mas que deliberadamente NÃO são filtrados,
+ * com o motivo. Existe para que uma excepção seja uma decisão escrita e
+ * revista, não um esquecimento silencioso.
+ *
+ * Vazio por agora. Qualquer entrada aqui precisa de justificação de segurança.
+ */
+export const COMPANY_SCOPE_EXEMPTIONS = new Map<string, string>();
+
+/** Operações de leitura: o scope entra no `where`. */
+export const READ_OPERATIONS = new Set([
+  'findUnique',
+  'findUniqueOrThrow',
+  'findFirst',
+  'findFirstOrThrow',
+  'findMany',
+  'count',
+  'aggregate',
+  'groupBy',
+]);
+
+/** Operações de escrita que filtram por `where` antes de mudar. */
+export const WRITE_WITH_WHERE_OPERATIONS = new Set([
+  'update',
+  'updateMany',
+  'delete',
+  'deleteMany',
+]);
+
+/** Operações que criam registos: o scope entra no `data`. */
+export const CREATE_OPERATIONS = new Set([
+  'create',
+  'createMany',
+  'createManyAndReturn',
+]);
+
+/** `upsert` faz as duas coisas e é tratado à parte. */
+export const UPSERT_OPERATION = 'upsert';
