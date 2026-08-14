@@ -29,6 +29,7 @@ import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { UsersService } from './users.service';
 import type { PrismaService } from '../prisma.service';
 import type { MailerService } from '../mailer/mailer.service';
+import type { AuditService } from '../audit/audit.service';
 import { UserRole } from './enums/user-role.enum';
 import { UserStatus } from './enums/user-status.enum';
 
@@ -61,6 +62,11 @@ const mockMailer = {
   send: jest.fn().mockResolvedValue(undefined),
 };
 
+const mockAudit = {
+  log: jest.fn().mockResolvedValue(undefined),
+  logStateTransition: jest.fn().mockResolvedValue(undefined),
+};
+
 describe('UsersService', () => {
   let service: UsersService;
 
@@ -70,6 +76,7 @@ describe('UsersService', () => {
     service = new UsersService(
       mockPrisma as unknown as PrismaService,
       mockMailer as unknown as MailerService,
+      mockAudit as unknown as AuditService,
     );
   });
 
@@ -99,6 +106,7 @@ describe('UsersService', () => {
           'user-1',
           { role: UserRole.OPS_MANAGER },
           UserRole.HR_MANAGER,
+          'admin-1',
         ),
       ).rejects.toThrow(ForbiddenException);
     });
@@ -109,6 +117,7 @@ describe('UsersService', () => {
           'user-1',
           { status: UserStatus.SUSPENDED },
           UserRole.HR_MANAGER,
+          'admin-1',
         ),
       ).rejects.toThrow(ForbiddenException);
     });
@@ -118,6 +127,7 @@ describe('UsersService', () => {
         'user-1',
         { name: 'Novo Nome' },
         UserRole.HR_MANAGER,
+        'admin-1',
       );
       expect(result).toBeDefined();
     });
@@ -127,8 +137,67 @@ describe('UsersService', () => {
         'user-1',
         { role: UserRole.OPS_MANAGER },
         UserRole.SUPER_ADMIN,
+        'admin-1',
       );
       expect(result).toBeDefined();
+    });
+  });
+
+  // §24.2 regra 3 — role e status são transições de estado; nome/telefone/etc
+  // não são.
+  describe('update — rasto de auditoria', () => {
+    it('regista transição quando role muda', async () => {
+      await service.update(
+        'user-1',
+        { role: UserRole.OPS_MANAGER },
+        UserRole.SUPER_ADMIN,
+        'admin-1',
+      );
+      expect(mockAudit.logStateTransition).toHaveBeenCalledWith({
+        actorId: 'admin-1',
+        entityType: 'User',
+        entityId: 'user-1',
+        field: 'role',
+        from: UserRole.PROJECT_MANAGER, // mockUser.role
+        to: UserRole.OPS_MANAGER,
+      });
+    });
+
+    it('regista transição quando status muda', async () => {
+      await service.update(
+        'user-1',
+        { status: UserStatus.SUSPENDED },
+        UserRole.SUPER_ADMIN,
+        'admin-1',
+      );
+      expect(mockAudit.logStateTransition).toHaveBeenCalledWith({
+        actorId: 'admin-1',
+        entityType: 'User',
+        entityId: 'user-1',
+        field: 'status',
+        from: UserStatus.ACTIVE, // mockUser.status
+        to: UserStatus.SUSPENDED,
+      });
+    });
+
+    it('não regista nada quando só o nome muda', async () => {
+      await service.update(
+        'user-1',
+        { name: 'Novo Nome' },
+        UserRole.SUPER_ADMIN,
+        'admin-1',
+      );
+      expect(mockAudit.logStateTransition).not.toHaveBeenCalled();
+    });
+
+    it('não regista quando o valor enviado é igual ao actual', async () => {
+      await service.update(
+        'user-1',
+        { role: UserRole.PROJECT_MANAGER }, // igual a mockUser.role
+        UserRole.SUPER_ADMIN,
+        'admin-1',
+      );
+      expect(mockAudit.logStateTransition).not.toHaveBeenCalled();
     });
   });
 
@@ -152,6 +221,18 @@ describe('UsersService', () => {
     it('suspende utilizador normal com sucesso', async () => {
       const result = await service.remove('user-1', 'other-id');
       expect(result.message).toContain('suspenso');
+    });
+
+    it('regista a transição de estado ACTIVE → SUSPENDED', async () => {
+      await service.remove('user-1', 'other-id');
+      expect(mockAudit.logStateTransition).toHaveBeenCalledWith({
+        actorId: 'other-id',
+        entityType: 'User',
+        entityId: 'user-1',
+        field: 'status',
+        from: UserStatus.ACTIVE, // mockUser.status
+        to: UserStatus.SUSPENDED,
+      });
     });
   });
 

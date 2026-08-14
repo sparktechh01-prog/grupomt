@@ -23,6 +23,7 @@ import { UserRole } from './enums/user-role.enum';
 import { UserStatus } from './enums/user-status.enum';
 import { UserStatus as DbUserStatus } from '../generated/prisma/client';
 import { paginate, type Paginated } from '../common/pagination';
+import { AuditService } from '../audit/audit.service';
 
 /** Prisma select mask that never returns sensitive account data. */
 const USER_SELECT = {
@@ -47,6 +48,7 @@ export class UsersService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly mailer: MailerService,
+    private readonly audit: AuditService,
   ) {}
 
   private sendWelcomeEmail(user: {
@@ -301,6 +303,7 @@ export class UsersService {
     id: string,
     dto: UpdateUserDto,
     callerRole: UserRole,
+    callerId: string,
   ): Promise<UserResponseDto> {
     const existing = await this.findOne(id);
 
@@ -335,6 +338,31 @@ export class UsersService {
       data,
       select: USER_SELECT,
     });
+
+    // §24.2 regra 3 — role e status são as duas transições de estado deste
+    // modelo; name/phone/functionalArea/avatarUrl são edição de perfil, não
+    // mudança de estado, por isso ficam fora do rasto de auditoria.
+    if (dto.role !== undefined && dto.role !== existing.role) {
+      void this.audit.logStateTransition({
+        actorId: callerId,
+        entityType: 'User',
+        entityId: id,
+        field: 'role',
+        from: existing.role,
+        to: dto.role,
+      });
+    }
+    if (dto.status !== undefined && dto.status !== existing.status) {
+      void this.audit.logStateTransition({
+        actorId: callerId,
+        entityType: 'User',
+        entityId: id,
+        field: 'status',
+        from: existing.status,
+        to: dto.status,
+      });
+    }
+
     return new UserResponseDto(updated);
   }
 
@@ -509,6 +537,15 @@ export class UsersService {
     await prisma.user.update({
       where: { id },
       data: { status: UserStatus.SUSPENDED },
+    });
+
+    void this.audit.logStateTransition({
+      actorId: callerId,
+      entityType: 'User',
+      entityId: id,
+      field: 'status',
+      from: user.status,
+      to: UserStatus.SUSPENDED,
     });
 
     return { message: `Utilizador ${id} suspenso com sucesso.` };

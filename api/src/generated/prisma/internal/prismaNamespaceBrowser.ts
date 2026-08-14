@@ -267,6 +267,7 @@ export type AtribuicaoAcessoScalarFieldEnum = (typeof AtribuicaoAcessoScalarFiel
 export const AuditLogScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  companyId: 'companyId',
   entityType: 'entityType',
   entityId: 'entityId',
   action: 'action',

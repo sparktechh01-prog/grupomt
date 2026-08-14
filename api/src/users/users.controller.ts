@@ -97,7 +97,7 @@ export class UsersController {
     @Session() session: UserSession,
   ) {
     const callerRole = callerRoleOf(session);
-    return this.usersService.update(id, dto, callerRole);
+    return this.usersService.update(id, dto, callerRole, session.user.id);
   }
 
   // ── POST /api/users/:id/reset-password — SUPER_ADMIN, HR_MANAGER ──────────

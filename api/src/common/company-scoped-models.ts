@@ -25,10 +25,17 @@ export const COMPANY_SCOPED_MODELS = new Set<string>([
  * Modelos que têm `companyId` mas que deliberadamente NÃO são filtrados,
  * com o motivo. Existe para que uma excepção seja uma decisão escrita e
  * revista, não um esquecimento silencioso.
- *
- * Vazio por agora. Qualquer entrada aqui precisa de justificação de segurança.
  */
-export const COMPANY_SCOPE_EXEMPTIONS = new Map<string, string>();
+export const COMPANY_SCOPE_EXEMPTIONS = new Map<string, string>([
+  [
+    'AuditLog',
+    'Escreve a partir de muitos contextos de empresa diferentes, e às vezes ' +
+      'nenhum (eventos de entidades de grupo como User) — o companyId vem ' +
+      'explícito de cada chamador via AuditService, não injectado pelo ' +
+      'ScopedPrismaService. Forçar todo o log de auditoria a passar por um ' +
+      'companyId de sessão impediria auditar acções sem empresa activa.',
+  ],
+]);
 
 /** Operações de leitura: o scope entra no `where`. */
 export const READ_OPERATIONS = new Set([

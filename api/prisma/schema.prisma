@@ -463,10 +463,21 @@ model AtribuicaoAcesso {
 // ═════════════════════════════════════════════════════════════════════════
 
 // Populado automaticamente via middleware na API para todo POST/PATCH/DELETE
+// Append-only por desenho: AuditService só expõe log()/logStateTransition(),
+// nunca update/delete (verificado por audit.service.spec.ts). Impedir a
+// escrita directa ao nível da base de dados (REVOKE UPDATE/DELETE) fica para
+// quando D0-06 (dono da infra-estrutura) estiver resolvido — aqui é só
+// aplicação, tal como o isolamento de empresa era só aplicação antes da
+// eventual RLS (ver nota em §3.2 do plano).
 model AuditLog {
   id         String      @id @default(cuid())
   userId     String?
   user       User?       @relation(fields: [userId], references: [id])
+  // Nulo para eventos de entidades de grupo (ex. User — colaborador é único
+  // no grupo, §2.4). Não está em COMPANY_SCOPED_MODELS: a auditoria escreve a
+  // partir de muitos contextos de empresa diferentes (e às vezes nenhum), por
+  // isso o companyId vem explícito de cada chamador, não do ScopedPrismaService.
+  companyId  String?
   entityType String
   entityId   String
   action     AuditAction
@@ -476,6 +487,7 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@index([entityType, entityId])
+  @@index([companyId])
 }
 
 model Notification {

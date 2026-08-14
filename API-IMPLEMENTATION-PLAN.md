@@ -349,7 +349,7 @@ data exists. The phase that is expensive to retrofit.
 | A1-06 | `SoDGuard` — requisitante ≠ aprovador, com dispensa registada (§3.3) | ⬜ |
 | A1-07 | `ScopedPrismaService` via Prisma `$extends` (§3.3) | ✅ `4514fd3` |
 | A1-08 | Convenção de entidade base — `empresaId` + colunas de actor + Decimal (§24.2) | ⬜ |
-| A1-09 | Auditoria v2 — eventos de transição de estado, append-only | ⬜ |
+| A1-09 | Auditoria v2 — eventos de transição de estado, append-only | ✅ |
 | A1-10 | Versionamento + prefixo global (§3.5) | ⬜ |
 | A1-11 | Catálogo de códigos de erro + envelope de paginação (§3.6) | ⬜ |
 | A1-12 | Framework de alertas — entidade `Alerta`, severidade, reconhecimento, agendador BullMQ | ⬜ |
