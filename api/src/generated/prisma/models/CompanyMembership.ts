@@ -30,6 +30,8 @@ export type CompanyMembershipMinAggregateOutputType = {
   companyId: string | null
   role: $Enums.CompanyMembershipRole | null
   active: boolean | null
+  criadoPor: string | null
+  actualizadoPor: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -40,6 +42,8 @@ export type CompanyMembershipMaxAggregateOutputType = {
   companyId: string | null
   role: $Enums.CompanyMembershipRole | null
   active: boolean | null
+  criadoPor: string | null
+  actualizadoPor: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +54,8 @@ export type CompanyMembershipCountAggregateOutputType = {
   companyId: number
   role: number
   active: number
+  criadoPor: number
+  actualizadoPor: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -62,6 +68,8 @@ export type CompanyMembershipMinAggregateInputType = {
   companyId?: true
   role?: true
   active?: true
+  criadoPor?: true
+  actualizadoPor?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -72,6 +80,8 @@ export type CompanyMembershipMaxAggregateInputType = {
   companyId?: true
   role?: true
   active?: true
+  criadoPor?: true
+  actualizadoPor?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +92,8 @@ export type CompanyMembershipCountAggregateInputType = {
   companyId?: true
   role?: true
   active?: true
+  criadoPor?: true
+  actualizadoPor?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -165,6 +177,8 @@ export type CompanyMembershipGroupByOutputType = {
   companyId: string
   role: $Enums.CompanyMembershipRole
   active: boolean
+  criadoPor: string | null
+  actualizadoPor: string | null
   createdAt: Date
   updatedAt: Date
   _count: CompanyMembershipCountAggregateOutputType | null
@@ -196,6 +210,8 @@ export type CompanyMembershipWhereInput = {
   companyId?: Prisma.StringFilter<"CompanyMembership"> | string
   role?: Prisma.EnumCompanyMembershipRoleFilter<"CompanyMembership"> | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFilter<"CompanyMembership"> | boolean
+  criadoPor?: Prisma.StringNullableFilter<"CompanyMembership"> | string | null
+  actualizadoPor?: Prisma.StringNullableFilter<"CompanyMembership"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CompanyMembership"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CompanyMembership"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -208,6 +224,8 @@ export type CompanyMembershipOrderByWithRelationInput = {
   companyId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -224,6 +242,8 @@ export type CompanyMembershipWhereUniqueInput = Prisma.AtLeast<{
   companyId?: Prisma.StringFilter<"CompanyMembership"> | string
   role?: Prisma.EnumCompanyMembershipRoleFilter<"CompanyMembership"> | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFilter<"CompanyMembership"> | boolean
+  criadoPor?: Prisma.StringNullableFilter<"CompanyMembership"> | string | null
+  actualizadoPor?: Prisma.StringNullableFilter<"CompanyMembership"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CompanyMembership"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CompanyMembership"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -236,6 +256,8 @@ export type CompanyMembershipOrderByWithAggregationInput = {
   companyId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CompanyMembershipCountOrderByAggregateInput
@@ -252,6 +274,8 @@ export type CompanyMembershipScalarWhereWithAggregatesInput = {
   companyId?: Prisma.StringWithAggregatesFilter<"CompanyMembership"> | string
   role?: Prisma.EnumCompanyMembershipRoleWithAggregatesFilter<"CompanyMembership"> | $Enums.CompanyMembershipRole
   active?: Prisma.BoolWithAggregatesFilter<"CompanyMembership"> | boolean
+  criadoPor?: Prisma.StringNullableWithAggregatesFilter<"CompanyMembership"> | string | null
+  actualizadoPor?: Prisma.StringNullableWithAggregatesFilter<"CompanyMembership"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CompanyMembership"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CompanyMembership"> | Date | string
 }
@@ -260,6 +284,8 @@ export type CompanyMembershipCreateInput = {
   id?: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCompanyMembershipsInput
@@ -272,6 +298,8 @@ export type CompanyMembershipUncheckedCreateInput = {
   companyId: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -280,6 +308,8 @@ export type CompanyMembershipUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCompanyMembershipsNestedInput
@@ -292,6 +322,8 @@ export type CompanyMembershipUncheckedUpdateInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -302,6 +334,8 @@ export type CompanyMembershipCreateManyInput = {
   companyId: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -310,6 +344,8 @@ export type CompanyMembershipUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -320,6 +356,8 @@ export type CompanyMembershipUncheckedUpdateManyInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -345,6 +383,8 @@ export type CompanyMembershipCountOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -355,6 +395,8 @@ export type CompanyMembershipMaxOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -365,6 +407,8 @@ export type CompanyMembershipMinOrderByAggregateInput = {
   companyId?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -461,6 +505,8 @@ export type CompanyMembershipCreateWithoutUserInput = {
   id?: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutMembershipsInput
@@ -471,6 +517,8 @@ export type CompanyMembershipUncheckedCreateWithoutUserInput = {
   companyId: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -510,6 +558,8 @@ export type CompanyMembershipScalarWhereInput = {
   companyId?: Prisma.StringFilter<"CompanyMembership"> | string
   role?: Prisma.EnumCompanyMembershipRoleFilter<"CompanyMembership"> | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFilter<"CompanyMembership"> | boolean
+  criadoPor?: Prisma.StringNullableFilter<"CompanyMembership"> | string | null
+  actualizadoPor?: Prisma.StringNullableFilter<"CompanyMembership"> | string | null
   createdAt?: Prisma.DateTimeFilter<"CompanyMembership"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CompanyMembership"> | Date | string
 }
@@ -518,6 +568,8 @@ export type CompanyMembershipCreateWithoutCompanyInput = {
   id?: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCompanyMembershipsInput
@@ -528,6 +580,8 @@ export type CompanyMembershipUncheckedCreateWithoutCompanyInput = {
   userId: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -563,6 +617,8 @@ export type CompanyMembershipCreateManyUserInput = {
   companyId: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -571,6 +627,8 @@ export type CompanyMembershipUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutMembershipsNestedInput
@@ -581,6 +639,8 @@ export type CompanyMembershipUncheckedUpdateWithoutUserInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -590,6 +650,8 @@ export type CompanyMembershipUncheckedUpdateManyWithoutUserInput = {
   companyId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -599,6 +661,8 @@ export type CompanyMembershipCreateManyCompanyInput = {
   userId: string
   role?: $Enums.CompanyMembershipRole
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -607,6 +671,8 @@ export type CompanyMembershipUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCompanyMembershipsNestedInput
@@ -617,6 +683,8 @@ export type CompanyMembershipUncheckedUpdateWithoutCompanyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -626,6 +694,8 @@ export type CompanyMembershipUncheckedUpdateManyWithoutCompanyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumCompanyMembershipRoleFieldUpdateOperationsInput | $Enums.CompanyMembershipRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -638,6 +708,8 @@ export type CompanyMembershipSelect<ExtArgs extends runtime.Types.Extensions.Int
   companyId?: boolean
   role?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -650,6 +722,8 @@ export type CompanyMembershipSelectCreateManyAndReturn<ExtArgs extends runtime.T
   companyId?: boolean
   role?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -662,6 +736,8 @@ export type CompanyMembershipSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   companyId?: boolean
   role?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -674,11 +750,13 @@ export type CompanyMembershipSelectScalar = {
   companyId?: boolean
   role?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CompanyMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "companyId" | "role" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["companyMembership"]>
+export type CompanyMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "companyId" | "role" | "active" | "criadoPor" | "actualizadoPor" | "createdAt" | "updatedAt", ExtArgs["result"]["companyMembership"]>
 export type CompanyMembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -704,6 +782,8 @@ export type $CompanyMembershipPayload<ExtArgs extends runtime.Types.Extensions.I
     companyId: string
     role: $Enums.CompanyMembershipRole
     active: boolean
+    criadoPor: string | null
+    actualizadoPor: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["companyMembership"]>
@@ -1136,6 +1216,8 @@ export interface CompanyMembershipFieldRefs {
   readonly companyId: Prisma.FieldRef<"CompanyMembership", 'String'>
   readonly role: Prisma.FieldRef<"CompanyMembership", 'CompanyMembershipRole'>
   readonly active: Prisma.FieldRef<"CompanyMembership", 'Boolean'>
+  readonly criadoPor: Prisma.FieldRef<"CompanyMembership", 'String'>
+  readonly actualizadoPor: Prisma.FieldRef<"CompanyMembership", 'String'>
   readonly createdAt: Prisma.FieldRef<"CompanyMembership", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CompanyMembership", 'DateTime'>
 }

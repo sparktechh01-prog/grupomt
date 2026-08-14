@@ -1531,6 +1531,8 @@ export const BankAccountScalarFieldEnum = {
   iban: 'iban',
   currency: 'currency',
   active: 'active',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1544,6 +1546,8 @@ export const CompanyMembershipScalarFieldEnum = {
   companyId: 'companyId',
   role: 'role',
   active: 'active',
+  criadoPor: 'criadoPor',
+  actualizadoPor: 'actualizadoPor',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

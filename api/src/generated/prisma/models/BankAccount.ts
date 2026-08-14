@@ -34,6 +34,8 @@ export type BankAccountMinAggregateOutputType = {
   iban: string | null
   currency: $Enums.Currency | null
   active: boolean | null
+  criadoPor: string | null
+  actualizadoPor: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +50,8 @@ export type BankAccountMaxAggregateOutputType = {
   iban: string | null
   currency: $Enums.Currency | null
   active: boolean | null
+  criadoPor: string | null
+  actualizadoPor: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +66,8 @@ export type BankAccountCountAggregateOutputType = {
   iban: number
   currency: number
   active: number
+  criadoPor: number
+  actualizadoPor: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +84,8 @@ export type BankAccountMinAggregateInputType = {
   iban?: true
   currency?: true
   active?: true
+  criadoPor?: true
+  actualizadoPor?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +100,8 @@ export type BankAccountMaxAggregateInputType = {
   iban?: true
   currency?: true
   active?: true
+  criadoPor?: true
+  actualizadoPor?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +116,8 @@ export type BankAccountCountAggregateInputType = {
   iban?: true
   currency?: true
   active?: true
+  criadoPor?: true
+  actualizadoPor?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -193,6 +205,8 @@ export type BankAccountGroupByOutputType = {
   iban: string | null
   currency: $Enums.Currency
   active: boolean
+  criadoPor: string | null
+  actualizadoPor: string | null
   createdAt: Date
   updatedAt: Date
   _count: BankAccountCountAggregateOutputType | null
@@ -228,6 +242,8 @@ export type BankAccountWhereInput = {
   iban?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   currency?: Prisma.EnumCurrencyFilter<"BankAccount"> | $Enums.Currency
   active?: Prisma.BoolFilter<"BankAccount"> | boolean
+  criadoPor?: Prisma.StringNullableFilter<"BankAccount"> | string | null
+  actualizadoPor?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -243,6 +259,8 @@ export type BankAccountOrderByWithRelationInput = {
   iban?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   company?: Prisma.CompanyOrderByWithRelationInput
@@ -261,6 +279,8 @@ export type BankAccountWhereUniqueInput = Prisma.AtLeast<{
   iban?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   currency?: Prisma.EnumCurrencyFilter<"BankAccount"> | $Enums.Currency
   active?: Prisma.BoolFilter<"BankAccount"> | boolean
+  criadoPor?: Prisma.StringNullableFilter<"BankAccount"> | string | null
+  actualizadoPor?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   company?: Prisma.XOR<Prisma.CompanyScalarRelationFilter, Prisma.CompanyWhereInput>
@@ -276,6 +296,8 @@ export type BankAccountOrderByWithAggregationInput = {
   iban?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BankAccountCountOrderByAggregateInput
@@ -296,6 +318,8 @@ export type BankAccountScalarWhereWithAggregatesInput = {
   iban?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
   currency?: Prisma.EnumCurrencyWithAggregatesFilter<"BankAccount"> | $Enums.Currency
   active?: Prisma.BoolWithAggregatesFilter<"BankAccount"> | boolean
+  criadoPor?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
+  actualizadoPor?: Prisma.StringNullableWithAggregatesFilter<"BankAccount"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BankAccount"> | Date | string
 }
@@ -309,6 +333,8 @@ export type BankAccountCreateInput = {
   iban?: string | null
   currency?: $Enums.Currency
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   company: Prisma.CompanyCreateNestedOneWithoutBankAccountsInput
@@ -324,6 +350,8 @@ export type BankAccountUncheckedCreateInput = {
   iban?: string | null
   currency?: $Enums.Currency
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -337,6 +365,8 @@ export type BankAccountUpdateInput = {
   iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   company?: Prisma.CompanyUpdateOneRequiredWithoutBankAccountsNestedInput
@@ -352,6 +382,8 @@ export type BankAccountUncheckedUpdateInput = {
   iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -366,6 +398,8 @@ export type BankAccountCreateManyInput = {
   iban?: string | null
   currency?: $Enums.Currency
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -379,6 +413,8 @@ export type BankAccountUpdateManyMutationInput = {
   iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -393,6 +429,8 @@ export type BankAccountUncheckedUpdateManyInput = {
   iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +455,8 @@ export type BankAccountCountOrderByAggregateInput = {
   iban?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -431,6 +471,8 @@ export type BankAccountMaxOrderByAggregateInput = {
   iban?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -445,6 +487,8 @@ export type BankAccountMinOrderByAggregateInput = {
   iban?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   active?: Prisma.SortOrder
+  criadoPor?: Prisma.SortOrder
+  actualizadoPor?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -500,6 +544,8 @@ export type BankAccountCreateWithoutCompanyInput = {
   iban?: string | null
   currency?: $Enums.Currency
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -513,6 +559,8 @@ export type BankAccountUncheckedCreateWithoutCompanyInput = {
   iban?: string | null
   currency?: $Enums.Currency
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -556,6 +604,8 @@ export type BankAccountScalarWhereInput = {
   iban?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   currency?: Prisma.EnumCurrencyFilter<"BankAccount"> | $Enums.Currency
   active?: Prisma.BoolFilter<"BankAccount"> | boolean
+  criadoPor?: Prisma.StringNullableFilter<"BankAccount"> | string | null
+  actualizadoPor?: Prisma.StringNullableFilter<"BankAccount"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BankAccount"> | Date | string
 }
@@ -569,6 +619,8 @@ export type BankAccountCreateManyCompanyInput = {
   iban?: string | null
   currency?: $Enums.Currency
   active?: boolean
+  criadoPor?: string | null
+  actualizadoPor?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -582,6 +634,8 @@ export type BankAccountUpdateWithoutCompanyInput = {
   iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -595,6 +649,8 @@ export type BankAccountUncheckedUpdateWithoutCompanyInput = {
   iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -608,6 +664,8 @@ export type BankAccountUncheckedUpdateManyWithoutCompanyInput = {
   iban?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actualizadoPor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -624,6 +682,8 @@ export type BankAccountSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   iban?: boolean
   currency?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -639,6 +699,8 @@ export type BankAccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   iban?: boolean
   currency?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -654,6 +716,8 @@ export type BankAccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   iban?: boolean
   currency?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
@@ -669,11 +733,13 @@ export type BankAccountSelectScalar = {
   iban?: boolean
   currency?: boolean
   active?: boolean
+  criadoPor?: boolean
+  actualizadoPor?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "bankName" | "accountHolder" | "accountNumber" | "nib" | "iban" | "currency" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["bankAccount"]>
+export type BankAccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "bankName" | "accountHolder" | "accountNumber" | "nib" | "iban" | "currency" | "active" | "criadoPor" | "actualizadoPor" | "createdAt" | "updatedAt", ExtArgs["result"]["bankAccount"]>
 export type BankAccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
 }
@@ -699,6 +765,8 @@ export type $BankAccountPayload<ExtArgs extends runtime.Types.Extensions.Interna
     iban: string | null
     currency: $Enums.Currency
     active: boolean
+    criadoPor: string | null
+    actualizadoPor: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["bankAccount"]>
@@ -1134,6 +1202,8 @@ export interface BankAccountFieldRefs {
   readonly iban: Prisma.FieldRef<"BankAccount", 'String'>
   readonly currency: Prisma.FieldRef<"BankAccount", 'Currency'>
   readonly active: Prisma.FieldRef<"BankAccount", 'Boolean'>
+  readonly criadoPor: Prisma.FieldRef<"BankAccount", 'String'>
+  readonly actualizadoPor: Prisma.FieldRef<"BankAccount", 'String'>
   readonly createdAt: Prisma.FieldRef<"BankAccount", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BankAccount", 'DateTime'>
 }

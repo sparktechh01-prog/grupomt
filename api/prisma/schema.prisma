@@ -231,6 +231,36 @@ model Verification {
 }
 
 // ═════════════════════════════════════════════════════════════════════════
+// CONVENÇÃO DE ENTIDADE OPERACIONAL — Mapa Funcional §24.2
+//
+// Todo modelo com companyId (registado em COMPANY_SCOPED_MODELS,
+// src/common/company-scoped-models.ts) segue este contrato, verificado por
+// src/common/entity-conventions.spec.ts contra o schema real:
+//
+//   companyId       String   — resolvido pelo ScopedPrismaService, nunca
+//                              aceite do cliente (regra 1)
+//   criadoPor       String?  — autor da criação. Nulável: registos semeados
+//                              não têm actor humano. Nome alternativo aceite
+//                              se documentado como excepção (ex.
+//                              AtribuicaoAcesso.concedidoPor)
+//   actualizadoPor  String?  — autor da última alteração
+//   createdAt       DateTime
+//   updatedAt       DateTime
+//
+// Nenhuma FK real para User nestes dois campos — ver AtribuicaoAcesso.
+// concedidoPor para o porquê de não se generalizar essa relação: 40+ tabelas
+// operacionais (fases A2-A7) tornariam o User um hub de dezenas de relações
+// nomeadas só para actor tracking genérico.
+//
+// Convenção de Decimal (regras 4-5), verificada pelo mesmo teste:
+//   dinheiro     Decimal @db.Decimal(19, 4) — guardado a 4 casas,
+//                apresentado a 2, para não acumular erro de arredondamento
+//   quantidade   Decimal @db.Decimal(18, 3) — suporta m³, tonelada
+// Campos que não são nem dinheiro nem quantidade (ex. taxa_iva_padrao, uma
+// percentagem) ficam de fora da regra — documentados como excepção.
+// ═════════════════════════════════════════════════════════════════════════
+
+// ═════════════════════════════════════════════════════════════════════════
 // GRUPO E EMPRESAS — fundação multi-empresa (Mapa Funcional §02/§03/§24.1)
 //
 // Fase 2 (fundação mínima): modelo de dados só. Sem catálogo de
@@ -304,8 +334,11 @@ model BankAccount {
   currency      Currency @default(MZN)
   active        Boolean  @default(true)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  // §24.2 regra 1 — actor tracking em todo o registo operacional.
+  criadoPor      String?
+  actualizadoPor String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   @@map("bank_account")
 }
@@ -323,8 +356,11 @@ model CompanyMembership {
   role   CompanyMembershipRole @default(MEMBER)
   active Boolean               @default(true)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  // §24.2 regra 1 — actor tracking em todo o registo operacional.
+  criadoPor      String?
+  actualizadoPor String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   // Um utilizador tem no máximo uma atribuição por empresa nesta versão
   // mínima (o Mapa Funcional permite acumular vários papéis por empresa —
@@ -404,7 +440,10 @@ model AtribuicaoAcesso {
 
   active Boolean @default(true)
 
-  // §24.2 regra 1 — actor tracking, não só timestamps.
+  // §24.2 regra 1 — actor tracking, não só timestamps. `concedidoPor` faz aqui
+  // o papel do genérico `criadoPor`: quem cria uma atribuição é sempre quem a
+  // concede, não faz sentido duplicar o campo com nome diferente e o mesmo
+  // valor. Ver excepção documentada em entity-conventions.spec.ts.
   concedidoPor     String? // autor da concessão, registado para auditoria
   concedidoPorUser User?    @relation("AtribuicaoConcedidaPor", fields: [concedidoPor], references: [id], onDelete: SetNull)
   createdAt        DateTime @default(now())
