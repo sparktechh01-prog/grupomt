@@ -21,6 +21,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { UserResponseDto } from './dto/user-response.dto';
 import { UserRole } from './enums/user-role.enum';
 import { UserStatus } from './enums/user-status.enum';
+import { UserStatus as DbUserStatus } from '../generated/prisma/client';
 
 /** Prisma select mask that never returns sensitive account data. */
 const USER_SELECT = {
@@ -106,7 +107,7 @@ export class UsersService {
       return this.createUserViaPrisma(dto);
     }
 
-    const prismaCheck = this.prisma as any;
+    const prismaCheck = this.prisma;
     const existing = await prismaCheck.user.findUnique({
       where: { email: dto.email },
     });
@@ -176,7 +177,7 @@ export class UsersService {
   private async createUserViaPrisma(
     dto: CreateUserDto,
   ): Promise<UserResponseDto> {
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const existing = await prisma.user.findUnique({
       where: { email: dto.email },
     });
@@ -188,7 +189,7 @@ export class UsersService {
     const hashed = await hashPassword(temporaryPassword);
     let user: Record<string, unknown>;
     try {
-      user = await prisma.$transaction(async (tx: any) => {
+      user = await prisma.$transaction(async (tx) => {
         const created = await tx.user.create({
           data: {
             name: dto.name,
@@ -262,7 +263,7 @@ export class UsersService {
     }
 
     // PrismaService extends PrismaClient, so `.user` is available after `pnpm prisma:generate`.
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const [users, total] = await Promise.all([
       prisma.user.findMany({
         where,
@@ -285,13 +286,13 @@ export class UsersService {
   }
 
   async findOne(id: string): Promise<UserResponseDto> {
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const user = await prisma.user.findUnique({
       where: { id },
       select: USER_SELECT,
     });
     if (!user) throw new NotFoundException(`Utilizador ${id} não encontrado.`);
-    return new UserResponseDto(user as Record<string, unknown>);
+    return new UserResponseDto(user);
   }
 
   async findMe(userId: string): Promise<UserResponseDto> {
@@ -325,7 +326,7 @@ export class UsersService {
       }
     }
 
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const data: Record<string, unknown> = {};
     if (dto.name !== undefined) data['name'] = dto.name;
     if (dto.role !== undefined) data['role'] = dto.role;
@@ -340,14 +341,14 @@ export class UsersService {
       data,
       select: USER_SELECT,
     });
-    return new UserResponseDto(updated as Record<string, unknown>);
+    return new UserResponseDto(updated);
   }
 
   async updateProfile(
     userId: string,
     dto: UpdateProfileDto,
   ): Promise<UserResponseDto> {
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const data: Record<string, unknown> = {};
     if (dto.name !== undefined) data['name'] = dto.name;
     if (dto.phone !== undefined) data['phone'] = dto.phone;
@@ -360,7 +361,7 @@ export class UsersService {
       data,
       select: USER_SELECT,
     });
-    return new UserResponseDto(updated as Record<string, unknown>);
+    return new UserResponseDto(updated);
   }
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -372,7 +373,7 @@ export class UsersService {
   async resetPassword(id: string): Promise<{ message: string }> {
     const user = await this.findOne(id);
 
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const account = await prisma.account.findFirst({
       where: { userId: id, providerId: 'credential' },
     });
@@ -401,7 +402,7 @@ export class UsersService {
     email: string,
     name: string,
   ): Promise<void> {
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const account = await prisma.account.findFirst({
       where: { userId, providerId: 'credential' },
     });
@@ -441,7 +442,7 @@ export class UsersService {
 
     try {
       const user = await this.prisma.user.findUnique({ where: { email } });
-      if (!user || user.status === UserStatus.SUSPENDED) {
+      if (!user || user.status === DbUserStatus.SUSPENDED) {
         return { message: GENERIC_MESSAGE };
       }
       await this.issueTemporaryPassword(user.id, user.email, user.name);
@@ -462,7 +463,7 @@ export class UsersService {
     currentPassword: string,
     newPassword: string,
   ): Promise<{ message: string }> {
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     const account = await prisma.account.findFirst({
       where: { userId, providerId: 'credential' },
     });
@@ -495,49 +496,6 @@ export class UsersService {
   }
 
   // ──────────────────────────────────────────────────────────────────────────
-  // PERMISSIONS
-  // ──────────────────────────────────────────────────────────────────────────
-
-  async getPermissions(userId: string) {
-    const prisma = this.prisma as any;
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user)
-      throw new NotFoundException(`Utilizador '${userId}' não encontrado.`);
-    return prisma.userPermission.findMany({
-      where: { userId },
-      orderBy: { section: 'asc' },
-    });
-  }
-
-  async setPermissions(
-    userId: string,
-    permissions: { section: string; level: string }[],
-  ) {
-    const prisma = this.prisma as any;
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user)
-      throw new NotFoundException(`Utilizador '${userId}' não encontrado.`);
-
-    await prisma.$transaction(async (tx: any) => {
-      await tx.userPermission.deleteMany({ where: { userId } });
-      if (permissions.length > 0) {
-        await tx.userPermission.createMany({
-          data: permissions.map((p) => ({
-            userId,
-            section: p.section,
-            level: p.level,
-          })),
-        });
-      }
-    });
-
-    return prisma.userPermission.findMany({
-      where: { userId },
-      orderBy: { section: 'asc' },
-    });
-  }
-
-  // ──────────────────────────────────────────────────────────────────────────
   // DELETE — soft delete (SUSPENDED)
   // ──────────────────────────────────────────────────────────────────────────
 
@@ -553,7 +511,7 @@ export class UsersService {
       );
     }
 
-    const prisma = this.prisma as any;
+    const prisma = this.prisma;
     await prisma.user.update({
       where: { id },
       data: { status: UserStatus.SUSPENDED },

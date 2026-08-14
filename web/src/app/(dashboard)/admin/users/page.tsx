@@ -91,8 +91,8 @@ function UserModal({
     setSubmitting(true);
     setApiError(null);
     try {
-      if (isEdit) {
-        await updateUser(user!.id, {
+      if (user) {
+        await updateUser(user.id, {
           name: form.name.trim(),
           role: form.role as UserRole,
           phone: form.phone.trim() || null,
@@ -117,13 +117,19 @@ function UserModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={isEdit ? "Editar utilizador" : "Novo utilizador"}
     >
+      {/* Backdrop: clique fecha, mas o botão "Cancelar" cobre o caso
+          acessível — fora da árvore de acessibilidade. */}
       <div
-        className="w-full max-w-md rounded-2xl bg-white shadow-xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+        className="absolute inset-0 bg-black/40"
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      <div className="relative w-full max-w-md rounded-2xl bg-white shadow-xl overflow-hidden">
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <h2 className="text-base font-semibold text-slate-900">
             {isEdit ? "Editar utilizador" : "Novo utilizador"}

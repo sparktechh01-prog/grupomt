@@ -121,7 +121,7 @@ export function Navbar() {
 
   // Título da página actual
   const metaKey = Object.keys(pageTitles).find(
-    (k) => pathname === k || pathname.startsWith(k + "/"),
+    (k) => pathname === k || pathname.startsWith(`${k}/`),
   );
   const dynamicMeta = pathname.match(/^\/admin\/projects\/[^/]+$/)
     ? {

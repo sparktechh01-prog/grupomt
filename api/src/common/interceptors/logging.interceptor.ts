@@ -56,7 +56,8 @@ export class LoggingInterceptor implements NestInterceptor {
   ): void {
     const durationMs = Date.now() - start;
     const who = userId ? ` user=${userId}` : '';
-    const reqId = requestId ? ` reqId=${requestId}` : '';
+    const reqIdValue = Array.isArray(requestId) ? requestId[0] : requestId;
+    const reqId = reqIdValue ? ` reqId=${reqIdValue}` : '';
     this.logger.log(
       `${method} ${url} ${statusCode} ${durationMs}ms${who}${reqId}`,
     );

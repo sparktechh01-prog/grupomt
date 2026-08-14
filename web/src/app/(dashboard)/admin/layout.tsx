@@ -1,4 +1,3 @@
-import { AdminSectionGate } from "@/components/auth/AdminSectionGate";
 import { MustChangePasswordGate } from "@/components/auth/MustChangePasswordGate";
 import { Navbar } from "@/components/navbar/Navbar";
 import { AdminSidebarClient } from "@/components/sidebar/nav/AdminSidebarClient";
@@ -11,7 +10,6 @@ export default function AdminLayout({
   return (
     <div className="flex h-screen overflow-hidden">
       <MustChangePasswordGate />
-      <AdminSectionGate />
       <AdminSidebarClient />
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
         <Navbar />

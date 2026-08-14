@@ -93,7 +93,11 @@ export function Sidebar({
   const userMenuRef = useRef<HTMLDivElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  // Inicializa grupos abertos com base na rota activa
+  // Inicializa grupos abertos com base na rota activa. Incluir `nav`/`pathname`
+  // nas dependências faria o efeito re-correr em cada navegação e repor
+  // `openGroups`, descartando os grupos que o utilizador abriu ou fechou — o
+  // estado inicial deriva da rota de entrada, não de cada rota.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só na montagem, ver acima
   useEffect(() => {
     const initial: Record<string, boolean> = {};
     for (const entry of nav) {
@@ -104,7 +108,6 @@ export function Sidebar({
       }
     }
     setOpenGroups(initial);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Lê estado colapsado do localStorage (evita mismatch SSR)
@@ -118,7 +121,11 @@ export function Sidebar({
     localStorage.setItem("sidebar-collapsed", String(collapsed));
   }, [collapsed]);
 
-  // Fecha popover ao mudar de rota
+  // Fecha popover ao mudar de rota. `pathname` não é lido no corpo do efeito —
+  // está na lista como gatilho, que é exactamente o propósito. Removê-lo (a
+  // "correcção" sugerida) faria o efeito correr só na montagem e o popover
+  // deixaria de fechar ao navegar.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: dependência-gatilho, ver acima
   useEffect(() => {
     setPopover(null);
   }, [pathname]);

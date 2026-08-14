@@ -1,5 +1,6 @@
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { CompaniesService } from './companies.service';
+import type { PrismaService } from '../prisma.service';
 
 describe('CompaniesService', () => {
   function makeService() {
@@ -8,7 +9,10 @@ describe('CompaniesService', () => {
       company: { findUnique: jest.fn() },
       session: { update: jest.fn() },
     };
-    return { service: new CompaniesService(prisma as any), prisma };
+    return {
+      service: new CompaniesService(prisma as unknown as PrismaService),
+      prisma,
+    };
   }
 
   describe('listMyCompanies', () => {

@@ -9,10 +9,7 @@
 #
 # NOT YET VALIDATED with a live `docker build` in this environment (no
 # working Docker engine available here) — before first production use,
-# build the image and smoke-test both `pnpm exec prisma migrate deploy`
-# and a real PDF export (proposal-pdf.service.ts), which is the part most
-# likely to need adjusting the chromium-browser path below for the actual
-# Alpine version pulled by `node:22-alpine` at build time.
+# build the image and smoke-test `pnpm exec prisma migrate deploy`.
 
 FROM node:22-alpine AS deps
 WORKDIR /app
@@ -31,14 +28,7 @@ RUN pnpm run build
 FROM node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
-# proposal-pdf.service.ts / tasks-pdf.service.ts call puppeteer.launch() with
-# no executablePath, relying on a downloaded Chromium — --ignore-scripts
-# below skips that download (and it doesn't run reliably on musl/Alpine
-# anyway), so install Alpine's own Chromium build and point Puppeteer at it.
-ENV PUPPETEER_SKIP_DOWNLOAD=true \
-    PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
-RUN apk add --no-cache chromium nss freetype harfbuzz ca-certificates ttf-freefont \
-  && corepack enable && corepack prepare pnpm@11.9.0 --activate \
+RUN corepack enable && corepack prepare pnpm@11.9.0 --activate \
   && addgroup -S app && adduser -S app -G app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --prod --ignore-scripts && pnpm store prune

@@ -75,9 +75,12 @@ export function ConfirmModal({
       role="dialog"
       aria-labelledby="confirm-modal-title"
     >
-      {/* Backdrop */}
+      {/* Backdrop: fechar por clique é conveniência redundante — o botão
+          "Cancelar" cobre o caso acessível. Fora da árvore de acessibilidade
+          em vez de virar alvo focável. */}
       <div
         className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+        aria-hidden="true"
         onClick={onCancel}
       />
 

@@ -10,7 +10,7 @@ jest.mock('../auth/auth.config', () => ({
 // Keep the real enums (used by class-validator decorators in DTOs pulled in
 // transitively) but stub the heavy PrismaClient class.
 jest.mock('../generated/prisma/client', () => ({
-  ...jest.requireActual('../generated/prisma/client'),
+  ...jest.requireActual<object>('../generated/prisma/client'),
   PrismaClient: jest.fn(),
 }));
 // better-auth/crypto ships ESM-only (.mjs) subpath exports Jest can't require() directly.
@@ -27,6 +27,8 @@ jest.mock('better-auth/crypto', () => ({
 
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { UsersService } from './users.service';
+import type { PrismaService } from '../prisma.service';
+import type { MailerService } from '../mailer/mailer.service';
 import { UserRole } from './enums/user-role.enum';
 import { UserStatus } from './enums/user-status.enum';
 
@@ -46,7 +48,7 @@ const mockUser = {
   updatedAt: new Date(),
 };
 
-const mockPrisma: any = {
+const mockPrisma = {
   user: {
     findUnique: jest.fn().mockResolvedValue(mockUser),
     findMany: jest.fn().mockResolvedValue([mockUser]),
@@ -55,7 +57,7 @@ const mockPrisma: any = {
   },
 };
 
-const mockMailer: any = {
+const mockMailer = {
   send: jest.fn().mockResolvedValue(undefined),
 };
 
@@ -65,7 +67,10 @@ describe('UsersService', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockPrisma.user.findUnique.mockResolvedValue(mockUser);
-    service = new UsersService(mockPrisma, mockMailer);
+    service = new UsersService(
+      mockPrisma as unknown as PrismaService,
+      mockMailer as unknown as MailerService,
+    );
   });
 
   it('should be defined', () => {

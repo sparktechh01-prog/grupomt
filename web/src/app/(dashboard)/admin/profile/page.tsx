@@ -31,16 +31,24 @@ function Section({
 
 function Field({
   label,
+  htmlFor,
   children,
 }: {
   label: string;
+  /** `id` do controlo. Sem ele a etiqueta não fica associada — ver FieldLabel. */
+  htmlFor?: string;
   children: React.ReactNode;
 }) {
+  const cls = "block text-xs font-medium text-slate-500";
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-medium text-slate-500">
-        {label}
-      </label>
+      {htmlFor ? (
+        <label className={cls} htmlFor={htmlFor}>
+          {label}
+        </label>
+      ) : (
+        <span className={cls}>{label}</span>
+      )}
       {children}
     </div>
   );

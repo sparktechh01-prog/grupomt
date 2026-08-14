@@ -6,7 +6,10 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['eslint.config.mjs'],
+    // `src/generated/prisma` é produzido por `prisma generate` a cada build —
+    // lintá-lo reporta problemas que ninguém pode corrigir (a próxima geração
+    // reescreve o ficheiro) e que não são nossos.
+    ignores: ['eslint.config.mjs', 'src/generated/**', 'dist/**'],
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

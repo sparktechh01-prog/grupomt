@@ -2,6 +2,7 @@ import { ForbiddenException } from '@nestjs/common';
 import type { ExecutionContext } from '@nestjs/common';
 import type { Reflector } from '@nestjs/core';
 import { CompanyContextGuard } from './company-context.guard';
+import type { PrismaService } from '../prisma.service';
 
 function makeContext(sessionValue: unknown) {
   const request: Record<string, unknown> = { session: sessionValue };
@@ -27,7 +28,13 @@ describe('CompanyContextGuard', () => {
       },
       company: { findUnique: jest.fn().mockResolvedValue(company) },
     };
-    return { guard: new CompanyContextGuard(reflector, prisma as any), prisma };
+    return {
+      guard: new CompanyContextGuard(
+        reflector,
+        prisma as unknown as PrismaService,
+      ),
+      prisma,
+    };
   }
 
   it('passa sem verificar quando a rota não tem @RequireCompanyContext()', async () => {

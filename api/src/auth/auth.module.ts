@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
 import { auth } from './auth.config';
-import { ScopeModule } from './scope.module';
 
 @Module({
   imports: [
@@ -13,8 +12,6 @@ import { ScopeModule } from './scope.module';
       // restricts by UserRole (see admin-permissions.ts).
       disableGlobalAuthGuard: false,
     }),
-    ScopeModule,
   ],
-  exports: [ScopeModule],
 })
 export class AuthModule {}

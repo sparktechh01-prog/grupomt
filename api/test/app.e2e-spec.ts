@@ -90,11 +90,17 @@ describe('Demo API (e2e)', () => {
       .set('Authorization', `Bearer ${token}`)
       .expect(200);
 
-    expect(res.body).toMatchObject({
-      status: expect.stringMatching(/healthy|degraded|unhealthy/),
-      summary: expect.any(Object),
-      services: expect.any(Object),
+    const body = res.body as {
+      status: string;
+      summary: unknown;
+      services: unknown;
+      uptime: unknown;
+    };
+    expect(body).toMatchObject({
+      status: expect.stringMatching(/healthy|degraded|unhealthy/) as unknown,
+      summary: expect.any(Object) as unknown,
+      services: expect.any(Object) as unknown,
     });
-    expect(typeof res.body.uptime).toBe('number');
+    expect(typeof body.uptime).toBe('number');
   });
 });

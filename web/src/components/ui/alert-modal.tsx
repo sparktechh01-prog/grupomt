@@ -34,8 +34,12 @@ export function AlertModal({
       role="alertdialog"
       aria-modal="true"
     >
+      {/* Backdrop: fechar por clique é conveniência redundante — Escape (ver
+          useEffect acima) e o botão "Fechar" cobrem o caso acessível. Fica
+          fora da árvore de acessibilidade em vez de virar alvo focável. */}
       <div
         className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"
+        aria-hidden="true"
         onClick={onClose}
       />
       <div className="relative w-full max-w-sm rounded-2xl bg-white shadow-xl ring-1 ring-slate-200/80 animate-in fade-in zoom-in-95 duration-150">

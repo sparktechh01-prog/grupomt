@@ -13,30 +13,10 @@ export type UserRole =
 
 export type UserStatus = "ACTIVE" | "PENDING" | "SUSPENDED";
 
-export type PermissionSection =
-  | "LEADS"
-  | "PROPOSALS"
-  | "PROJECTS"
-  | "TASKS"
-  | "CATALOG"
-  | "SUPPLIERS"
-  | "STAFF"
-  | "FINANCE_DASHBOARD"
-  | "CRM"
-  | "ACCESS_CONTROL"
-  | "HR_ATTENDANCE"
-  | "CALENDAR"
-  | "CLIENT_PORTAL"
-  | "SETTINGS";
-
-export type PermissionLevel = "VIEW" | "EDIT";
-
-export interface UserPermission {
-  id: string;
-  userId: string;
-  section: PermissionSection;
-  level: PermissionLevel;
-}
+// Os tipos de permissão por secção (PermissionSection/PermissionLevel/
+// UserPermission) saíram com o sistema `UserPermission` do domínio Greenbush.
+// Substituto na fase A1: Papel/Permissao/AtribuicaoAcesso, com âmbito e limite
+// de aprovação por empresa (Mapa Funcional §3.2/§23).
 
 export interface User {
   id: string;
@@ -74,25 +54,6 @@ export const STATUS_LABEL: Record<UserStatus, string> = {
   PENDING: "Pendente",
   SUSPENDED: "Suspenso",
 };
-
-export const SECTION_LABEL: Record<PermissionSection, string> = {
-  LEADS: "Pedidos",
-  PROPOSALS: "Propostas",
-  PROJECTS: "Projetos",
-  TASKS: "Tarefas",
-  CATALOG: "Catálogo",
-  SUPPLIERS: "Fornecedores",
-  STAFF: "Staff",
-  FINANCE_DASHBOARD: "Financeiro",
-  CRM: "Clientes",
-  ACCESS_CONTROL: "Acessos",
-  HR_ATTENDANCE: "Assiduidade",
-  CALENDAR: "Calendário",
-  CLIENT_PORTAL: "Portal Cliente",
-  SETTINGS: "Definições",
-};
-
-export const ALL_SECTIONS = Object.keys(SECTION_LABEL) as PermissionSection[];
 
 export function listUsers(params?: {
   search?: string;
@@ -158,23 +119,6 @@ export function changeMyPassword(data: {
   return api.post<{ message: string }>("/api/users/me/change-password", data);
 }
 
-export function getMyPermissions() {
-  return api.get<UserPermission[]>("/api/users/me/permissions");
-}
-
 export function forgotPassword(email: string) {
   return api.post<{ message: string }>("/api/users/forgot-password", { email });
-}
-
-export function getUserPermissions(id: string) {
-  return api.get<UserPermission[]>(`/api/users/${id}/permissions`);
-}
-
-export function setUserPermissions(
-  id: string,
-  permissions: { section: PermissionSection; level: PermissionLevel }[],
-) {
-  return api.put<UserPermission[]>(`/api/users/${id}/permissions`, {
-    permissions,
-  });
 }

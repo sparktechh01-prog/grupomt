@@ -8,10 +8,10 @@ jest.mock('@thallesp/nestjs-better-auth', () => ({
 jest.mock('../auth/auth.config', () => ({
   auth: { api: { createUser: jest.fn() } },
 }));
-// Keep the real enums (PermissionSection/PermissionLevel, used by class-validator
-// decorators in ./dto/set-permissions.dto.ts) but stub the heavy PrismaClient class.
+// Keep the real enums (usados por decoradores class-validator nos DTOs
+// importados transitivamente) mas stub à classe pesada PrismaClient.
 jest.mock('../generated/prisma/client', () => ({
-  ...jest.requireActual('../generated/prisma/client'),
+  ...jest.requireActual<object>('../generated/prisma/client'),
   PrismaClient: jest.fn(),
 }));
 jest.mock('better-auth/crypto', () => ({

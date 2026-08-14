@@ -1,16 +1,35 @@
 import type React from "react";
 
+const LABEL_CLASS =
+  "flex items-center gap-1.5 text-sm font-medium text-slate-700 mb-1.5";
+
+/**
+ * Passe `htmlFor` com o `id` do controlo correspondente sempre que possível —
+ * é o que liga a etiqueta ao campo para leitores de ecrã. Sem `htmlFor` a
+ * etiqueta não está associada a nada, por isso é renderizada como `<span>`:
+ * uma `<label>` órfã anuncia uma relação que não existe.
+ */
 export function FieldLabel({
   children,
   optional,
+  htmlFor,
 }: {
   children: React.ReactNode;
   optional?: boolean;
+  htmlFor?: string;
 }) {
-  return (
-    <label className="flex items-center gap-1.5 text-sm font-medium text-slate-700 mb-1.5">
+  const content = (
+    <>
       {children}
       {!optional && <span className="text-red-500 font-normal">*</span>}
+    </>
+  );
+
+  if (!htmlFor) return <span className={LABEL_CLASS}>{content}</span>;
+
+  return (
+    <label className={LABEL_CLASS} htmlFor={htmlFor}>
+      {content}
     </label>
   );
 }

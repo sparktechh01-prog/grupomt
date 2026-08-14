@@ -1,5 +1,4 @@
-import { Controller, Get, Req, UseGuards } from '@nestjs/common';
-import type { Request } from 'express';
+import { Controller, Get, UseGuards } from '@nestjs/common';
 import { BearerAuthGuard } from './bearer-auth.guard';
 import { HealthService } from './health.service';
 import type { HealthPayload } from './health-response.types';
@@ -11,7 +10,7 @@ export class HealthController {
   /** GET /api/health/so — protegido com Bearer SERVICE_ACCESS_TOKEN. */
   @Get('api/health/so')
   @UseGuards(BearerAuthGuard)
-  getSo(@Req() req: Request): HealthPayload {
+  getSo(): HealthPayload {
     const t0 = Date.now();
     const payload = this.health.buildPayload(Date.now() - t0);
     return payload;

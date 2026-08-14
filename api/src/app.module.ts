@@ -13,19 +13,6 @@ import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
 import { MailerModule } from './mailer/mailer.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { UsersModule } from './users/users.module';
-import { ClientsModule } from './clients/clients.module';
-import { ProjectsModule } from './projects/projects.module';
-import { LeadsModule } from './leads/leads.module';
-import { ProposalsModule } from './proposals/proposals.module';
-import { TasksModule } from './tasks/tasks.module';
-import { StaffModule } from './staff/staff.module';
-import { AccessControlModule } from './access-control/access-control.module';
-import { SettingsModule } from './settings/settings.module';
-import { CatalogModule } from './catalog/catalog.module';
-import { SuppliersModule } from './suppliers/suppliers.module';
-import { ClientPortalModule } from './client-portal/client-portal.module';
-import { AnalyticsModule } from './analytics/analytics.module';
-import { FinancialModule } from './financial/financial.module';
 import { CompaniesModule } from './companies/companies.module';
 
 @Module({
@@ -45,20 +32,7 @@ import { CompaniesModule } from './companies/companies.module';
 
     // Domínio
     UsersModule,
-    ClientsModule,
-    ProjectsModule,
-    LeadsModule,
-    ProposalsModule,
-    TasksModule,
-    StaffModule,
-    AccessControlModule,
     CompaniesModule,
-    SettingsModule,
-    CatalogModule,
-    SuppliersModule,
-    ClientPortalModule,
-    FinancialModule,
-    AnalyticsModule,
 
     HealthModule,
   ],

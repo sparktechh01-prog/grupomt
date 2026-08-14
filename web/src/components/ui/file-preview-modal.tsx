@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink, Paperclip, X } from "lucide-react";
+import { useEffect } from "react";
 
 function fileExt(...sources: (string | null | undefined)[]) {
   for (const s of sources) {
@@ -29,15 +30,33 @@ export function FilePreviewModal({
     ["jpg", "jpeg", "png", "gif", "webp", "bmp"].includes(ext);
   const isPdf = mimeType === "application/pdf" || ext === "pdf";
 
+  // Este modal não tinha qualquer forma de fechar por teclado — só clique no
+  // backdrop e no botão X.
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [onClose]);
+
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4"
-      onClick={onClose}
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Pré-visualização de ${name}`}
     >
+      {/* Backdrop: clique fecha, mas Escape e o botão X cobrem o caso
+          acessível — fica fora da árvore de acessibilidade. */}
       <div
-        className="w-full max-w-4xl flex flex-col rounded-2xl bg-white shadow-2xl overflow-hidden"
+        className="absolute inset-0 bg-black/60"
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      <div
+        className="relative w-full max-w-4xl flex flex-col rounded-2xl bg-white shadow-2xl overflow-hidden"
         style={{ maxHeight: "90vh" }}
-        onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-5 py-3 border-b border-slate-100 shrink-0">
           <Paperclip className="h-4 w-4 text-slate-400 shrink-0" />
@@ -64,7 +83,12 @@ export function FilePreviewModal({
         <div className="flex-1 overflow-auto bg-slate-100 min-h-0">
           {isImage ? (
             <div className="flex items-center justify-center p-6 min-h-64">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {/* Anexo carregado pelo utilizador: dimensões desconhecidas e
+                  origem externa (blob storage). next/image exigiria width e
+                  height conhecidos, ou `fill` com contentor dimensionado, e o
+                  domínio configurado em next.config — nenhum se aplica a um
+                  ficheiro arbitrário. */}
+              {/* biome-ignore lint/performance/noImgElement: anexo de dimensões desconhecidas, ver acima */}
               <img
                 src={url}
                 alt={name}

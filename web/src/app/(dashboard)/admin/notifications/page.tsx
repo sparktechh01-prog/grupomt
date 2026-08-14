@@ -61,9 +61,12 @@ export default function NotificationsPage() {
       .finally(() => setLoading(false));
   }
 
+  // `load` é recriada a cada render; incluí-la nas dependências provocava um
+  // ciclo de fetch infinito. O efeito só deve disparar quando o filtro muda.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só reage a `filter`, ver acima
   useEffect(() => {
     load(1, filter);
-  }, [filter]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [filter]);
 
   async function handleMarkOne(id: string) {
     await markNotificationRead(id);
@@ -173,7 +176,6 @@ export default function NotificationsPage() {
                   className={`flex items-start gap-4 px-6 py-4 transition-colors ${
                     isUnread ? "bg-primary/[0.03]" : ""
                   } hover:bg-slate-50 cursor-default`}
-                  onClick={() => isUnread && handleMarkOne(n.id)}
                 >
                   {/* Indicador */}
                   <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 relative">
@@ -209,11 +211,9 @@ export default function NotificationsPage() {
                   {isUnread && (
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleMarkOne(n.id);
-                      }}
+                      onClick={() => handleMarkOne(n.id)}
                       title="Marcar como lida"
+                      aria-label={`Marcar "${n.title}" como lida`}
                       className="shrink-0 mt-1 flex h-7 w-7 items-center justify-center rounded-lg text-slate-300 hover:text-primary hover:bg-primary/10 transition-colors"
                     >
                       <CheckCheck className="h-4 w-4" />

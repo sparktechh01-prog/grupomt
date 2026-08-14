@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import type { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface';
 
 /**
  * Tipos aceites nos endpoints de anexo/documento. Ajustar aqui cobre todos os
@@ -26,7 +27,7 @@ function resolveMaxFileSizeBytes(): number {
  * totalmente armazenado em memória, em vez de só validar depois em
  * BlobStorageService.upload().
  */
-export const UPLOAD_OPTIONS = {
+export const UPLOAD_OPTIONS: MulterOptions = {
   limits: {
     fileSize: resolveMaxFileSizeBytes(),
     files: 1,

@@ -29,7 +29,7 @@ export class BlobStorageService {
     if (!/^[\w-]+$/.test(folder)) {
       throw new BadRequestException('Destino de upload inválido.');
     }
-    const safeName = file.originalname.replace(/[^\w.\-]+/g, '_');
+    const safeName = file.originalname.replace(/[^\w.-]+/g, '_');
     const key = `${folder}/${randomUUID()}-${safeName}`;
 
     if (process.env.BLOB_READ_WRITE_TOKEN) {
