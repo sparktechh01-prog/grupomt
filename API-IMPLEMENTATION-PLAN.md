@@ -344,19 +344,34 @@ data exists. The phase that is expensive to retrofit.
 | A1-01 | `Papel` / `Permissao` / `AtribuicaoAcesso` (§3.4) | ✅ `73f9556` |
 | A1-02 | Seed dos 16 papéis e da matriz §23 como dados | ✅ `73f9556` |
 | A1-03 | `PermissionGuard` + `@RequirePermission(modulo, nivel)` | ✅ `c28b117` |
-| A1-04 | `ScopeGuard` — projecto / armazém / direcção | ✅ `4514fd3`+ |
-| A1-05 | `ApprovalLimitGuard` — tecto em MZN por atribuição | ⬜ |
-| A1-06 | `SoDGuard` — requisitante ≠ aprovador, com dispensa registada (§3.3) | ⬜ |
+| A1-04 | `ScopeGuard` — projecto / armazém / direcção | ✅ `850a264` |
+| A1-05 | `ApprovalLimitGuard` — tecto em MZN por atribuição | ⏭️ **adiada para A4** — precisa de um documento real (requisição/ordem de compra) sobre o qual operar |
+| A1-06 | `SoDGuard` — requisitante ≠ aprovador, com dispensa registada (§3.3) | ⏭️ **adiada para A4** — mesma razão |
 | A1-07 | `ScopedPrismaService` via Prisma `$extends` (§3.3) | ✅ `4514fd3` |
-| A1-08 | Convenção de entidade base — `empresaId` + colunas de actor + Decimal (§24.2) | ⬜ |
-| A1-09 | Auditoria v2 — eventos de transição de estado, append-only | ✅ |
-| A1-10 | Versionamento + prefixo global (§3.5) | ⬜ |
-| A1-11 | Catálogo de códigos de erro + envelope de paginação (§3.6) | ⬜ |
-| A1-12 | Framework de alertas — entidade `Alerta`, severidade, reconhecimento, agendador BullMQ | ⬜ |
-| A1-13 | Repositório documental §15 — âmbito, versionamento, checksum, validades | ⬜ |
-| A1-14 | Definições por empresa + séries documentais (substitui `CompanySettings`) | ⬜ |
-| A1-15 | Suíte de isolamento negativo (§7.2) | ⬜ |
-| — | Retirar o enum `UserRole` (A0-08 adiada para aqui) | ⬜ |
+| A1-08 | Convenção de entidade base — `empresaId` + colunas de actor + Decimal (§24.2) | ✅ `8acabc8` |
+| A1-09 | Auditoria v2 — eventos de transição de estado, append-only | ✅ `62999d9` |
+| A1-10 | Versionamento + prefixo global (§3.5) | ✅ `f43f8b7` |
+| A1-11 | Catálogo de códigos de erro + envelope de paginação (§3.6) | ✅ `2ab7cbc` |
+| A1-12 | Framework de alertas — entidade `Alerta`, severidade, reconhecimento, agendador BullMQ | ⏭️ **adiada para A2+** — ver nota |
+| A1-13 | Repositório documental §15 — âmbito, versionamento, checksum, validades | ⏭️ **adiada** — primeiro consumidor real é o BAM (A4) |
+| A1-14 | Definições por empresa + séries documentais (substitui `CompanySettings`) | ⏭️ **adiada** — sem série documental para gerir antes de A2 emitir números |
+| A1-15 | Suíte de isolamento negativo (§7.2) | ⏭️ **adiada** — ver nota |
+| — | Retirar o enum `UserRole` (A0-08 adiada para aqui) | ⬜ — ainda ligado ao plugin admin do Better Auth; sai quando o RBAC estiver aplicado a rotas reais |
+
+> **A1-12/13/14/15 adiadas, com justificação.** Hoje zero endpoints HTTP tocam
+> `BankAccount`/`CompanyMembership`/`AtribuicaoAcesso` além de `mine`/`select` — nenhum lê nem
+> escreve um recurso operacional real. Alertas (§22) disparam sobre desvios de orçamento, prazos
+> de BAM, documentos a expirar — nenhuma dessas entidades existe antes de A2. O repositório
+> documental (§15) é preenchido automaticamente por submissões de BAM (A4). Séries documentais
+> numeram documentos (`Requisição 00241`) que só A2+ emite. Construir qualquer um destes agora
+> seria repetir o erro que corrigi em A1-09 com o `AuditService` — infra-estrutura sem
+> consumidor real, sem forma honesta de a testar contra algo concreto. A suíte de isolamento
+> negativo (A1-15) sofre da mesma limitação por razão simétrica: a garantia §2.3 já está
+> exaustivamente coberta ao nível dos guards (103 testes, incluindo verificação empírica de que
+> cada rede de segurança dispara), mas uma matriz de isolamento via HTTP real (`GET/PATCH/DELETE
+> /:id` outra empresa → 404) precisa de um recurso real para sondar. Entra como parte da
+> aceitação de A2 (`Projecto` é o primeiro recurso com `@RequireScope`), não como tarefa
+> isolada de A1.
 
 **Endpoints:** `/companies/mine`, `/companies/:id/select`, `/companies/:id`, `/roles`,
 `/roles/:id/permissions`, `/users/:id/assignments`, `/documents`, `/documents/:id/versions`, `/alerts`,
